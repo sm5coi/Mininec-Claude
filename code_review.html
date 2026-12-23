@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Code Style Review - main.cpp</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        .container {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+        h1 {
+            color: #2d3748;
+            margin-top: 0;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 15px;
+        }
+        h2 {
+            color: #4a5568;
+            margin-top: 30px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .score {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            font-size: 1.2em;
+            margin: 20px 0;
+        }
+        .category {
+            background: #f7fafc;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+        }
+        .category h3 {
+            margin-top: 0;
+            color: #2d3748;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .good {
+            color: #48bb78;
+            font-weight: bold;
+        }
+        .improve {
+            color: #ed8936;
+            font-weight: bold;
+        }
+        .critical {
+            color: #f56565;
+            font-weight: bold;
+        }
+        ul {
+            line-height: 1.8;
+        }
+        code {
+            background: #edf2f7;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+        }
+        pre {
+            background: #2d3748;
+            color: #e2e8f0;
+            padding: 15px;
+            border-radius: 6px;
+            overflow-x: auto;
+            line-height: 1.5;
+        }
+        .badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 0.85em;
+            font-weight: 600;
+            margin-left: 10px;
+        }
+        .badge-good { background: #c6f6d5; color: #22543d; }
+        .badge-improve { background: #feebc8; color: #7c2d12; }
+        .badge-critical { background: #fed7d7; color: #742a2a; }
+        .icon { font-size: 1.3em; }
+        .summary {
+            background: #edf2f7;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔍 Code Style Review: main.cpp</h1>
+        <p><strong>Context:</strong> Converting MININEC3.BAS (BASIC) to object-oriented C++</p>
+        
+        <div class="score">
+            <div style="font-size: 2em; margin-bottom: 10px;">⭐ 7/10</div>
+            <div>Good foundation with room for OOP improvement</div>
+        </div>
+
+        <div class="summary">
+            <h3>Quick Summary</h3>
+            <p>You're off to a solid start! Your code shows good instincts for modernization (using <code>SimulationState</code>, avoiding globals), but there are opportunities to embrace C++ and OOP more fully. The biggest wins will come from removing global file streams and cleaning up the mixed-language remnants.</p>
+        </div>
+
+        <h2>📊 Detailed Breakdown</h2>
+
+        <div class="category">
+            <h3><span class="icon">✅</span> What's Working Well <span class="badge badge-good">Strengths</span></h3>
+            <ul>
+                <li><strong>Encapsulation Started:</strong> You've created <code>SimulationState</code> to hold state - this is the right OOP direction!</li>
+                <li><strong>Separation of Concerns:</strong> Breaking functionality into separate headers (FrequencyInput, GeometryInput, etc.) is smart</li>
+                <li><strong>Clean Main:</strong> Your main() is becoming nicely minimal, which is ideal</li>
+                <li><strong>Modern C++ Streams:</strong> Using <code>std::ofstream</code> instead of C-style FILE*</li>
+                <li><strong>Platform Awareness:</strong> The <code>#ifdef _WIN32</code> for UTF-8 shows good cross-platform thinking</li>
+            </ul>
+        </div>
+
+        <div class="category">
+            <h3><span class="icon">⚠️</span> Areas to Improve <span class="badge badge-improve">Medium Priority</span></h3>
+            <ul>
+                <li><strong>Global File Streams:</strong> <code>fidPsi</code>, <code>fidGau</code>, <code>fidZRZI</code> should be members of <code>SimulationState</code> or a separate OutputManager class
+<pre>// Instead of globals, put in SimulationState:
+class SimulationState {
+    std::ofstream psiFile;
+    std::ofstream gauFile;
+    std::ofstream zrzFile;
+    // ...
+};</pre>
+                </li>
+                <li><strong>Inconsistent Naming:</strong> Mix of styles hurts readability
+                    <ul>
+                        <li>Pascal case: <code>FrequencyInput()</code>, <code>GeometryInput()</code></li>
+                        <li>Lowercase: <code>fidPsi</code>, <code>fidGau</code></li>
+                        <li>Single letters: <code>S.G</code>, <code>S.geom</code></li>
+                    </ul>
+                    Pick one: camelCase or snake_case for variables, PascalCase for classes
+                </li>
+                <li><strong>BASIC Naming Remnants:</strong> <code>S.BSd</code>, <code>S.CSd</code>, <code>fid*</code> feel like BASIC fossils. More descriptive names would help:
+<pre>// Instead of:
+S.CSd = std::toupper(S.CSd);
+
+// Consider:
+userCommand = std::toupper(userCommand);</pre>
+                </li>
+                <li><strong>Commented-out Code Block:</strong> The large commented menu system should either be:
+                    <ul>
+                        <li>Removed (if not needed yet)</li>
+                        <li>In a separate branch (if work-in-progress)</li>
+                        <li>Implemented (if functional)</li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+
+        <div class="category">
+            <h3><span class="icon">🚨</span> Critical Issues <span class="badge badge-critical">High Priority</span></h3>
+            <ul>
+                <li><strong>Mixing C and C++:</strong>
+                    <ul>
+                        <li><code>using namespace std;</code> is problematic in headers and can cause name collisions</li>
+                        <li>Use <code>std::</code> prefix explicitly, or limit <code>using</code> to .cpp files</li>
+                    </ul>
+                </li>
+                <li><strong>Swedish Comments in English Code:</strong> Mix of languages is confusing
+<pre>// This comment:
+// Kör "chcp 65001" bara på Windows
+
+// Should be:
+// Run "chcp 65001" on Windows only for UTF-8 support</pre>
+                </li>
+                <li><strong>Magic Numbers:</strong> <code>return -1; // -1 => Ground Plane</code>
+                    <ul>
+                        <li>Use named constants or enums instead</li>
+                    </ul>
+<pre>enum EnvironmentType {
+    GROUND_PLANE = -1,
+    FREE_SPACE = 0
+    // etc.
+};</pre>
+                </li>
+            </ul>
+        </div>
+
+        <div class="category">
+            <h3><span class="icon">💡</span> Suggestions for OOP Conversion <span class="badge badge-good">Best Practices</span></h3>
+            <ul>
+                <li><strong>Consider a Simulation Class:</strong> Instead of passing <code>S</code> everywhere:
+<pre>class MininecSimulation {
+private:
+    SimulationState state;
+    OutputManager outputs;
+    
+public:
+    void inputFrequency();
+    void inputGeometry();
+    void computeCurrents();
+    void run();
+};</pre>
+                </li>
+                <li><strong>RAII for Files:</strong> Files should open/close automatically with object lifetime</li>
+                <li><strong>Separate UI from Logic:</strong> The menu system should be separate from computation</li>
+                <li><strong>Error Handling:</strong> Add proper exception handling or error returns for file operations</li>
+            </ul>
+        </div>
+
+        <div class="category">
+            <h3><span class="icon">🎯</span> Next Steps</h3>
+            <ol>
+                <li>Move global file streams into <code>SimulationState</code> or a dedicated class</li>
+                <li>Standardize naming conventions throughout the codebase</li>
+                <li>Remove or implement the commented code</li>
+                <li>Replace magic numbers with named constants/enums</li>
+                <li>Pick one language for comments (preferably English)</li>
+                <li>Remove <code>using namespace std;</code> from headers</li>
+            </ol>
+        </div>
+
+        <div class="summary">
+            <h3>🌟 Bottom Line</h3>
+            <p>You're making smart architectural decisions for the conversion! The main improvements are about consistency and fully embracing C++ idioms. Once you eliminate the global state and tidy up naming, this will be solid OOP code. Keep going! 🚀</p>
+        </div>
+    </div>
+</body>
+</html>
