@@ -4,6 +4,7 @@
 #include <string>
 #include <cmath>
 #include <cctype>
+#include <cstdlib>
 
 #include "SimulationState.hpp"
 #include "FrequencyInput.hpp"
@@ -24,10 +25,32 @@ using namespace std;
 //     // TODO: Implement
 // }
 
+// int EnvironmentInput() {
+//     int Env;
+//     // TODO: Implement
+//     std::cout << "Environment (1 for free space, -1 for ground plane)";
+//     std::cin >> Env;
+//     return Env; // -1 => Ground Plane, for the MININEC.INP standard test-example
+//     //return 1;
+// }
+
 int EnvironmentInput() {
-    // TODO: Implement
-    return -1; // -1 => Ground Plane, for the MININEC.INP standard test-example
-    //return 1;
+    int g = 0;
+    while (true) {
+        std::cout << "ENVIRONMENT (1 = FREE SPACE, -1 = GROUND PLANE): " << std::flush;
+
+        if (std::cin >> g && (g == 1 || g == -1))
+            return g;
+
+        if (std::cin.eof()) {
+            std::cerr << "\nNo input available.\n";
+            std::exit(1);
+        }
+
+        std::cout << "Please enter 1 or -1.\n";
+        std::cin.clear();
+        std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+    }
 }
 
 void FarFieldCalculation() {
