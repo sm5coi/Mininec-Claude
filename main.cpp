@@ -13,9 +13,9 @@
 using namespace std;
 
 // File streams
-std::ofstream fidPsi;
-std::ofstream fidGau;
-std::ofstream fidZRZI;
+// std::ofstream fidPsi;
+// std::ofstream fidGau;
+// std::ofstream fidZRZI;
 
 // ===== PLACEHOLDER FUNCTIONS =====
 // (These must be implemented separately later)
