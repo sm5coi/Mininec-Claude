@@ -26,7 +26,8 @@ std::ofstream fidZRZI;
 
 int EnvironmentInput() {
     // TODO: Implement
-    return -1; // -1 => Ground Plane, for the MININEC.INP standard test-example
+    //return -1; // -1 => Ground Plane, for the MININEC.INP standard test-example
+    return 1;
 }
 
 void FarFieldCalculation() {
