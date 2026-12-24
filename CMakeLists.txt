@@ -20,7 +20,7 @@ add_executable(Mininec-Claude
     ImpedanceMatrix.hpp
     Beta_247_315.cpp
     Sub_273_312.cpp
-    Gosub102.cpp
+    VectorPotentialPsi.cpp
     Gosub113.cpp
     Gosub135.cpp
     FrequencyInput.cpp

@@ -21,7 +21,7 @@ void Gosub113(
     double& V1, double& V2, double& V3
     );
 
-void Gosub102( SimulationState& S, double& T1, double& T2);
+void VectorPotentialPsi( SimulationState& S, double& T1, double& T2);
 
 void ScalarPotentialPsi( SimulationState& S, double& T1, double& T2);
 

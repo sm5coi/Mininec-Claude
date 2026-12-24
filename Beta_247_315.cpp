@@ -1,5 +1,5 @@
 ﻿//#include "Beta_247_315.hpp"
-//#include "Gosub102.hpp"
+//#include "VectorPotentialPsi.hpp"
 #include "ImpedanceMatrix.hpp"
 //#include "Sub_273_312.hpp"
 #include <cmath>
@@ -23,7 +23,7 @@ void Beta_247_315(
 
     double T1, T2;
 
-    Gosub102( S, T1, T2);                   // 252
+    VectorPotentialPsi( S, T1, T2);                   // 252
 
     double U1 = S.F5 * T1;                  // 253
     double U2 = S.F5 * T2;                  // 254
@@ -34,7 +34,7 @@ void Beta_247_315(
     S.P4 = J1;                              // 258
     if (S.F8 < 2)                           // 259
     {
-        Gosub102( S, T1, T2);
+        VectorPotentialPsi( S, T1, T2);
     }
 
     double V1 = S.F4 * T1;    // 260

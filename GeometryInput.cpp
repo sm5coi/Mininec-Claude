@@ -38,8 +38,8 @@ GeometryData GeometryInput( SimulationState& S)
     std::ifstream fid;
     if (INFILE) {
         //fid.open("MININEC.INP");
-        //fid.open("MININEC_DIPOLE.INP");
-        fid.open("MININEC_VERTICAL.INP");
+        fid.open("MININEC_DIPOLE.INP");
+        //fid.open("MININEC_VERTICAL.INP");
         if (!fid) {
             std::cerr << "ERROR: Cannot open MININEC.INP\n";
             exit(1);
