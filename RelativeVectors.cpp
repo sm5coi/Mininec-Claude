@@ -8,7 +8,7 @@ void RelativeVectors(
     double& V1, double& V2, double& V3
     )
 {
-    const GeometryData g = S.geom;
+    const GeometryData& g = S.geom;
 
     // ---- S(U) – S(M)
     // 112 REM ----- S(U)-S(M) GOES IN (X2,Y2,Z2)
