@@ -1,5 +1,4 @@
-﻿//#include "SourceData.hpp"
-#include "ImpedanceMatrix.hpp"
+﻿#include "ImpedanceMatrix.hpp"
 #include <complex>
 #include <vector>
 #include <iostream>
@@ -9,7 +8,6 @@ using namespace std;
 
 void SourceData(SimulationState& S)
 {
-    // global NS Ea Ma La BSd PWR fidPsi
     // 476 REM ********** SOURCE DATA **********
 
     cout << endl << S.BSd << " SOURCE DATA " << S.BSd << endl;
@@ -39,9 +37,4 @@ void SourceData(SimulationState& S)
         cout << std::setprecision(5);
     }
 
-    // end
-    // if NS > 1
-    // fprintf('\n TOTAL POWER = %e WATTS\n', PWR);
-    // fprintf( fidPsi, '\n TOTAL POWER = %e WATTS\n', PWR);
-    // end
 }

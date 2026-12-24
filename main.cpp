@@ -13,27 +13,6 @@
 
 using namespace std;
 
-// File streams
-// std::ofstream fidPsi;
-// std::ofstream fidGau;
-// std::ofstream fidZRZI;
-
-// ===== PLACEHOLDER FUNCTIONS =====
-// (These must be implemented separately later)
-
-// void FrequencyInput() {
-//     // TODO: Implement
-// }
-
-// int EnvironmentInput() {
-//     int Env;
-//     // TODO: Implement
-//     std::cout << "Environment (1 for free space, -1 for ground plane)";
-//     std::cin >> Env;
-//     return Env; // -1 => Ground Plane, for the MININEC.INP standard test-example
-//     //return 1;
-// }
-
 int EnvironmentInput() {
     int g = 0;
     while (true) {
@@ -84,16 +63,6 @@ int main() {
 
     /*
 
-    // Open output files
-    fidPsi.open("PSI_DATA.dat");
-    fidGau.open("GAUSS_DATA.dat");
-    fidZRZI.open("Impedans.dat");
-
-    if(!fidPsi || !fidGau || !fidZRZI) {
-        std::cerr << "Error opening output files.\n";
-        return 1;
-    }    
-
      do {
         std::cout << std::endl;
         std::cout << "   G - CHANGE GEOMETRY     C - COMPUTE/DISPLAY CURRENTS\n";
@@ -129,10 +98,6 @@ int main() {
 
     } while (S.CSd != 'Q');
 
-    // Close files
-    fidPsi.close();
-    fidGau.close();
-    fidZRZI.close();
 */
 
     return 0;

@@ -21,10 +21,10 @@ void ExcitationInput(SimulationState& S, int N)
     //     while 1
     // res = [1,1,0] PULSE NO., VOLTAGE MAGNITUDE, PHASE (DEGREES) [E V P]
 
-    //int EM = 1;  //res(1);
-    int EM = 5;
-    double VM = 1.0;    //res(2);
-    double VP = 0.0; //res(3);
+    int EM = 1;     // For a vertical monopole over ground plane
+    //int EM = 5;     // For a dipole over free space
+    double VM = 1.0;
+    double VP = 0.0;
 
 
     //if EM <= N, break, end
