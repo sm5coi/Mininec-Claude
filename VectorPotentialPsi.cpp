@@ -17,7 +17,7 @@ void VectorPotentialPsi( SimulationState& S, double& T1, double& T2)
     {
         if (g.A[S.P4] < S.SRM)                          // 104
         {
-            if ((S.I == S.J) && (S.P3 - (S.P2 + 0.5)))  // 105
+            if ((S.I == S.J) && (S.P3 == (S.P2 + 0.5))) // 105
             {
                 T1 = std::log(g.Sa[S.P4] / g.A[S.P4]);  // 106
                 T2 = -S.W * g.Sa[S.P4] / 2.0;           // 107
