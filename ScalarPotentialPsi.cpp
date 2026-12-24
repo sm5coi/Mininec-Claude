@@ -6,7 +6,7 @@
 
 void ScalarPotentialPsi( SimulationState& S, double& T1, double& T2)
 {
-    const GeometryData g = S.geom;
+    const GeometryData& g = S.geom;
 
     // 84 REM ----- ENTRIES REQUIRED FOR IMPEDANCE MATRIX CALCULATION
     // 85 REM ----- S(M) GOES IN (X1,Y1,Z1) FOR SCALAR POTENTIAL
