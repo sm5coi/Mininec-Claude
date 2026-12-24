@@ -1,5 +1,5 @@
 ﻿//#include "Sub_273_312.hpp"
-//#include "Gosub87.hpp"
+//#include "ScalarPotentialPsi.hpp"
 #include "ImpedanceMatrix.hpp"
 #include <cmath>
 
@@ -34,7 +34,7 @@ void Sub_273_312(
     // ===== FIRST CALL =====
     if (S.F8 != 1)                              // 279
     {
-        Gosub87(S, T1_local, T2_local);         // 283
+        ScalarPotentialPsi(S, T1_local, T2_local);         // 283
 
         if (S.F8 < 2)                           // 284
         {
@@ -59,7 +59,7 @@ void Sub_273_312(
     // 290 REM ----- COMPUTE PSI(M-1/2,N,N+1)
     S.P1 = S.P1 - 1;                        // 291
 
-    Gosub87(S, T1_local, T2_local);         // 292
+    ScalarPotentialPsi(S, T1_local, T2_local);         // 292
 
     U1 = (T1_local - U5) / g.Sa[J2];    //293
     U2 = (T2_local - U6) / g.Sa[J2];    // 294
@@ -73,7 +73,7 @@ void Sub_273_312(
     S.P2 = S.P2 - 1.0;      // 298
     S.P4 = J1;              // 299
 
-    Gosub87(S, T1_local, T2_local);             // 300
+    ScalarPotentialPsi(S, T1_local, T2_local);             // 300
 
     double U3 = T1_local;                       // 301
     double U4 = T2_local;                       // 302
@@ -84,7 +84,7 @@ void Sub_273_312(
     {
         S.P1 = S.P1 - 1;                        // 308
 
-        Gosub87(S, T1_local, T2_local);         // 309
+        ScalarPotentialPsi(S, T1_local, T2_local);         // 309
     }
     else
     {

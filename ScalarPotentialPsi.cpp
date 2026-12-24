@@ -1,10 +1,10 @@
-﻿//#include "Gosub87.hpp"
+﻿//#include "ScalarPotentialPsi.hpp"
 #include "ImpedanceMatrix.hpp"
 //#include "Gosub113.hpp"
 //#include "Gosub135-x.hpp"
 #include <cmath>
 
-void Gosub87( SimulationState& S, double& T1, double& T2)
+void ScalarPotentialPsi( SimulationState& S, double& T1, double& T2)
 {
     const GeometryData g = S.geom;
 

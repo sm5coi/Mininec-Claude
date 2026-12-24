@@ -23,7 +23,7 @@ void Gosub113(
 
 void Gosub102( SimulationState& S, double& T1, double& T2);
 
-void Gosub87( SimulationState& S, double& T1, double& T2);
+void ScalarPotentialPsi( SimulationState& S, double& T1, double& T2);
 
 void Sub_273_312(
     SimulationState& S,

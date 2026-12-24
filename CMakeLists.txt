@@ -25,7 +25,7 @@ add_executable(Mininec-Claude
     Gosub135.cpp
     FrequencyInput.cpp
     FrequencyInput.hpp
-    Gosub87.cpp
+    ScalarPotentialPsi.cpp
     Kerneleval.cpp
     EllipticIntegral.cpp
     SourceData.cpp
