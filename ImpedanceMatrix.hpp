@@ -14,7 +14,7 @@ void Gosub135(
     double& T2
     );
 
-void Gosub113(
+void RelativeVectors(
     SimulationState& S,
     double X1, double Y1, double Z1,
     double& X2, double& Y2, double& Z2,

@@ -1,5 +1,5 @@
 ﻿//#include "VectorPotentialPsi.hpp"
-//#include "Gosub113.hpp"
+//#include "RelativeVectors.hpp"
 //#include "Gosub135.hpp"
 #include "ImpedanceMatrix.hpp"
 #include <cmath>
@@ -35,7 +35,7 @@ void VectorPotentialPsi( SimulationState& S, double& T1, double& T2)
 
 
     // 112 REM ----- S(U)-S(M) GOES IN (X2,Y2,Z2)
-    Gosub113(
+    RelativeVectors(
         S,
         X1, Y1, Z1,
         X2, Y2, Z2,

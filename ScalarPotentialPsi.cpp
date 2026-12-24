@@ -1,6 +1,6 @@
 ﻿//#include "ScalarPotentialPsi.hpp"
 #include "ImpedanceMatrix.hpp"
-//#include "Gosub113.hpp"
+//#include "RelativeVectors.hpp"
 //#include "Gosub135-x.hpp"
 #include <cmath>
 
@@ -37,7 +37,7 @@ void ScalarPotentialPsi( SimulationState& S, double& T1, double& T2)
     double X2, Y2, Z2;
     double V1, V2, V3;
 
-    Gosub113(
+    RelativeVectors(
         S,
         X1, Y1, Z1,
         X2, Y2, Z2,
