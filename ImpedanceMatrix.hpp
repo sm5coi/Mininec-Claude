@@ -2,6 +2,7 @@
 #define IMPEDANCEMATRIX_H
 
 #include "SimulationState.hpp"
+#include "Vec3.hpp"
 
 void ImpedanceMatrix(SimulationState& S);
 
@@ -14,12 +15,19 @@ void IntegratePsi(
     double& T2
     );
 
-void RelativeVectors(
-    SimulationState& S,
-    double X1, double Y1, double Z1,
-    double& X2, double& Y2, double& Z2,
-    double& V1, double& V2, double& V3
-    );
+// void RelativeVectors(
+//     SimulationState& S,
+//     double X1, double Y1, double Z1,
+//     double& X2, double& Y2, double& Z2,
+//     double& V1, double& V2, double& V3
+//     );
+
+struct PulseVectors {
+    Vec3 u;     // S(U) - S(M)
+    Vec3 v;     // S(V) - S(M)
+};
+
+PulseVectors RelativeVectors(const SimulationState& S, const Vec3& sm);
 
 void VectorPotentialPsi( SimulationState& S, double& T1, double& T2);
 

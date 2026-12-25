@@ -30,25 +30,37 @@ void ScalarPotentialPsi( SimulationState& S, double& T1, double& T2)
     int I4 = static_cast<int>(std::floor(S.P1));    // 94
     int I5 = I4 + 1;                                // 95
 
-    double X1 = (g.Xa[I4] + g.Xa[I5]) / 2.0;        // 96
-    double Y1 = (g.Ya[I4] + g.Ya[I5]) / 2.0;        // 97
-    double Z1 = (g.Za[I4] + g.Za[I5]) / 2.0;        // 98
+    const Vec3 sm{(g.Xa[I4] + g.Xa[I5]) / 2.0,     // 96
+                  (g.Ya[I4] + g.Ya[I5]) / 2.0,     // 97
+                  (g.Za[I4] + g.Za[I5]) / 2.0};    // 98
 
-    double X2, Y2, Z2;
-    double V1, V2, V3;
+    const PulseVectors r = RelativeVectors(S, sm);
 
-    RelativeVectors(
-        S,
-        X1, Y1, Z1,
-        X2, Y2, Z2,
-        V1, V2, V3
-        );
-
-    IntegratePsi(
-        S,
-        X2, Y2, Z2,
-        V1, V2, V3,
-        FVS,
-        T1, T2
-        );
+    IntegratePsi(S,
+                 r.u.x, r.u.y, r.u.z,
+                 r.v.x, r.v.y, r.v.z,
+                 FVS, T1, T2);
 }
+
+//     double X1 = (g.Xa[I4] + g.Xa[I5]) / 2.0;        // 96
+//     double Y1 = (g.Ya[I4] + g.Ya[I5]) / 2.0;        // 97
+//     double Z1 = (g.Za[I4] + g.Za[I5]) / 2.0;        // 98
+
+//     double X2, Y2, Z2;
+//     double V1, V2, V3;
+
+//     RelativeVectors(
+//         S,
+//         X1, Y1, Z1,
+//         X2, Y2, Z2,
+//         V1, V2, V3
+//         );
+
+//     IntegratePsi(
+//         S,
+//         X2, Y2, Z2,
+//         V1, V2, V3,
+//         FVS,
+//         T1, T2
+//         );
+// }

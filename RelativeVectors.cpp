@@ -1,4 +1,5 @@
-﻿#include "SimulationState.hpp"
+﻿//#include "SimulationState.hpp"
+#include "ImpedanceMatrix.hpp"
 #include "Vec3.hpp"
 #include <cmath>
 
@@ -15,25 +16,36 @@ Vec3 pointAt(const GeometryData& g, double p)
 }
 }
 
-void RelativeVectors(
-    SimulationState& S,
-    double X1, double Y1, double Z1,
-    double& X2, double& Y2, double& Z2,
-    double& V1, double& V2, double& V3
-    )
+PulseVectors RelativeVectors(const SimulationState& S, const Vec3& sm)
 {
-    const GeometryData& g = S.geom;
-    const Vec3 sm{X1, Y1, Z1};          // S(M)
-
-    Vec3 su = pointAt(g, S.P2);         // BASIC 113-122
-    Vec3 sv = pointAt(g, S.P3);         // BASIC 124-133
+    Vec3 su = pointAt(S.geom, S.P2);    // BASIC 113-122
+    Vec3 sv = pointAt(S.geom, S.P3);    // BASIC 124-133
 
     su.z *= S.K;                        // spegling: endast z
     sv.z *= S.K;
 
-    const Vec3 r2 = su - sm;
-    const Vec3 r3 = sv - sm;
-
-    X2 = r2.x;  Y2 = r2.y;  Z2 = r2.z;
-    V1 = r3.x;  V2 = r3.y;  V3 = r3.z;
+    return {su - sm, sv - sm};
 }
+
+// void RelativeVectors(
+//     SimulationState& S,
+//     double X1, double Y1, double Z1,
+//     double& X2, double& Y2, double& Z2,
+//     double& V1, double& V2, double& V3
+//     )
+// {
+//     const GeometryData& g = S.geom;
+//     const Vec3 sm{X1, Y1, Z1};          // S(M)
+
+//     Vec3 su = pointAt(g, S.P2);         // BASIC 113-122
+//     Vec3 sv = pointAt(g, S.P3);         // BASIC 124-133
+
+//     su.z *= S.K;                        // spegling: endast z
+//     sv.z *= S.K;
+
+//     const Vec3 r2 = su - sm;
+//     const Vec3 r3 = sv - sm;
+
+//     X2 = r2.x;  Y2 = r2.y;  Z2 = r2.z;
+//     V1 = r3.x;  V2 = r3.y;  V3 = r3.z;
+// }
