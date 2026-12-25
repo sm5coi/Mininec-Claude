@@ -30,6 +30,8 @@ std::vector<WireInput> ReadWires(const std::string& fileName)
     while (std::getline(fid, line)) {
         if (line.find_first_not_of(" \t\r") == std::string::npos) continue; // tom rad
 
+        if (line.find("source") != std::string::npos) continue;
+
         std::istringstream in(line);
         double n, x1, y1, z1, x2, y2, z2, r;
         if (!(in >> n >> x1 >> y1 >> z1 >> x2 >> y2 >> z2 >> r)) {
@@ -237,7 +239,7 @@ GeometryData GeometryInput(SimulationState& S, const std::string& fileName)
     //   GEOMETRY OUTPUT
     g_.Cp = GeometryOutput(g_.N, g_.Wp, g_.NW, g_.Na, g_.Xa, g_.Ya, g_.Za, g_.A, g_.Cp);
 
-    ExcitationInput(S,10);
+        ExcitationInput(S, g_.N, fileName);
 
     S.FLG = 0;
 
