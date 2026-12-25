@@ -1,94 +1,17 @@
 ﻿#include <iostream>
-#include <fstream>
+//#include <fstream>
 #include <cmath>
-#include <sstream>
-#include <string>
+//#include <sstream>
+//#include <string>
 #include "GeometryInput.hpp"
 #include "GeometryOutput.hpp"
 #include "Connections.hpp"
 #include "ExcitationInput.hpp"
 #include "SimulationState.hpp"
 
-//int FLG;  // global (as in MATLAB)
-
-// struct WireInput {
-//     int segments;
-//     std::vector<double> end1, end2;
-//     double radius;
-// };
-
-// std::vector<WireInput> ReadWires(const std::string& fileName)
-// {
-//     std::ifstream fid(fileName);
-//     if (!fid) {
-//         std::cerr << "ERROR: Cannot open " << fileName << "\n";
-//         exit(1);
-//     }
-
-//     std::vector<WireInput> wires;
-//     std::string line;
-//     while (std::getline(fid, line)) {
-//         if (line.find_first_not_of(" \t\r") == std::string::npos) continue; // tom rad
-
-//         if (line.find("source") != std::string::npos) continue;
-//         if (line.find("environment") != std::string::npos) continue;
-//         if (line.find("frequency") != std::string::npos) continue;
-
-//         std::istringstream in(line);
-//         double n, x1, y1, z1, x2, y2, z2, r;
-//         if (!(in >> n >> x1 >> y1 >> z1 >> x2 >> y2 >> z2 >> r)) {
-//             std::cerr << "ERROR: Bad line: " << line << "\n";
-//             exit(1);
-//         }
-//         wires.push_back({static_cast<int>(n), {0.0, x1, y1, z1}, {0.0, x2, y2, z2}, r});
-//     }
-//     return wires;
-// }
-
-// // === Helper function: ReadInfile ===
-// void ReadInfile(std::ifstream &fid,
-//                 int &S1,
-//                 std::vector<double>& XYZ1,
-//                 std::vector<double>& XYZ2,
-//                 double &A)
-// {
-//     double L[8];
-//     for (int i=0; i<8; i++) {
-//         fid >> L[i];
-//     }
-
-//     S1 = static_cast<int>(L[0]);
-//     XYZ1 = {0.0, L[1], L[2], L[3]};
-//     XYZ2 = {0.0, L[4], L[5], L[6]};
-//     A = L[7];
-// }
-
-
-// === MAIN FUNCTION ===
-// GeometryData GeometryInput( SimulationState& S)
-//GeometryData GeometryInput(SimulationState& S, const std::string& fileName)
 GeometryData GeometryInput(SimulationState& S, const InputFile& input)
 {
     GeometryData g_;
-
-    // int INFILE = 1;
-
-    // std::ifstream fid;
-    // if (INFILE) {
-    //     //fid.open("MININEC.INP");
-    //     fid.open("MININEC_DIPOLE.INP");
-    //     //fid.open("MININEC_VERTICAL.INP");
-    //     if (!fid) {
-    //         std::cerr << "ERROR: Cannot open MININEC.INP\n";
-    //         exit(1);
-    //     }
-    // }
-
-    // //NW = 2;
-    // //g_.NW = 2;
-    // g_.NW = 1;
-
-    //const std::vector<WireInput> wires = ReadWires(fileName);
 
     const std::vector<WireInput>& wires = input.wires();
     if (wires.empty() || wires.size() > static_cast<size_t>(S.MW)) {
@@ -118,16 +41,6 @@ GeometryData GeometryInput(SimulationState& S, const InputFile& input)
     g_.Za.resize(S.MS+1);               // 6
 
     for (int I = 1; I <= g_.NW; I++) {   // 1163
-
-        // int S1 = 0;
-        // std::vector<double> XYZ1(4), XYZ2(4);
-
-        // if (INFILE) {
-        //     double rad;
-        //     ReadInfile(fid, S1, XYZ1, XYZ2, rad);
-        //    g_.A[I] = rad;
-        // }
-
         int S1 = wires[I-1].segments;
         std::vector<double> XYZ1 = wires[I-1].end1;
         std::vector<double> XYZ2 = wires[I-1].end2;
@@ -244,8 +157,7 @@ GeometryData GeometryInput(SimulationState& S, const InputFile& input)
     //   GEOMETRY OUTPUT
     g_.Cp = GeometryOutput(g_.N, g_.Wp, g_.NW, g_.Na, g_.Xa, g_.Ya, g_.Za, g_.A, g_.Cp);
 
-        //ExcitationInput(S, g_.N, fileName);
-        ExcitationInput(S, g_.N, input.source());
+    ExcitationInput(S, g_.N, input.source());
 
     S.FLG = 0;
 
