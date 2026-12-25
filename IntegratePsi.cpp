@@ -3,7 +3,7 @@
 //#include "KernelEval.hpp"
 #include <cmath>
 
-void Gosub135(
+void IntegratePsi(
     SimulationState& S,
     double X2, double Y2, double Z2,
     double V1, double V2, double V3,

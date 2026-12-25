@@ -1,6 +1,6 @@
 ﻿//#include "VectorPotentialPsi.hpp"
 //#include "RelativeVectors.hpp"
-//#include "Gosub135.hpp"
+//#include "IntegratePsi.hpp"
 #include "ImpedanceMatrix.hpp"
 #include <cmath>
 
@@ -42,7 +42,7 @@ void VectorPotentialPsi( SimulationState& S, double& T1, double& T2)
         V1, V2, V3
         );
 
-    Gosub135(
+    IntegratePsi(
         S,
         X2, Y2, Z2,
         V1, V2, V3,

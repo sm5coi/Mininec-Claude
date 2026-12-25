@@ -22,7 +22,7 @@ add_executable(Mininec-Claude
     Sub_273_312.cpp
     VectorPotentialPsi.cpp
     RelativeVectors.cpp
-    Gosub135.cpp
+    IntegratePsi.cpp
     FrequencyInput.cpp
     FrequencyInput.hpp
     ScalarPotentialPsi.cpp
