@@ -37,6 +37,7 @@ add_executable(Mininec-Claude
     buildZ.cpp
     InputFile.hpp
     InputFile.cpp
+    Vec3.hpp
 )
 
 include(GNUInstallDirs)
