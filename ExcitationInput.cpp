@@ -4,22 +4,35 @@
 #include <iostream>
 #include <sstream>
 #include <string>
+#include "ExcitationInput.hpp"
+#include "InputFile.hpp"
 
-void ExcitationInput(SimulationState& S, int N, const std::string& fileName)
+// void ExcitationInput(SimulationState& S, int N, const std::string& fileName)
+// {
+//     std::ifstream fid(fileName);
+//     std::string line, key;
+//     int EM = 0, count = 0;
+//     double VM = 0.0, VP = 0.0;
+
+//     while (std::getline(fid, line)) {
+//         std::istringstream in(line);
+//         if (in >> key && key == "source" && in >> EM >> VM >> VP) count++;
+//     }
+
+//     if (count != 1 || EM < 1 || EM > N) {
+//         std::cerr << "ERROR: Need one valid source line (pulse 1-" << N << ")\n";
+//         exit(1);
+//     }
+
+void ExcitationInput(SimulationState& S, int N, const SourceInput& source)
 {
-    std::ifstream fid(fileName);
-    std::string line, key;
-    int EM = 0, count = 0;
-    double VM = 0.0, VP = 0.0;
+    const int EM = source.pulse;
+    const double VM = source.magnitude;
+    const double VP = source.phase;
 
-    while (std::getline(fid, line)) {
-        std::istringstream in(line);
-        if (in >> key && key == "source" && in >> EM >> VM >> VP) count++;
-    }
-
-    if (count != 1 || EM < 1 || EM > N) {
-        std::cerr << "ERROR: Need one valid source line (pulse 1-" << N << ")\n";
-        exit(1);
+    if (EM < 1 || EM > N) {
+        std::cerr << "ERROR: Source pulse must be 1-" << N << "\n";
+        std::exit(1);
     }
 
     S.Ea.resize(2);

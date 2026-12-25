@@ -35,6 +35,8 @@ add_executable(Mininec-Claude
     Factorization.cpp
     main.cpp
     buildZ.cpp
+    InputFile.hpp
+    InputFile.cpp
 )
 
 include(GNUInstallDirs)

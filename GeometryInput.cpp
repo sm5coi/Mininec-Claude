@@ -11,39 +11,39 @@
 
 //int FLG;  // global (as in MATLAB)
 
-struct WireInput {
-    int segments;
-    std::vector<double> end1, end2;
-    double radius;
-};
+// struct WireInput {
+//     int segments;
+//     std::vector<double> end1, end2;
+//     double radius;
+// };
 
-std::vector<WireInput> ReadWires(const std::string& fileName)
-{
-    std::ifstream fid(fileName);
-    if (!fid) {
-        std::cerr << "ERROR: Cannot open " << fileName << "\n";
-        exit(1);
-    }
+// std::vector<WireInput> ReadWires(const std::string& fileName)
+// {
+//     std::ifstream fid(fileName);
+//     if (!fid) {
+//         std::cerr << "ERROR: Cannot open " << fileName << "\n";
+//         exit(1);
+//     }
 
-    std::vector<WireInput> wires;
-    std::string line;
-    while (std::getline(fid, line)) {
-        if (line.find_first_not_of(" \t\r") == std::string::npos) continue; // tom rad
+//     std::vector<WireInput> wires;
+//     std::string line;
+//     while (std::getline(fid, line)) {
+//         if (line.find_first_not_of(" \t\r") == std::string::npos) continue; // tom rad
 
-        if (line.find("source") != std::string::npos) continue;
-        if (line.find("environment") != std::string::npos) continue;
-        if (line.find("frequency") != std::string::npos) continue;
+//         if (line.find("source") != std::string::npos) continue;
+//         if (line.find("environment") != std::string::npos) continue;
+//         if (line.find("frequency") != std::string::npos) continue;
 
-        std::istringstream in(line);
-        double n, x1, y1, z1, x2, y2, z2, r;
-        if (!(in >> n >> x1 >> y1 >> z1 >> x2 >> y2 >> z2 >> r)) {
-            std::cerr << "ERROR: Bad line: " << line << "\n";
-            exit(1);
-        }
-        wires.push_back({static_cast<int>(n), {0.0, x1, y1, z1}, {0.0, x2, y2, z2}, r});
-    }
-    return wires;
-}
+//         std::istringstream in(line);
+//         double n, x1, y1, z1, x2, y2, z2, r;
+//         if (!(in >> n >> x1 >> y1 >> z1 >> x2 >> y2 >> z2 >> r)) {
+//             std::cerr << "ERROR: Bad line: " << line << "\n";
+//             exit(1);
+//         }
+//         wires.push_back({static_cast<int>(n), {0.0, x1, y1, z1}, {0.0, x2, y2, z2}, r});
+//     }
+//     return wires;
+// }
 
 // // === Helper function: ReadInfile ===
 // void ReadInfile(std::ifstream &fid,
@@ -66,7 +66,8 @@ std::vector<WireInput> ReadWires(const std::string& fileName)
 
 // === MAIN FUNCTION ===
 // GeometryData GeometryInput( SimulationState& S)
-GeometryData GeometryInput(SimulationState& S, const std::string& fileName)
+//GeometryData GeometryInput(SimulationState& S, const std::string& fileName)
+GeometryData GeometryInput(SimulationState& S, const InputFile& input)
 {
     GeometryData g_;
 
@@ -87,7 +88,9 @@ GeometryData GeometryInput(SimulationState& S, const std::string& fileName)
     // //g_.NW = 2;
     // g_.NW = 1;
 
-    const std::vector<WireInput> wires = ReadWires(fileName);
+    //const std::vector<WireInput> wires = ReadWires(fileName);
+
+    const std::vector<WireInput>& wires = input.wires();
     if (wires.empty() || wires.size() > static_cast<size_t>(S.MW)) {
         std::cerr << "ERROR: Wrong number of wires\n";
         exit(1);
@@ -241,7 +244,8 @@ GeometryData GeometryInput(SimulationState& S, const std::string& fileName)
     //   GEOMETRY OUTPUT
     g_.Cp = GeometryOutput(g_.N, g_.Wp, g_.NW, g_.Na, g_.Xa, g_.Ya, g_.Za, g_.A, g_.Cp);
 
-        ExcitationInput(S, g_.N, fileName);
+        //ExcitationInput(S, g_.N, fileName);
+        ExcitationInput(S, g_.N, input.source());
 
     S.FLG = 0;
 
