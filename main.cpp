@@ -74,7 +74,8 @@ int main(int argc, char* argv[]) {
 
     std::cout << S.BSd << S.BSd << std::endl;
 
-    FrequencyInput(S);
+    //FrequencyInput(S);
+    FrequencyInput(S, fileName);
     //S.G = EnvironmentInput();
     S.G = EnvironmentInput(fileName);
 

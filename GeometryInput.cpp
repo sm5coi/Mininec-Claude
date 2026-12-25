@@ -32,6 +32,7 @@ std::vector<WireInput> ReadWires(const std::string& fileName)
 
         if (line.find("source") != std::string::npos) continue;
         if (line.find("environment") != std::string::npos) continue;
+        if (line.find("frequency") != std::string::npos) continue;
 
         std::istringstream in(line);
         double n, x1, y1, z1, x2, y2, z2, r;

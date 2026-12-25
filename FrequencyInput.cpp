@@ -1,12 +1,28 @@
-﻿#include "FrequencyInput.hpp"
+﻿#include <fstream>
+#include <sstream>
+#include <string>
+#include <cstdlib>
+#include "FrequencyInput.hpp"
 #include "SimulationState.hpp"
 #include <iostream>
 #include <iomanip>
 #include <cmath>
 
-void FrequencyInput(SimulationState& S)
+void FrequencyInput(SimulationState& S, const std::string& fileName)
 {
-    double F = 299.8;               // MHz
+    std::ifstream fid(fileName);
+    std::string line, key;
+    double F = 0.0;                 // MHz
+
+    while (std::getline(fid, line)) {
+        std::istringstream in(line);
+        if (in >> key && key == "frequency" && in >> F) break;
+    }
+
+    if (F <= 0.0) {
+        std::cerr << "ERROR: Need a line 'frequency <MHz>'\n";
+        std::exit(1);
+    }
     double lambda = 299.8 / F;      // wavelength in meters?
 
     S.S0  = 0.001 * lambda;
