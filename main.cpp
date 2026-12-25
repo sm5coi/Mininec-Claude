@@ -5,6 +5,7 @@
 #include <cmath>
 #include <cctype>
 #include <cstdlib>
+#include <filesystem>
 
 #include "SimulationState.hpp"
 #include "FrequencyInput.hpp"
@@ -61,6 +62,7 @@ int main(int argc, char* argv[]) {
     S.G = EnvironmentInput();
 
     //S.geom = GeometryInput(S);
+    std::cout << "INPUT FILE: " << std::filesystem::absolute(fileName).string() << std::endl;
     S.geom = GeometryInput(S, fileName);
 
     PrintCurrents( S);
