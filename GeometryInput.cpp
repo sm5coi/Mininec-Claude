@@ -1,6 +1,8 @@
 ﻿#include <iostream>
 #include <fstream>
 #include <cmath>
+#include <sstream>
+#include <string>
 #include "GeometryInput.hpp"
 #include "GeometryOutput.hpp"
 #include "Connections.hpp"
@@ -9,46 +11,84 @@
 
 //int FLG;  // global (as in MATLAB)
 
-// === Helper function: ReadInfile ===
-void ReadInfile(std::ifstream &fid,
-                int &S1,
-                std::vector<double>& XYZ1,
-                std::vector<double>& XYZ2,
-                double &A)
+struct WireInput {
+    int segments;
+    std::vector<double> end1, end2;
+    double radius;
+};
+
+std::vector<WireInput> ReadWires(const std::string& fileName)
 {
-    double L[8];
-    for (int i=0; i<8; i++) {
-        fid >> L[i];
+    std::ifstream fid(fileName);
+    if (!fid) {
+        std::cerr << "ERROR: Cannot open " << fileName << "\n";
+        exit(1);
     }
 
-    S1 = static_cast<int>(L[0]);
-    XYZ1 = {0.0, L[1], L[2], L[3]};
-    XYZ2 = {0.0, L[4], L[5], L[6]};
-    A = L[7];
+    std::vector<WireInput> wires;
+    std::string line;
+    while (std::getline(fid, line)) {
+        if (line.find_first_not_of(" \t\r") == std::string::npos) continue; // tom rad
+
+        std::istringstream in(line);
+        double n, x1, y1, z1, x2, y2, z2, r;
+        if (!(in >> n >> x1 >> y1 >> z1 >> x2 >> y2 >> z2 >> r)) {
+            std::cerr << "ERROR: Bad line: " << line << "\n";
+            exit(1);
+        }
+        wires.push_back({static_cast<int>(n), {0.0, x1, y1, z1}, {0.0, x2, y2, z2}, r});
+    }
+    return wires;
 }
+
+// // === Helper function: ReadInfile ===
+// void ReadInfile(std::ifstream &fid,
+//                 int &S1,
+//                 std::vector<double>& XYZ1,
+//                 std::vector<double>& XYZ2,
+//                 double &A)
+// {
+//     double L[8];
+//     for (int i=0; i<8; i++) {
+//         fid >> L[i];
+//     }
+
+//     S1 = static_cast<int>(L[0]);
+//     XYZ1 = {0.0, L[1], L[2], L[3]};
+//     XYZ2 = {0.0, L[4], L[5], L[6]};
+//     A = L[7];
+// }
 
 
 // === MAIN FUNCTION ===
-GeometryData GeometryInput( SimulationState& S)
+// GeometryData GeometryInput( SimulationState& S)
+GeometryData GeometryInput(SimulationState& S, const std::string& fileName)
 {
     GeometryData g_;
 
-    int INFILE = 1;
+    // int INFILE = 1;
 
-    std::ifstream fid;
-    if (INFILE) {
-        //fid.open("MININEC.INP");
-        fid.open("MININEC_DIPOLE.INP");
-        //fid.open("MININEC_VERTICAL.INP");
-        if (!fid) {
-            std::cerr << "ERROR: Cannot open MININEC.INP\n";
-            exit(1);
-        }
+    // std::ifstream fid;
+    // if (INFILE) {
+    //     //fid.open("MININEC.INP");
+    //     fid.open("MININEC_DIPOLE.INP");
+    //     //fid.open("MININEC_VERTICAL.INP");
+    //     if (!fid) {
+    //         std::cerr << "ERROR: Cannot open MININEC.INP\n";
+    //         exit(1);
+    //     }
+    // }
+
+    // //NW = 2;
+    // //g_.NW = 2;
+    // g_.NW = 1;
+
+    const std::vector<WireInput> wires = ReadWires(fileName);
+    if (wires.empty() || wires.size() > static_cast<size_t>(S.MW)) {
+        std::cerr << "ERROR: Wrong number of wires\n";
+        exit(1);
     }
-
-    //NW = 2;
-    //g_.NW = 2;
-    g_.NW = 1;
+    g_.NW = static_cast<int>(wires.size());
 
     g_.N = 0;  // 1162
 
@@ -72,14 +112,19 @@ GeometryData GeometryInput( SimulationState& S)
 
     for (int I = 1; I <= g_.NW; I++) {   // 1163
 
-        int S1 = 0;
-        std::vector<double> XYZ1(4), XYZ2(4);
+        // int S1 = 0;
+        // std::vector<double> XYZ1(4), XYZ2(4);
 
-        if (INFILE) {
-            double rad;
-            ReadInfile(fid, S1, XYZ1, XYZ2, rad);
-           g_.A[I] = rad;
-        }
+        // if (INFILE) {
+        //     double rad;
+        //     ReadInfile(fid, S1, XYZ1, XYZ2, rad);
+        //    g_.A[I] = rad;
+        // }
+
+        int S1 = wires[I-1].segments;
+        std::vector<double> XYZ1 = wires[I-1].end1;
+        std::vector<double> XYZ2 = wires[I-1].end2;
+        g_.A[I] = wires[I-1].radius;
 
         // MATLAB: [ELM,I1,I2] = Connections(...)
         int I1 = 0;

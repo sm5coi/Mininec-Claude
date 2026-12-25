@@ -43,7 +43,10 @@ void NearField() {
 // =================================
 // ========== MAIN PROGRAM =========
 // =================================
-int main() {
+//int main() {
+
+int main(int argc, char* argv[]) {
+        const std::string fileName = argc > 1 ? argv[1] : "MININEC_DIPOLE.INP";
 
 #ifdef _WIN32
     // Kör "chcp 65001" bara på Windows
@@ -57,7 +60,8 @@ int main() {
     FrequencyInput(S);
     S.G = EnvironmentInput();
 
-    S.geom = GeometryInput(S);
+    //S.geom = GeometryInput(S);
+    S.geom = GeometryInput(S, fileName);
 
     PrintCurrents( S);
 
