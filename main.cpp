@@ -6,6 +6,7 @@
 #include <cctype>
 #include <cstdlib>
 #include <filesystem>
+#include <sstream>
 
 #include "SimulationState.hpp"
 #include "FrequencyInput.hpp"
@@ -14,23 +15,38 @@
 
 using namespace std;
 
-int EnvironmentInput() {
+// int EnvironmentInput() {
+//     int g = 0;
+//     while (true) {
+//         std::cout << "ENVIRONMENT (1 = FREE SPACE, -1 = GROUND PLANE): " << std::flush;
+
+//         if (std::cin >> g && (g == 1 || g == -1))
+//             return g;
+
+//         if (std::cin.eof()) {
+//             std::cerr << "\nNo input available.\n";
+//             std::exit(1);
+//         }
+
+//         std::cout << "Please enter 1 or -1.\n";
+//         std::cin.clear();
+//         std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+//     }
+// }
+
+int EnvironmentInput(const std::string& fileName) {
+    std::ifstream fid(fileName);
+    std::string line, key;
     int g = 0;
-    while (true) {
-        std::cout << "ENVIRONMENT (1 = FREE SPACE, -1 = GROUND PLANE): " << std::flush;
 
-        if (std::cin >> g && (g == 1 || g == -1))
+    while (std::getline(fid, line)) {
+        std::istringstream in(line);
+        if (in >> key && key == "environment" && in >> g && (g == 1 || g == -1))
             return g;
-
-        if (std::cin.eof()) {
-            std::cerr << "\nNo input available.\n";
-            std::exit(1);
-        }
-
-        std::cout << "Please enter 1 or -1.\n";
-        std::cin.clear();
-        std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
     }
+
+    std::cerr << "ERROR: Need a line 'environment 1' or 'environment -1'\n";
+    std::exit(1);
 }
 
 void FarFieldCalculation() {
@@ -59,7 +75,8 @@ int main(int argc, char* argv[]) {
     std::cout << S.BSd << S.BSd << std::endl;
 
     FrequencyInput(S);
-    S.G = EnvironmentInput();
+    //S.G = EnvironmentInput();
+    S.G = EnvironmentInput(fileName);
 
     //S.geom = GeometryInput(S);
     std::cout << "INPUT FILE: " << std::filesystem::absolute(fileName).string() << std::endl;
