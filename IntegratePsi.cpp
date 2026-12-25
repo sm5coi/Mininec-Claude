@@ -5,11 +5,18 @@
 
 void IntegratePsi(
     SimulationState& S,
-    double X2, double Y2, double Z2,
-    double V1, double V2, double V3,
+    const PulseVectors& r,
     int FVS,
     double& T1,
     double& T2)
+
+// void IntegratePsi(
+//     SimulationState& S,
+//     double X2, double Y2, double Z2,
+//     double V1, double V2, double V3,
+//     int FVS,
+//     double& T1,
+//     double& T2)
 {
     const GeometryData& g = S.geom;
 
@@ -22,9 +29,12 @@ void IntegratePsi(
     };
 
     // 134 REM ----- MAGNITUDE OF S(U) - S(M)
-    double D0 = std::sqrt(X2*X2 + Y2*Y2 + Z2*Z2);   // 135, 137
+    double D0 = r.u.length();           // 135, 137
     // 136 REM ----- MAGNITUDE OF S(V) - S(M)
-    double D3 = std::sqrt(V1*V1 + V2*V2 + V3*V3);   // 138, 139
+    double D3 = r.v.length();           // 138, 139
+    // double D0 = std::sqrt(X2*X2 + Y2*Y2 + Z2*Z2);   // 135, 137
+    // // 136 REM ----- MAGNITUDE OF S(V) - S(M)
+    // double D3 = std::sqrt(V1*V1 + V2*V2 + V3*V3);   // 138, 139
 
     // 140 REM ----- SQUARE OF WIRE RADIUS
     // 141 A2 = A(P4) * A(P4) In KernelEval()
@@ -96,14 +106,20 @@ void IntegratePsi(
         double T4 = 0.0;            // 169
 
         double TT = (Q[L] + 0.5) / F2;          // 170
-        KernelEval(S, X2, Y2, Z2, V1, V2, V3,   // 171
+        KernelEval(S, r.u.x, r.u.y, r.u.z, r.v.x, r.v.y, r.v.z,
                    TT, I6u,
                    T3, T4);
+        // KernelEval(S, X2, Y2, Z2, V1, V2, V3,   // 171
+        //            TT, I6u,
+        //            T3, T4);
 
         TT = (0.5 - Q[L]) / F2;                 // 172
-        KernelEval(S, X2, Y2, Z2, V1, V2, V3,   // 173
+        KernelEval(S, r.u.x, r.u.y, r.u.z, r.v.x, r.v.y, r.v.z,
                    TT, I6u,
                    T3, T4);
+        // KernelEval(S, X2, Y2, Z2, V1, V2, V3,   // 173
+        //            TT, I6u,
+        //            T3, T4);
         L++;                // 174
         T1 += Q[L] * T3;    // 175
         T2 += Q[L] * T4;    // 176

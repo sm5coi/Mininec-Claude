@@ -31,10 +31,12 @@ void VectorPotentialPsi( SimulationState& S, double& T1, double& T2)
 
     const PulseVectors r = RelativeVectors(S, sm);
 
-    IntegratePsi(S,
-                 r.u.x, r.u.y, r.u.z,
-                 r.v.x, r.v.y, r.v.z,
-                 FVS, T1, T2);
+    IntegratePsi(S, r, FVS, T1, T2);
+
+    // IntegratePsi(S,
+    //              r.u.x, r.u.y, r.u.z,
+    //              r.v.x, r.v.y, r.v.z,
+    //              FVS, T1, T2);
 }
 
 //     double X1 = g.Xa[(int)S.P1];    // 109
