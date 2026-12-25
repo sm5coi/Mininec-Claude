@@ -23,7 +23,7 @@ struct SimulationState
     double G0 = 29.979221;  // Intrinsic impedance of free space divided by 2*pi
     std::string BSd = "********************";
     std:: string Os = "D";
-    char CSd;
+    char CSd = ' ';
 
     // In ImpedanceMatrixFactorization
     std::vector<int> Pa;
