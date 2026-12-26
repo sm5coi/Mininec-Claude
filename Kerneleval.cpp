@@ -27,7 +27,7 @@ void KernelEval(
     double& T4
     )
 {
-    const GeometryData g = S.geom;
+    const GeometryData& g = S.geom;
 
     const double A2 = g.A[S.P4] * g.A[S.P4];
 
