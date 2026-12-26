@@ -93,14 +93,10 @@ void IntegratePsi(
         double T4 = 0.0;            // 169
 
         double TT = (Q[L] + 0.5) / F2;          // 170
-        KernelEval(S, r.u.x, r.u.y, r.u.z, r.v.x, r.v.y, r.v.z,
-                   TT, I6u,
-                   T3, T4);
+        KernelEval(S, r, TT, I6u, T3, T4);
 
         TT = (0.5 - Q[L]) / F2;                 // 172
-        KernelEval(S, r.u.x, r.u.y, r.u.z, r.v.x, r.v.y, r.v.z,
-                   TT, I6u,
-                   T3, T4);
+        KernelEval(S, r, TT, I6u, T3, T4);
 
         L++;                // 174
         T1 += Q[L] * T3;    // 175

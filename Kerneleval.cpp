@@ -5,15 +5,24 @@
 
 // KernelEval: translation of NEC/MININEC core routine
 
+// void KernelEval(
+//     SimulationState& S,
+//     double X2, double Y2, double Z2,
+//     double V1, double V2, double V3,
+//     double T,
+//     //double W,
+//     //double SRM,
+//     double I6u,
+//     //double Ap4,
+//     double& T3,
+//     double& T4
+//     )
+
 void KernelEval(
     SimulationState& S,
-    double X2, double Y2, double Z2,
-    double V1, double V2, double V3,
+    const PulseVectors& r,
     double T,
-    //double W,
-    //double SRM,
     double I6u,
-    //double Ap4,
     double& T3,
     double& T4
     )
@@ -23,23 +32,13 @@ void KernelEval(
     const double A2 = g.A[S.P4] * g.A[S.P4];
 
     // 27 REM ********** KERNEL EVALUATION OF INTEGRALS I2 & I3 **********
-    double X3, Y3, Z3;
 
-    // MATLAB: if K>=0 else branch
-    if (S.K >= 0)                   // 28
-    {
-        X3 = X2 + T * (V1 - X2);    // 29
-        Y3 = Y2 + T * (V2 - Y2);    // 30
-        Z3 = Z2 + T * (V3 - Z2);    // 31
-    }
-    else
-    {
-        X3 = V1 + T * (X2 - V1);    // 33
-        Y3 = V2 + T * (Y2 - V2);    // 34
-        Z3 = V3 + T * (Z2 - V3);    // 35
-    }
+    const Vec3 p = (S.K >= 0)
+                       ? r.u + (r.v - r.u) * T         // 29-31
+                       : r.v + (r.u - r.v) * T;        // 33-35
 
-    double D3 = X3*X3 + Y3*Y3 + Z3*Z3;  // 36
+    double D3 = p.x*p.x + p.y*p.y + p.z*p.z;  // 36
+
     double D;
 
     // 37 REM ----- MOD FOR SMALL RADIUS TO WAVELENGTH RATIO
