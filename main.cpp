@@ -49,15 +49,6 @@ int main(int argc, char* argv[]) {
     std::cout << "INPUT FILE: " << std::filesystem::absolute(fileName).string() << std::endl;
     S.geom = GeometryInput(S, input);
 
-    // //FrequencyInput(S);
-    // FrequencyInput(S, fileName);
-    // //S.G = EnvironmentInput();
-    // S.G = EnvironmentInput(fileName);
-
-    // //S.geom = GeometryInput(S);
-    // std::cout << "INPUT FILE: " << std::filesystem::absolute(fileName).string() << std::endl;
-    // S.geom = GeometryInput(S, fileName);
-
     PrintCurrents( S);
 
     /*

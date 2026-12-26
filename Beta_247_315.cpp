@@ -55,8 +55,6 @@ void Beta_247_315(
     // 271 REM ----- IMAGINARY PART OF VECTOR POTENTIAL CONTRIBUTION
     double D2 = S.W2 * (X3*T5 + Y3*T6 + Z3*T7);                         // 272
 
-
-
     Sub_273_312(
         S,
         g,

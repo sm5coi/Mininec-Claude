@@ -14,8 +14,6 @@ std::vector<std::vector<int>> GeometryOutput(
     const std::vector<double>& A,
     std::vector<std::vector<int>> Cp)
 {
-    //std::vector<std::vector<int>> Cp;
-
     int K = 1;
     int J = 0;
 

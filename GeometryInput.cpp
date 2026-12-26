@@ -1,8 +1,5 @@
 ﻿#include <iostream>
-//#include <fstream>
 #include <cmath>
-//#include <sstream>
-//#include <string>
 #include "GeometryInput.hpp"
 #include "GeometryOutput.hpp"
 #include "Connections.hpp"

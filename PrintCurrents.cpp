@@ -1,6 +1,5 @@
 ﻿#include "PrintCurrents.hpp"
 #include "ImpedanceMatrix.hpp"
-//#include "SimulationState.hpp"
 #include "GeometryData.hpp"
 #include <iostream>
 #include <complex>
