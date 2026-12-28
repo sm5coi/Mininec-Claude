@@ -13,7 +13,7 @@ void ImpedanceMatrix(SimulationState& S)
     std::cout << "Entry of buildZ" << std::endl;
     buildZ( S);
 
-    // AdditionOfLoads()
+     // AdditionOfLoads()
 
     std::cout << "Entry of Factorization" << std::endl;
     Factorization( S);

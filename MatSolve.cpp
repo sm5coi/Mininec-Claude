@@ -31,7 +31,7 @@ void MatSolve(SimulationState& S)
     for (int K = 1; K <= g.N -1; ++K)    //   439 FOR K = 1 TO N - 1
     {
         int I1 = S.Pa[K];       // 440 I1 = P(K)
-        if (I1 != S.Pa[K])      // 441 IF I1 = K THEN 448
+        if (I1 != K)      // 441 IF I1 = K THEN 448
         {
             double T1 = S.CR[K];    // 442 T1 = CR(K)
             double T2 = S.CI[K];    // 443 T2 = CI(K)

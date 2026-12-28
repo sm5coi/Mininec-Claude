@@ -1,6 +1,7 @@
 ﻿#include <iostream>
 #include <vector>
 #include <cmath>
+#include <iomanip>
 #include "Connections.hpp"
 
 static void WriteConnection(
@@ -22,7 +23,9 @@ static void WriteConnection(
               << "\t\t" << I1 << "\n";
 
     std::cout << XYZ2[1] << "\t" << XYZ2[2] << "\t" << XYZ2[3]
-              << "\t" << A << "\t" << I2 << "\t " << S1 << "\n\n";
+              << "\t" << std::setprecision(5) << A << std::setprecision(3)
+              << "\t" << I2 << "\t " << S1 << "\n\n";
+
 }
 
 // ======================================================================

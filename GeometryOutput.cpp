@@ -28,7 +28,7 @@ std::vector<std::vector<int>> GeometryOutput(
             std::cout << std::setw(8) << X[I1] << "\t"
                       << std::setw(8) << Y[I1] << "\t"
                       << std::setw(8) << Z[I1] << "\t"
-                      << std::setw(8) << A[Wp[I]] << "\t"
+                      << std::setw(7) << std::setprecision(5) << A[Wp[I]] << std::setprecision(4) << "\t"
                       << std::setw(4) << Cp[I][1] << "\t"
                       << std::setw(4) << Cp[I][2] << "\t"
                       << std::setw(4) << I << "\n";
@@ -68,7 +68,7 @@ std::vector<std::vector<int>> GeometryOutput(
                 std::cout << std::setw(8) << X[I1] << "\t"
                           << std::setw(8) << Y[I1] << "\t"
                           << std::setw(8) << Z[I1] << "\t"
-                          << std::setw(8) << A[Wp[I]] << "\t"
+                          << std::setw(6) << std::setprecision(5) << A[Wp[I]] << std::setprecision(4) << "\t"
                           << std::setw(4) << Cp[I][1] << "\t"
                           << std::setw(4) << Cp[I][2] << "\t"
                           << std::setw(4) << I << "\n";
