@@ -24,7 +24,9 @@ void VectorPotentialPsi( SimulationState& S, double& T1, double& T2)
     }
 
     const int i = static_cast<int>(S.P1);
-    const Vec3 sm{g.Xa[i], g.Ya[i], g.Za[i]};      // 109-111
+    //const Vec3 sm{g.Xa[i], g.Ya[i], g.Za[i]};      // 109-111
+
+    const Vec3 sm = g.point(i);                          // 109-111
 
     const PulseVectors r = RelativeVectors(S, sm);
 

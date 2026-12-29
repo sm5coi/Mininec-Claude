@@ -28,9 +28,11 @@ void ScalarPotentialPsi( SimulationState& S, double& T1, double& T2)
     int I4 = static_cast<int>(std::floor(S.P1));    // 94
     int I5 = I4 + 1;                                // 95
 
-    const Vec3 sm{(g.Xa[I4] + g.Xa[I5]) / 2.0,     // 96
-                  (g.Ya[I4] + g.Ya[I5]) / 2.0,     // 97
-                  (g.Za[I4] + g.Za[I5]) / 2.0};    // 98
+    // const Vec3 sm{(g.Xa[I4] + g.Xa[I5]) / 2.0,     // 96
+    //               (g.Ya[I4] + g.Ya[I5]) / 2.0,     // 97
+    //               (g.Za[I4] + g.Za[I5]) / 2.0};    // 98
+
+    const Vec3 sm = (g.point(I4) + g.point(I5)) * 0.5;   // 96-98
 
     const PulseVectors r = RelativeVectors(S, sm);
 
