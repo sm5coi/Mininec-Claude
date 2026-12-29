@@ -1,0 +1,76 @@
+                   ****************************************
+                     MINI-NUMERICAL ELECTROMAGNETICS CODE
+                                   MININEC
+                       12-29-2026              19:12:30
+                   ****************************************
+ 
+FREQUENCY (MHZ): 299.8 
+    WAVE LENGTH =  1  METERS
+ 
+ENVIRONMENT (+1 FOR FREE SPACE, -1 FOR GROUND PLANE):  1 
+ 
+NO. OF WIRES: 2 
+ 
+WIRE NO. 1 
+            COORDINATES                                 END         NO. OF
+   X             Y             Z          RADIUS     CONNECTION     SEGMENTS
+ 0             0            -.25                         0 
+ 0             0             0             .001          0             5 
+ 
+WIRE NO. 2 
+            COORDINATES                                 END         NO. OF
+   X             Y             Z          RADIUS     CONNECTION     SEGMENTS
+ 0             0             0                           1 
+ 0             0             .25           .001          0             5 
+ 
+                  **** ANTENNA GEOMETRY ****
+ 
+WIRE NO.  1  COORDINATES                                CONNECTION PULSE
+X             Y             Z             RADIUS        END1 END2  NO.
+ 0             0            -.2            .001           0    1    1
+ 0             0            -.15           .001           1    1    2
+ 0             0            -.1            .001           1    1    3
+ 0             0            -.05           .001           1    0    4
+ 
+WIRE NO.  2  COORDINATES                                CONNECTION PULSE
+X             Y             Z             RADIUS        END1 END2  NO.
+ 0             0             0             .001           1    2    5
+ 0             0             .05           .001           2    2    6
+ 0             0             .1            .001           2    2    7
+ 0             0             .15           .001           2    2    8
+ 0             0             .2            .001           2    0    9
+ 
+NO. OF SOURCES :  1 
+NUMBER OF LOADS 0 
+ 
+FILL MATRIX  : 119:15:00
+FACTOR MATRIX: 019:15:01
+ 
+********************    SOURCE DATA     ********************
+PULSE  5      VOLTAGE = ( 1 , 0 J)
+              CURRENT = ( 1.004273E-02 ,-4.811481E-03 J)
+              IMPEDANCE = ( 80.98532 , 38.80012 J)
+              POWER =  5.021367E-03  WATTS
+ 
+********************    CURRENT DATA    ********************
+ 
+WIRE NO.  1 :
+PULSE         REAL          IMAGINARY     MAGNITUDE     PHASE
+ NO.          (AMPS)        (AMPS)        (AMPS)        (DEGREES)
+E              0             0             0             0 
+ 1             3.410081E-03 -2.197509E-03  4.056809E-03 -32.79836 
+ 2             6.145265E-03 -3.791938E-03  7.221015E-03 -31.67667 
+ 3             8.251569E-03 -4.827245E-03  9.559846E-03 -30.32803 
+ 4             9.58562E-03  -5.216486E-03  .0109131     -28.55499 
+J              1.004273E-02 -4.811481E-03  1.113584E-02 -25.59911 
+ 
+WIRE NO.  2 :
+PULSE         REAL          IMAGINARY     MAGNITUDE     PHASE
+ NO.          (AMPS)        (AMPS)        (AMPS)        (DEGREES)
+J              1.004273E-02 -4.811481E-03  1.113584E-02 -25.59911 
+ 6             9.585633E-03 -5.216493E-03  1.091312E-02 -28.55499 
+ 7             8.251596E-03 -4.82726E-03   9.559877E-03 -30.32803 
+ 8             6.145292E-03 -3.791954E-03  7.221047E-03 -31.67667 
+ 9             3.410098E-03 -2.197519E-03  4.056828E-03 -32.79834 
+E              0             0             0             0 
+
