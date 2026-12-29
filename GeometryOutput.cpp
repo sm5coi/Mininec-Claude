@@ -8,9 +8,10 @@ std::vector<std::vector<int>> GeometryOutput(
     const std::vector<int>& Wp,
     int NW,
     const std::vector<std::vector<int>>& Na,
-    const std::vector<double>& X,
-    const std::vector<double>& Y,
-    const std::vector<double>& Z,
+    // const std::vector<double>& X,
+    // const std::vector<double>& Y,
+    // const std::vector<double>& Z,
+    const GeometryData& g,                  // ersätter X, Y och Z
     const std::vector<double>& A,
     std::vector<std::vector<int>> Cp)
 {
@@ -25,9 +26,10 @@ std::vector<std::vector<int>> GeometryOutput(
 
         if (K > NW || K == J)
         {
-            std::cout << std::setw(8) << X[I1] << "\t"
-                      << std::setw(8) << Y[I1] << "\t"
-                      << std::setw(8) << Z[I1] << "\t"
+            const Vec3 p = g.point(I1);
+            std::cout << std::setw(8) << p.x << "\t"
+                      << std::setw(8) << p.y << "\t"
+                      << std::setw(8) << p.z << "\t"
                       << std::setw(7) << std::setprecision(5) << A[Wp[I]] << std::setprecision(4) << "\t"
                       << std::setw(4) << Cp[I][1] << "\t"
                       << std::setw(4) << Cp[I][2] << "\t"
@@ -65,9 +67,10 @@ std::vector<std::vector<int>> GeometryOutput(
 
             if (Na[K][1] != 0 || Na[K][2] != 0)
             {
-                std::cout << std::setw(8) << X[I1] << "\t"
-                          << std::setw(8) << Y[I1] << "\t"
-                          << std::setw(8) << Z[I1] << "\t"
+                const Vec3 p = g.point(I1);
+                std::cout << std::setw(8) << p.x << "\t"
+                          << std::setw(8) << p.y << "\t"
+                          << std::setw(8) << p.z << "\t"
                           << std::setw(6) << std::setprecision(5) << A[Wp[I]] << std::setprecision(4) << "\t"
                           << std::setw(4) << Cp[I][1] << "\t"
                           << std::setw(4) << Cp[I][2] << "\t"

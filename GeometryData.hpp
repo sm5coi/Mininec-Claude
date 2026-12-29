@@ -2,6 +2,7 @@
 #define GEOMETRYDATA_HPP
 
 #include <vector>
+#include "Vec3.hpp"
 
 struct GeometryData
 {
@@ -19,6 +20,17 @@ struct GeometryData
     std::vector<std::vector<double>> ELM;
     std::vector<int> J1a;
     std::vector<std::vector<int>> J2a;
+
+    // Brytpunkt nummer i
+    Vec3 point(int i) const { return {Xa[i], Ya[i], Za[i]}; }
+
+    // Heltal = brytpunkt, annars mitten av segmentet
+    Vec3 pointAt(double p) const
+    {
+        const int i = static_cast<int>(p);
+        return (i == p) ? point(i) : (point(i) + point(i + 1)) * 0.5;
+    }
+
 };
 
 #endif // GEOMETRYDATA_HPP

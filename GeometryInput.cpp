@@ -152,8 +152,8 @@ GeometryData GeometryInput(SimulationState& S, const InputFile& input)
     } // end FOR
 
     //   GEOMETRY OUTPUT
-    g_.Cp = GeometryOutput(g_.N, g_.Wp, g_.NW, g_.Na, g_.Xa, g_.Ya, g_.Za, g_.A, g_.Cp);
-
+    //g_.Cp = GeometryOutput(g_.N, g_.Wp, g_.NW, g_.Na, g_.Xa, g_.Ya, g_.Za, g_.A, g_.Cp);
+    g_.Cp = GeometryOutput(g_.N, g_.Wp, g_.NW, g_.Na, g_, g_.A, g_.Cp);
     ExcitationInput(S, g_.N, input.source());
 
     S.FLG = 0;
