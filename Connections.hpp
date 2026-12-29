@@ -2,13 +2,16 @@
 #define CONNECTIONS_HPP
 
 #include <vector>
+#include "Vec3.hpp"
 
 void Connections(
     int I,
     int NW,
     int G,
-    const std::vector<double>& XYZ1,
-    const std::vector<double>& XYZ2,
+    // const std::vector<double>& XYZ1,
+    // const std::vector<double>& XYZ2,
+    const Vec3& XYZ1,
+    const Vec3& XYZ2,
     const std::vector<double>& A,
     int S1,
     std::vector<std::vector<double>>& ELM,

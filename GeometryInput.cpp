@@ -40,8 +40,10 @@ GeometryData GeometryInput(SimulationState& S, const InputFile& input)
 
     for (int I = 1; I <= g_.NW; I++) {   // 1163
         int S1 = wires[I-1].segments;
-        std::vector<double> XYZ1 = wires[I-1].end1;
-        std::vector<double> XYZ2 = wires[I-1].end2;
+        const Vec3 XYZ1 = wires[I-1].end1;
+        const Vec3 XYZ2 = wires[I-1].end2;
+        // std::vector<double> XYZ1 = wires[I-1].end1;
+        // std::vector<double> XYZ2 = wires[I-1].end2;
         g_.A[I] = wires[I-1].radius;
 
         // MATLAB: [ELM,I1,I2] = Connections(...)
@@ -52,17 +54,19 @@ GeometryData GeometryInput(SimulationState& S, const InputFile& input)
         Connections(I, g_.NW, S.G, XYZ1, XYZ2, g_.A, S1, g_.ELM, g_.J1a, g_.J2a, I1, I2);
 
         // direction cosines
-        std::vector<double> XYZ3(4);
+        //std::vector<double> XYZ3(4);
 
-        XYZ3[1] = XYZ2[1] - XYZ1[1];    // 1190
-        XYZ3[2] = XYZ2[2] - XYZ1[2];    // 1191
-        XYZ3[3] = XYZ2[3] - XYZ1[3];    // 1192
+        // XYZ3.x = XYZ2.x - XYZ1.x;    // 1190
+        // XYZ3.y = XYZ2.y - XYZ1.y;    // 1191
+        // XYZ3.z = XYZ2.z - XYZ1.z;    // 1192
+        const Vec3 XYZ3 = XYZ2 - XYZ1;      // 1190-1192
+        const double D = XYZ3.length();     // 1193
 
-        double D = std::sqrt(XYZ3[1]*XYZ3[1] + XYZ3[2]*XYZ3[2] + XYZ3[3]*XYZ3[3]); // 1193
+        //double D = std::sqrt(XYZ3.x*XYZ3.x + XYZ3.y*XYZ3.y + XYZ3.z*XYZ3.z); // 1193
 
-        g_.CABG[I][1] = XYZ3[1]/D;  // 1194
-        g_.CABG[I][2] = XYZ3[2]/D;  // 1195
-        g_.CABG[I][3] = XYZ3[3]/D;  // 1196
+        g_.CABG[I][1] = XYZ3.x/D;  // 1194
+        g_.CABG[I][2] = XYZ3.y/D;  // 1195
+        g_.CABG[I][3] = XYZ3.z/D;  // 1196
 
         g_.Sa[I] = (D / S1);        // 1197
 
@@ -99,11 +103,12 @@ GeometryData GeometryInput(SimulationState& S, const InputFile& input)
             int I1idx = N1 + 2*(I-1);   //1217
             int I3 = I1idx;             // 1218
 
-            // g_.Xa[I1idx] = XYZ1[1];     // 1219
-            // g_.Ya[I1idx] = XYZ1[2];     // 1220
-            // g_.Za[I1idx] = XYZ1[3];     // 1221
+            // g_.Xa[I1idx] = XYZ1.x;     // 1219
+            // g_.Ya[I1idx] = XYZ1.y;     // 1220
+            // g_.Za[I1idx] = XYZ1.z;     // 1221
 
-            g_.points[I1idx] = {XYZ1[1], XYZ1[2], XYZ1[3]};             // 1219-1221
+            // g_.points[I1idx] = {XYZ1.x, XYZ1.y, XYZ1.z};             // 1219-1221
+            g_.points[I1idx] = XYZ1;        // 1219-1221
 
             if (g_.Cp[N1][1] != 0) {    // 1222
                 int II = std::abs(g_.Cp[N1][1]);                        // 1223
@@ -128,13 +133,13 @@ GeometryData GeometryInput(SimulationState& S, const InputFile& input)
 
             for (int I4 = I1idx+1; I4 <= I6; ++I4) {                    // 1231
                 int J = I4 - I3;                                        // 1232
-                // g_.Xa[I4] = XYZ1[1] + J*XYZ3[1]/S1;                     // 1233
-                // g_.Ya[I4] = XYZ1[2] + J*XYZ3[2]/S1;                     // 1234
-                // g_.Za[I4] = XYZ1[3] + J*XYZ3[3]/S1;                     // 1235
+                // g_.Xa[I4] = XYZ1.x + J*XYZ3.x/S1;                     // 1233
+                // g_.Ya[I4] = XYZ1.y + J*XYZ3.y/S1;                     // 1234
+                // g_.Za[I4] = XYZ1.z + J*XYZ3.z/S1;                     // 1235
 
-                g_.points[I4] = {XYZ1[1] + J*XYZ3[1]/S1,                // 1233-1235
-                                 XYZ1[2] + J*XYZ3[2]/S1,
-                                 XYZ1[3] + J*XYZ3[3]/S1};
+                g_.points[I4] = {XYZ1.x + J*XYZ3.x/S1,                // 1233-1235
+                                 XYZ1.y + J*XYZ3.y/S1,
+                                 XYZ1.z + J*XYZ3.z/S1};
             }
 
             if (g_.Cp[g_.N][2] != 0) {                                  // 1237
@@ -160,16 +165,19 @@ GeometryData GeometryInput(SimulationState& S, const InputFile& input)
             // single segment  0 pulse case
             int I1idx = N1 + 2*(I-1);           // 1247
 
-            // g_.Xa[I1idx]   = XYZ1[1];           // 1248
-            // g_.Ya[I1idx]   = XYZ1[2];           // 1249
-            // g_.Za[I1idx]   = XYZ1[3];           // 1250
+            // g_.Xa[I1idx]   = XYZ1.x;           // 1248
+            // g_.Ya[I1idx]   = XYZ1.y;           // 1249
+            // g_.Za[I1idx]   = XYZ1.z;           // 1250
 
-            // g_.Xa[I1idx+1] = XYZ2[1];           // 1252
-            // g_.Ya[I1idx+1] = XYZ2[2];           // 1253
-            // g_.Za[I1idx+1] = XYZ2[3];           // 1254
+            // g_.Xa[I1idx+1] = XYZ2.x;           // 1252
+            // g_.Ya[I1idx+1] = XYZ2.y;           // 1253
+            // g_.Za[I1idx+1] = XYZ2.z;           // 1254
 
-            g_.points[I1idx]   = {XYZ1[1], XYZ1[2], XYZ1[3]};
-            g_.points[I1idx+1] = {XYZ2[1], XYZ2[2], XYZ2[3]};
+            g_.points[I1idx]   = XYZ1;      // 1248-1250
+            g_.points[I1idx+1] = XYZ2;      // 1252-1254
+
+            // g_.points[I1idx]   = {XYZ1.x, XYZ1.y, XYZ1.z};
+            // g_.points[I1idx+1] = {XYZ2.x, XYZ2.y, XYZ2.z};
         }
 
     } // end FOR

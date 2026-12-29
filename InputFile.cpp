@@ -37,7 +37,8 @@ InputFile::InputFile(const std::string& fileName)
             double n, x1, y1, z1, x2, y2, z2, r;
             ok = static_cast<bool>(wire >> n >> x1 >> y1 >> z1 >> x2 >> y2 >> z2 >> r);
             if (ok)
-                m_wires.push_back({static_cast<int>(n), {0.0, x1, y1, z1}, {0.0, x2, y2, z2}, r});
+                m_wires.push_back({static_cast<int>(n), {x1, y1, z1}, {x2, y2, z2}, r});
+                //m_wires.push_back({static_cast<int>(n), {0.0, x1, y1, z1}, {0.0, x2, y2, z2}, r});
         }
         if (!ok) fail("Bad line: " + line);
     }

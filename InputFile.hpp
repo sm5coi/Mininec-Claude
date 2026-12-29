@@ -3,10 +3,11 @@
 
 #include <string>
 #include <vector>
+#include "Vec3.hpp"
 
 struct WireInput {
     int segments;
-    std::vector<double> end1, end2;   // index 1..3
+    Vec3 end1, end2;
     double radius;
 };
 
