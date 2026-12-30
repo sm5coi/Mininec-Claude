@@ -18,7 +18,8 @@ struct GeometryData
     // std::vector<double> Ya;
     // std::vector<double> Za;
     std::vector<Vec3> points;       // brytpunkter, index från 1
-    std::vector<std::vector<double>> ELM;
+    // std::vector<std::vector<double>> ELM;
+    std::vector<Vec3> ELM;
     std::vector<int> J1a;
     std::vector<std::vector<int>> J2a;
 

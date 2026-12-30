@@ -44,7 +44,8 @@ void Connections(
     const Vec3& XYZ2,
     const std::vector<double>& A,
     int S1,
-    std::vector<std::vector<double>>& ELM,
+    // std::vector<std::vector<double>>& ELM,
+    std::vector<Vec3>& ELM,
     std::vector<int>& J1a,
     std::vector<std::vector<int>>& J2a,
     int &I1,
@@ -59,13 +60,16 @@ void Connections(
         J2a.resize(NW + 5, std::vector<int>(3, 0));
 
     // Equivalent logic
-    ELM[I][1] = XYZ1.x;
-    ELM[I][2] = XYZ1.y;
-    ELM[I][3] = XYZ1.z;
+    // ELM[I][1] = XYZ1.x;
+    // ELM[I][2] = XYZ1.y;
+    // ELM[I][3] = XYZ1.z;
 
-    ELM[I+NW][1] = XYZ2.x;
-    ELM[I+NW][2] = XYZ2.y;
-    ELM[I+NW][3] = XYZ2.z;
+    // ELM[I+NW][1] = XYZ2.x;
+    // ELM[I+NW][2] = XYZ2.y;
+    // ELM[I+NW][3] = XYZ2.z;
+
+    ELM[I]    = XYZ1;
+    ELM[I+NW] = XYZ2;
 
     int Gp = 0;
     I1 = 0;
@@ -90,9 +94,10 @@ void Connections(
         for (int J = 1; J <= I-1; ++J) {
 
             // END1 to END1
-            if (XYZ1.x == ELM[J][1] &&
-                XYZ1.y == ELM[J][2] &&
-                XYZ1.z == ELM[J][3])
+            // if (XYZ1.x == ELM[J][1] &&
+            //     XYZ1.y == ELM[J][2] &&
+            //     XYZ1.z == ELM[J][3])
+            if (XYZ1 == ELM[J])          // END1 to END1
             {
                 I1 = -J;
                 J2a[I][1] = J;
@@ -101,9 +106,10 @@ void Connections(
             }
 
             // END1 to END2
-            if (XYZ1.x == ELM[J+NW][1] &&
-                XYZ1.y == ELM[J+NW][2] &&
-                XYZ1.z == ELM[J+NW][3])
+            // if (XYZ1.x == ELM[J+NW][1] &&
+            //     XYZ1.y == ELM[J+NW][2] &&
+            //     XYZ1.z == ELM[J+NW][3])
+            if (XYZ1 == ELM[J+NW])       // END1 to END2
             {
                 I1 = J;
                 J2a[I][1] = J;
@@ -137,9 +143,10 @@ void Connections(
 
             for (int J = 1; J <= I-1; ++J) {
 
-                if (XYZ1.x == ELM[J][1] &&
-                    XYZ1.y == ELM[J][2] &&
-                    XYZ1.z == ELM[J][3])
+                // if (XYZ1.x == ELM[J][1] &&
+                //     XYZ1.y == ELM[J][2] &&
+                //     XYZ1.z == ELM[J][3])
+                if (XYZ1 == ELM[J])          // END1 to END1
                 {
                     I1 = -J;
                     J2a[I][1] = J;
@@ -147,9 +154,10 @@ void Connections(
                     break;
                 }
 
-                if (XYZ1.x == ELM[J+NW][1] &&
-                    XYZ1.y == ELM[J+NW][2] &&
-                    XYZ1.z == ELM[J+NW][3])
+                // if (XYZ1.x == ELM[J+NW][1] &&
+                //     XYZ1.y == ELM[J+NW][2] &&
+                //     XYZ1.z == ELM[J+NW][3])
+                if (XYZ1 == ELM[J+NW])       // END1 to END2
                 {
                     I1 = J;
                     J2a[I][1] = J;
@@ -178,9 +186,10 @@ void Connections(
         if (I != 1) {
             for (int J = 1; J <= I-1; ++J) {
 
-                if (XYZ2.x == ELM[J+NW][1] &&
-                    XYZ2.y == ELM[J+NW][2] &&
-                    XYZ2.z == ELM[J+NW][3])
+                // if (XYZ2.x == ELM[J+NW][1] &&
+                //     XYZ2.y == ELM[J+NW][2] &&
+                //     XYZ2.z == ELM[J+NW][3])
+                if (XYZ2 == ELM[J+NW])       // END2 to END2
                 {
                     I2 = -J;
                     J2a[I][2] = J;
@@ -188,9 +197,10 @@ void Connections(
                     break;
                 }
 
-                if (XYZ2.x == ELM[J][1] &&
-                    XYZ2.y == ELM[J][2] &&
-                    XYZ2.z == ELM[J][3])
+                // if (XYZ2.x == ELM[J][1] &&
+                //     XYZ2.y == ELM[J][2] &&
+                //     XYZ2.z == ELM[J][3])
+                if (XYZ2 == ELM[J])          // END2 to END1
                 {
                     I2 = J;
                     J2a[I][2] = J;

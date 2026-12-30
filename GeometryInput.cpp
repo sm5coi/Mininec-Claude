@@ -25,7 +25,8 @@ GeometryData GeometryInput(SimulationState& S, const InputFile& input)
     g_.Sa.resize(S.MW+1);
     g_.CABG.resize(S.MW+1, std::vector<double>(4, 0.0));
 
-    g_.ELM.assign(S.MW+S.MP, std::vector<double>(4, 0.0));
+    // g_.ELM.assign(S.MW+S.MP, std::vector<double>(4, 0.0));
+    g_.ELM.assign(S.MW+S.MP, Vec3{});
 
     // make Cp, Wp, Na large enough for pulses
     g_.Cp.resize(S.MP+1, std::vector<int>(3, 0));
