@@ -64,6 +64,9 @@ mininec_test(tunn_dipol MININEC_THIN.INP     "7\\.7182[0-9]e\\+01 , 4\\.175[45][
 mininec_test(tva_tradar MININEC_2WIRE.INP    "8\\.0985[0-9]e\\+01 , 3\\.(8799|8800)[0-9]e\\+01j")
 mininec_test(l_antenn   MININEC_L.INP        "3\\.1168[0-9]e\\+02 , -4\\.68(19|20)[0-9]e\\+02j")
 
+# Fler pulser an MININEC3:s grans 50. Referensen kommer fran C++, inte fran BASIC.
+mininec_test(stor_dipol tests/large_dipole.inp "8\\.3313[0-9]e\\+01 , 4\\.484[89][0-9]e\\+01j")
+
 # ----- Felaktiga indata ska stoppas -----
 function(mininec_error_test name inputFile message)
     add_test(NAME ${name}

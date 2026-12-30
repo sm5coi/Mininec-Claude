@@ -9,7 +9,7 @@ void ZMatrix::reset(int n)
 
 void ZMatrix::factorize()
 {
-    m_Pa.resize(50);
+    m_Pa.resize(m_N+1);
 
     // 381 X = N
     // 382 PCTN = X * (X - 1) * (X + X - 1)

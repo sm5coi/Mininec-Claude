@@ -8,8 +8,8 @@ void MatSolve(SimulationState& S)
 {
     const Geometry& g = S.geom;
 
-    S.CR.resize(50);
-    S.CI.resize(50);
+    S.CR.resize(g.N() + 1);
+    S.CI.resize(g.N() + 1);
 
     // 426 REM ********** SOLVE **********
     // 427 REM ----- COMPUTE RIGHT HAND SIDE

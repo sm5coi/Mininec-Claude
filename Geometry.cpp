@@ -1,5 +1,6 @@
 ﻿#include <iostream>
 #include <cmath>
+#include <algorithm>
 #include "Geometry.hpp"
 #include "InputFile.hpp"
 #include "GeometryOutput.hpp"
@@ -10,7 +11,7 @@
 Geometry::Geometry(SimulationState& S, const InputFile& input)
 {
     const std::vector<WireInput>& wires = input.wires();
-    if (wires.empty() || wires.size() > static_cast<size_t>(S.MW)) {
+    if (wires.empty()) {
         std::cerr << "ERROR: Wrong number of wires\n";
         exit(1);
     }
@@ -18,20 +19,24 @@ Geometry::Geometry(SimulationState& S, const InputFile& input)
 
     m_N = 0;  // 1162
 
-    // resize arrays generously
-    m_A.resize(S.MW+1);
+    // Storlekarna bestäms av antennen (MININEC3 hade fasta gränser)
+    int segments = 0;
+    for (const WireInput& w : wires) segments += std::max(0, w.segments);
+    const int maxPulses = segments + m_NW;          // högst en extra puls per tråd
+    const int maxPoints = maxPulses + 2*m_NW;       // två extra brytpunkter per tråd
 
-    m_Sa.resize(S.MW+1);
-    m_CABG.resize(S.MW+1);
+    m_A.resize(m_NW+1);
 
-    m_ELM.assign(S.MW+S.MP, Vec3{});
+    m_Sa.resize(m_NW+1);
+    m_CABG.resize(m_NW+1);
 
-    // make Cp, Wp, Na large enough for pulses
-    m_Cp.resize(S.MP+1, std::vector<int>(3, 0));
-    m_Wp.resize(S.MP+1, 0);
-    m_Na.resize(S.MW+1, std::vector<int>(3, 0));
+    m_ELM.assign(2*m_NW+1, Vec3{});
 
-    m_points.resize(S.MS+1);           // 6
+    m_Cp.resize(maxPulses+1, std::vector<int>(3, 0));
+    m_Wp.resize(maxPulses+1, 0);
+    m_Na.resize(m_NW+1, std::vector<int>(3, 0));
+
+    m_points.resize(maxPoints+1);      // 6
 
     for (int I = 1; I <= m_NW; I++) {   // 1163
         int S1 = wires[I-1].segments;
