@@ -6,11 +6,10 @@ set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 add_executable(Mininec-Claude
-    GeometryInput.hpp
     Connections.hpp
     GeometryOutput.hpp
     Connections.cpp
-    GeometryInput.cpp
+    Geometry.cpp
     GeometryOutput.cpp
     Geometry.hpp
     SimulationState.hpp

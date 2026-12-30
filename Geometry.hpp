@@ -10,6 +10,9 @@ class InputFile;
 class Geometry
 {
 public:
+    Geometry() = default;                                       // tom geometri
+    Geometry(SimulationState& S, const InputFile& input);       // byggs från indatafilen
+
     int N() const { return m_N; }      // antal pulser
     int NW() const { return m_NW; }    // antal trådar
 
@@ -34,9 +37,6 @@ public:
         return (i == p) ? point(i) : (point(i) + point(i + 1)) * 0.5;
     }
 private:
-    // Bygger upp geometrin, tills det blir en konstruktor
-    friend Geometry GeometryInput(SimulationState& S, const InputFile& input);
-
     int m_N = 0;
     int m_NW = 0;
 };

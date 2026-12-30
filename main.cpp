@@ -10,7 +10,6 @@
 
 #include "SimulationState.hpp"
 #include "FrequencyInput.hpp"
-#include "GeometryInput.hpp"
 #include "PrintCurrents.hpp"
 #include "InputFile.hpp"
 
@@ -47,7 +46,7 @@ int main(int argc, char* argv[]) {
     FrequencyInput(S, input.frequency());
     S.G = input.environment();
     std::cout << "INPUT FILE: " << std::filesystem::absolute(fileName).string() << std::endl;
-    S.geom = GeometryInput(S, input);
+    S.geom = Geometry(S, input);
 
     PrintCurrents( S);
 

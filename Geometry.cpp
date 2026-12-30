@@ -1,0 +1,148 @@
+﻿#include <iostream>
+#include <cmath>
+#include "Geometry.hpp"
+#include "InputFile.hpp"
+#include "GeometryOutput.hpp"
+#include "Connections.hpp"
+#include "ExcitationInput.hpp"
+#include "SimulationState.hpp"
+
+Geometry::Geometry(SimulationState& S, const InputFile& input)
+{
+    const std::vector<WireInput>& wires = input.wires();
+    if (wires.empty() || wires.size() > static_cast<size_t>(S.MW)) {
+        std::cerr << "ERROR: Wrong number of wires\n";
+        exit(1);
+    }
+    m_NW = static_cast<int>(wires.size());
+
+    m_N = 0;  // 1162
+
+    // resize arrays generously
+    A.resize(S.MW+1);
+
+    Sa.resize(S.MW+1);
+    CABG.resize(S.MW+1);
+
+    ELM.assign(S.MW+S.MP, Vec3{});
+
+    // make Cp, Wp, Na large enough for pulses
+    Cp.resize(S.MP+1, std::vector<int>(3, 0));
+    Wp.resize(S.MP+1, 0);
+    Na.resize(S.MW+1, std::vector<int>(3, 0));
+
+    points.resize(S.MS+1);           // 6
+
+    for (int I = 1; I <= m_NW; I++) {   // 1163
+        int S1 = wires[I-1].segments;
+        const Vec3 XYZ1 = wires[I-1].end1;
+        const Vec3 XYZ2 = wires[I-1].end2;
+        A[I] = wires[I-1].radius;
+
+        // MATLAB: [ELM,I1,I2] = Connections(...)
+        int I1 = 0;
+        int I2 = 0;
+
+        // 1184
+        Connections(I, m_NW, S.G, XYZ1, XYZ2, A, S1, ELM, J1a, J2a, I1, I2);
+
+        // direction cosines
+
+        const Vec3 XYZ3 = XYZ2 - XYZ1;      // 1190-1192
+        const double D = XYZ3.length();     // 1193
+
+        CABG[I].x = XYZ3.x/D;  // 1194
+        CABG[I].y = XYZ3.y/D;  // 1195
+        CABG[I].z = XYZ3.z/D;  // 1196
+
+        Sa[I] = (D / S1);        // 1197
+
+        // Compute connectivity data (Pulse N1 to N)
+        int N1 = m_N + 1;          // 1199
+        Na[I][1] = N1;           // 1200
+
+        if (S1 == 1 && I1 == 0)     // 1201
+            Na[I][1] = 0;
+
+        m_N = N1 + S1;             // 1202
+
+        if (I1 == 0) m_N--;        // 1203
+        if (I2 == 0) m_N--;        // 1204
+
+        Na[I][2] = m_N;         // 1206
+
+        if (S1 == 1 && I2 == 0)     // 1207
+            Na[I][2] = 0;
+
+            // Fill Cp and Wp
+        if (m_N >= N1) {           // 1208
+
+            for (int J = N1; J <= m_N; ++J) {  // 1209 - 1213
+                Cp[J][1] = I;
+                Cp[J][2] = I;
+                Wp[J] = I;
+            }
+
+            Cp[N1][1] = I1;      // 1214
+            Cp[m_N][2] = I2;    // 1215
+
+            // Compute coordinates of break points
+            int I1idx = N1 + 2*(I-1);   //1217
+            int I3 = I1idx;             // 1218
+
+            points[I1idx] = XYZ1;        // 1219-1221
+
+            if (Cp[N1][1] != 0) {    // 1222
+                int II = std::abs(Cp[N1][1]);                        // 1223
+                double F3 = (Cp[N1][1] > 0 ? 1 : -1) * Sa[II];    // 1224
+
+                Vec3& p = points[I1idx];
+                p.x -= F3 * CABG[II].x;                    // 1225
+                p.y -= F3 * CABG[II].y;                    // 1226
+                if (Cp[N1][1] == -I) F3 = -F3;              // 1227
+                p.z -= F3 * CABG[II].z;                    // 1228
+
+                I3++;                                                   // 1229
+            }
+
+            int I6 = m_N + 2*I;                                        // 1230
+
+            for (int I4 = I1idx+1; I4 <= I6; ++I4) {                    // 1231
+                int J = I4 - I3;                                        // 1232
+
+                points[I4] = {XYZ1.x + J*XYZ3.x/S1,                // 1233-1235
+                                 XYZ1.y + J*XYZ3.y/S1,
+                                 XYZ1.z + J*XYZ3.z/S1};
+            }
+
+            if (Cp[m_N][2] != 0) {                                  // 1237
+                int II = std::abs(Cp[m_N][2]);                      // 1238
+                double F3 = (Cp[m_N][2] > 0 ? 1 : -1) * Sa[II];  // 1239
+
+                int I3x = I6 - 1;                                       // 1240
+
+                const Vec3 q = points[I3x];
+                Vec3& p = points[I6];
+                p.x = q.x + F3*CABG[II].x;                 // 1241
+                p.y = q.y + F3*CABG[II].y;                 // 1242
+                if (I == -Cp[m_N][2]) F3 = -F3;            // 1243
+                p.z = q.z + F3*CABG[II].z;                 // 1244
+            }
+        }
+        else {
+            // single segment  0 pulse case
+            int I1idx = N1 + 2*(I-1);           // 1247
+
+            points[I1idx]   = XYZ1;      // 1248-1250
+            points[I1idx+1] = XYZ2;      // 1252-1254
+
+        }
+
+    } // end FOR
+
+    //   GEOMETRY OUTPUT
+    Cp = GeometryOutput(m_N, Wp, m_NW, Na, *this, A, Cp);
+    ExcitationInput(S, m_N, input.source());
+
+    S.FLG = 0;
+}
