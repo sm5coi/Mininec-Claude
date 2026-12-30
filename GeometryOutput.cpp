@@ -105,5 +105,4 @@ void GeometryOutput(const Geometry& g)
         }
     }
 
-    std::cout << "Leaving GeometryOutput. " << std::endl;
 }

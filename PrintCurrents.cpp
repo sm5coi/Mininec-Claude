@@ -100,15 +100,12 @@ void PrintCurrents(SimulationState& S)
 {
     const Geometry& g = S.geom;
 
-    std::cout << "Entry of PrintCurrents" << std::endl;
 
     std::complex<double>Iju;
     char Is;
 
     // BASIC line 497 compute impedances + currents
-    std::cout << "Entry of ImpedanceMatrix" << std::endl;
     ImpedanceMatrix( S);    // 497
-    std::cout << "Exit of ImpedanceMatrix" << std::endl;
 
     char Sflag = 'N';                   // 498
 
@@ -198,7 +195,6 @@ void PrintCurrents(SimulationState& S)
         }
     }  // 555 (NEXT K)
 
-    std::cout << "Exit of PrintCurrents" << std::endl;
 }
 
 

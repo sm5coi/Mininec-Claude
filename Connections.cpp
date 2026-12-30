@@ -14,7 +14,6 @@ static void WriteConnection(
     double A,
     int S1)
 {
-    std::cout << "   In WriteConnection()\n";
     std::cout << "            COORDINATES                          END          NO. OF\n";
     std::cout << "   X           Y           Z        RADIUS       CONNECTION   SEGMENTS\n";
 
