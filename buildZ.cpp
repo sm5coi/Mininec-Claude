@@ -10,7 +10,7 @@ void buildZ(SimulationState& S)
     const Geometry& g = S.geom;
 
     // REM ----- COMPUTE ROW I OF MATRIX (OBSERVATION LOOP)
-    for (S.I = 1; S.I <= g.N; ++S.I)                        // 211
+    for (S.I = 1; S.I <= g.N(); ++S.I)                        // 211
     {
         int I1 = std::abs(g.Cp[S.I][1]);                    // 212
         int I2 = std::abs(g.Cp[S.I][2]);                    // 213
@@ -29,7 +29,7 @@ void buildZ(SimulationState& S)
         }
 
         // 221 REM ----- COMPUTE COLUMN J OF ROW I (SOURCE LOOP)
-        for (S.J = 1; S.J <= g.N; ++S.J)
+        for (S.J = 1; S.J <= g.N(); ++S.J)
         {
             int J1 = std::abs(g.Cp[S.J][1]);            // 223
             int J2 = std::abs(g.Cp[S.J][2]);            // 224
@@ -84,7 +84,7 @@ void buildZ(SimulationState& S)
 
                 // 321 REM ----- SEGMENTS ON SAME WIRE SAME DISTANCE APART HAVE SAME Z
                 int P1 = S.J + 1;                           // 322
-                if (P1 > g.N) continue;                     // 323
+                if (P1 > g.N()) continue;                     // 323
                 if (g.Cp[P1][1] != g.Cp[P1][2]) continue;   // 324
                 if (!(g.Cp[P1][2] == g.Cp[S.J][2]))         // 325
                 {
@@ -92,7 +92,7 @@ void buildZ(SimulationState& S)
                     if ((g.CABG[J2].x + g.CABG[J2].y) != 0) continue; // 327
                 }
                 int P2 = S.I + 1;                           // 328
-                if (P2 > g.N) continue;                     // 329
+                if (P2 > g.N()) continue;                     // 329
                 S.ZR[P2][P1] = S.ZR[S.I][S.J];              // 330
                 S.ZI[P2][P1] = S.ZI[S.I][S.J];              // 331
             } // Next K                                     // 332

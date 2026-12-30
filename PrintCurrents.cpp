@@ -58,7 +58,7 @@ void SortJunction(int Ep, int I, int C, int K, const SimulationState& S,
     }
     // 579 REM ----- CHECK FOR OTHER OVERLAPPING WIRES
     // loop wires 1..NW
-    for (int J = 1; J <= g.NW; ++J)     // 580
+    for (int J = 1; J <= g.NW(); ++J)     // 580
     {
         if (J == K) continue;           // 581
 
@@ -114,7 +114,7 @@ void PrintCurrents(SimulationState& S)
 
     std::cout << "\n\n************ CURRENT DATA ************\n";    // 499, 500
 
-    for (int K = 1; K <= g.NW; ++K)     // 501
+    for (int K = 1; K <= g.NW(); ++K)     // 501
     {
         if (Sflag != 'Y')               // 502
         {

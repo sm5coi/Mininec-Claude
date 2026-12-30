@@ -4,11 +4,15 @@
 #include <vector>
 #include "Vec3.hpp"
 
+struct SimulationState;
+class InputFile;
+
 class Geometry
 {
 public:
-    int N;
-    int NW;
+    int N() const { return m_N; }      // antal pulser
+    int NW() const { return m_NW; }    // antal trådar
+
     std::vector<Vec3> CABG;     // riktningskosinus (enhetsvektor) per tråd
     std::vector<double> Sa;
     std::vector<std::vector<int>> Na;
@@ -29,7 +33,12 @@ public:
         const int i = static_cast<int>(p);
         return (i == p) ? point(i) : (point(i) + point(i + 1)) * 0.5;
     }
+private:
+    // Bygger upp geometrin, tills det blir en konstruktor
+    friend Geometry GeometryInput(SimulationState& S, const InputFile& input);
 
+    int m_N = 0;
+    int m_NW = 0;
 };
 
 #endif // GEOMETRY_HPP

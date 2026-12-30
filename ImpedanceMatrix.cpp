@@ -7,8 +7,8 @@ void ImpedanceMatrix(SimulationState& S)
     const Geometry& g = S.geom;
 
     // init real & imag Z parts
-    S.ZR.assign(g.N+1, std::vector<double>(g.N+1, 0.0));
-    S.ZI.assign(g.N+1, std::vector<double>(g.N+1, 0.0));
+    S.ZR.assign(g.N()+1, std::vector<double>(g.N()+1, 0.0));
+    S.ZI.assign(g.N()+1, std::vector<double>(g.N()+1, 0.0));
 
     std::cout << "Entry of buildZ" << std::endl;
     buildZ( S);
