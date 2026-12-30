@@ -12,18 +12,18 @@ void buildZ(SimulationState& S)
     // REM ----- COMPUTE ROW I OF MATRIX (OBSERVATION LOOP)
     for (S.I = 1; S.I <= g.N(); ++S.I)                        // 211
     {
-        int I1 = std::abs(g.Cp[S.I][1]);                    // 212
-        int I2 = std::abs(g.Cp[S.I][2]);                    // 213
+        int I1 = std::abs(g.Cp(S.I, 1));                    // 212
+        int I2 = std::abs(g.Cp(S.I, 2));                    // 213
 
-        double F4i = std::copysign(g.Sa(I1), g.Cp[S.I][1]);     // 214
-        double F5i = std::copysign(g.Sa(I2), g.Cp[S.I][2]);     // 215
+        double F4i = std::copysign(g.Sa(I1), g.Cp(S.I, 1));     // 214
+        double F5i = std::copysign(g.Sa(I2), g.Cp(S.I, 2));     // 215
 
         // 216 REM ----- R(M + 1/2) - R(M - 1/2) HAS COMPONENTS (T5,T6,T7)
         double T5 = F4i * g.CABG(I1).x + F5i * g.CABG(I2).x;    // 217
         double T6 = F4i * g.CABG(I1).y + F5i * g.CABG(I2).y;    // 218
         double T7 = F4i * g.CABG(I1).z + F5i * g.CABG(I2).z;    // 219
 
-        if (g.Cp[S.I][1] == -g.Cp[S.I][2])
+        if (g.Cp(S.I, 1) == -g.Cp(S.I, 2))
         {
             T7 = g.Sa(I1) * (g.CABG(I1).z + g.CABG(I2).z);
         }
@@ -31,17 +31,17 @@ void buildZ(SimulationState& S)
         // 221 REM ----- COMPUTE COLUMN J OF ROW I (SOURCE LOOP)
         for (S.J = 1; S.J <= g.N(); ++S.J)
         {
-            int J1 = std::abs(g.Cp[S.J][1]);            // 223
-            int J2 = std::abs(g.Cp[S.J][2]);            // 224
-            S.F4 = (int) copysign(1, g.Cp[S.J][1]);   // 225
-            S.F5 = (int) copysign(1, g.Cp[S.J][2]);   // 226
+            int J1 = std::abs(g.Cp(S.J, 1));            // 223
+            int J2 = std::abs(g.Cp(S.J, 2));            // 224
+            S.F4 = (int) copysign(1, g.Cp(S.J, 1));   // 225
+            S.F5 = (int) copysign(1, g.Cp(S.J, 2));   // 226
             S.F6 = 1;                                 // 227
             S.F7 = 1;                                 // 228
 
             // 229 REM ----- IMAGE LOOP
             for (S.K = 1; S.K >= S.G; S.K -= 2)         // 230
             {
-                if (!(g.Cp[S.J][1] != -g.Cp[S.J][2]))   // 231
+                if (!(g.Cp(S.J, 1) != -g.Cp(S.J, 2)))   // 231
                 {
                     if (S.K < 0) continue;              // 232
                     S.F6 = S.F4;                            // 233
@@ -57,10 +57,10 @@ void buildZ(SimulationState& S)
                     // REM ----- SET FLAG TO AVOID REDUNANT CALCULATIONS
                     bool L238 = (I1 != I2);
                     bool L239 = ((g.CABG(I1).x + g.CABG(I1).y) == 0);
-                    bool L240 = (g.Cp[S.I][1] != g.Cp[S.I][2]);
+                    bool L240 = (g.Cp(S.I, 1) != g.Cp(S.I, 2));
                     bool L241 = (J1 != J2);
                     bool L242 = ((g.CABG(J1).x + g.CABG(J1).y) == 0);
-                    bool L243 = (g.Cp[S.J][1] != g.Cp[S.J][2]);
+                    bool L243 = (g.Cp(S.J, 1) != g.Cp(S.J, 2));
 
                     //  Tested with http://electronics-course.com/boolean-algebra
                     if ((L239 || !L240) && (L242 || !L243) && !L238 && !L241 )
@@ -85,10 +85,10 @@ void buildZ(SimulationState& S)
                 // 321 REM ----- SEGMENTS ON SAME WIRE SAME DISTANCE APART HAVE SAME Z
                 int P1 = S.J + 1;                           // 322
                 if (P1 > g.N()) continue;                     // 323
-                if (g.Cp[P1][1] != g.Cp[P1][2]) continue;   // 324
-                if (!(g.Cp[P1][2] == g.Cp[S.J][2]))         // 325
+                if (g.Cp(P1, 1) != g.Cp(P1, 2)) continue;   // 324
+                if (!(g.Cp(P1, 2) == g.Cp(S.J, 2)))         // 325
                 {
-                    if (g.Cp[P1][2] != -g.Cp[S.J][2]) continue;         // 326
+                    if (g.Cp(P1, 2) != -g.Cp(S.J, 2)) continue;         // 326
                     if ((g.CABG(J2).x + g.CABG(J2).y) != 0) continue; // 327
                 }
                 int P2 = S.I + 1;                           // 328

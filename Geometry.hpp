@@ -22,8 +22,10 @@ public:
     double A(int i) const { return m_A[i]; }             // radie
     int Na(int i, int k) const { return m_Na[i][k]; }    // k = 1: första pulsen, 2: sista
 
-    std::vector<std::vector<int>> Cp;
-    std::vector<int> Wp;
+    // Data för puls nummer i
+    int Cp(int i, int k) const { return m_Cp[i][k]; }    // anslutning, k = 1 eller 2
+    int Wp(int i) const { return m_Wp[i]; }              // trådens nummer
+
     std::vector<Vec3> points;       // brytpunkter, index från 1
     std::vector<Vec3> ELM;
     std::vector<int> J1a;
@@ -46,6 +48,9 @@ private:
     std::vector<double> m_Sa;
     std::vector<std::vector<int>> m_Na;
     std::vector<double> m_A;
+
+    std::vector<std::vector<int>> m_Cp;
+    std::vector<int> m_Wp;
 };
 
 #endif // GEOMETRY_HPP

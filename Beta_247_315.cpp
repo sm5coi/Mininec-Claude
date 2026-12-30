@@ -16,8 +16,8 @@ void Beta_247_315(
     const Geometry& g = S.geom;
 
     // 247 REM ----- COMPUTE PSI(M,N,N+1/2)
-    S.P1 = 2 * g.Wp[S.I] + S.I - 1;     // 248
-    S.P2 = 2 * g.Wp[S.J] + S.J - 1;     // 249
+    S.P1 = 2 * g.Wp(S.I) + S.I - 1;     // 248
+    S.P2 = 2 * g.Wp(S.J) + S.J - 1;     // 249
     S.P3 = S.P2 + 0.5;                    // 250
     S.P4 = J2;                          // 251
 

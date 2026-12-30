@@ -23,7 +23,7 @@ void MatSolve(SimulationState& S)
     {
         double F2 = 1 / S.M;            // 433 F2 = 1 / M
         //   434 IF C%(E(J), 1) = -C%(E(J), 2) THEN F2 = 2 / M
-        if (g.Cp[S.Ea[J]][1] == -g.Cp[S.Ea[J]][2])  F2 = 2.0/S.M;
+        if (g.Cp(S.Ea[J], 1) == -g.Cp(S.Ea[J], 2))  F2 = 2.0/S.M;
         S.CR[S.Ea[J]] = -F2*S.Ma[J];       // 435 CR(E(J)) = F2 * M(J)
         S.CI[S.Ea[J]] = -F2*S.La[J];       //   436 CI(E(J)) = -F2 * L(J)
     }   //   437 NEXT J

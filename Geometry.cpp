@@ -27,8 +27,8 @@ Geometry::Geometry(SimulationState& S, const InputFile& input)
     ELM.assign(S.MW+S.MP, Vec3{});
 
     // make Cp, Wp, Na large enough for pulses
-    Cp.resize(S.MP+1, std::vector<int>(3, 0));
-    Wp.resize(S.MP+1, 0);
+    m_Cp.resize(S.MP+1, std::vector<int>(3, 0));
+    m_Wp.resize(S.MP+1, 0);
     m_Na.resize(S.MW+1, std::vector<int>(3, 0));
 
     points.resize(S.MS+1);           // 6
@@ -78,13 +78,13 @@ Geometry::Geometry(SimulationState& S, const InputFile& input)
         if (m_N >= N1) {           // 1208
 
             for (int J = N1; J <= m_N; ++J) {  // 1209 - 1213
-                Cp[J][1] = I;
-                Cp[J][2] = I;
-                Wp[J] = I;
+                m_Cp[J][1] = I;
+                m_Cp[J][2] = I;
+                m_Wp[J] = I;
             }
 
-            Cp[N1][1] = I1;      // 1214
-            Cp[m_N][2] = I2;    // 1215
+            m_Cp[N1][1] = I1;      // 1214
+            m_Cp[m_N][2] = I2;    // 1215
 
             // Compute coordinates of break points
             int I1idx = N1 + 2*(I-1);   //1217
@@ -92,14 +92,14 @@ Geometry::Geometry(SimulationState& S, const InputFile& input)
 
             points[I1idx] = XYZ1;        // 1219-1221
 
-            if (Cp[N1][1] != 0) {    // 1222
-                int II = std::abs(Cp[N1][1]);                        // 1223
-                double F3 = (Cp[N1][1] > 0 ? 1 : -1) * m_Sa[II];    // 1224
+            if (m_Cp[N1][1] != 0) {    // 1222
+                int II = std::abs(m_Cp[N1][1]);                        // 1223
+                double F3 = (m_Cp[N1][1] > 0 ? 1 : -1) * m_Sa[II];    // 1224
 
                 Vec3& p = points[I1idx];
                 p.x -= F3 * m_CABG[II].x;                    // 1225
                 p.y -= F3 * m_CABG[II].y;                    // 1226
-                if (Cp[N1][1] == -I) F3 = -F3;              // 1227
+                if (m_Cp[N1][1] == -I) F3 = -F3;              // 1227
                 p.z -= F3 * m_CABG[II].z;                    // 1228
 
                 I3++;                                                   // 1229
@@ -115,9 +115,9 @@ Geometry::Geometry(SimulationState& S, const InputFile& input)
                                  XYZ1.z + J*XYZ3.z/S1};
             }
 
-            if (Cp[m_N][2] != 0) {                                  // 1237
-                int II = std::abs(Cp[m_N][2]);                      // 1238
-                double F3 = (Cp[m_N][2] > 0 ? 1 : -1) * m_Sa[II];  // 1239
+            if (m_Cp[m_N][2] != 0) {                                  // 1237
+                int II = std::abs(m_Cp[m_N][2]);                      // 1238
+                double F3 = (m_Cp[m_N][2] > 0 ? 1 : -1) * m_Sa[II];  // 1239
 
                 int I3x = I6 - 1;                                       // 1240
 
@@ -125,7 +125,7 @@ Geometry::Geometry(SimulationState& S, const InputFile& input)
                 Vec3& p = points[I6];
                 p.x = q.x + F3*m_CABG[II].x;                 // 1241
                 p.y = q.y + F3*m_CABG[II].y;                 // 1242
-                if (I == -Cp[m_N][2]) F3 = -F3;            // 1243
+                if (I == -m_Cp[m_N][2]) F3 = -F3;            // 1243
                 p.z = q.z + F3*m_CABG[II].z;                 // 1244
             }
         }
@@ -141,7 +141,7 @@ Geometry::Geometry(SimulationState& S, const InputFile& input)
     } // end FOR
 
     //   GEOMETRY OUTPUT
-    Cp = GeometryOutput(m_N, Wp, m_NW, m_Na, *this, m_A, Cp);
+    m_Cp = GeometryOutput(m_N, m_Wp, m_NW, m_Na, *this, m_A, m_Cp);
     ExcitationInput(S, m_N, input.source());
 
     S.FLG = 0;

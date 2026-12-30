@@ -67,15 +67,15 @@ void SortJunction(int Ep, int I, int C, int K, const SimulationState& S,
 
         if (Ep == 2)                // 584
         {
-            CO = g.Cp[L2][2];       // 590
-            CT = g.Cp[L1][1];       // 591
+            CO = g.Cp(L2, 2);       // 590
+            CT = g.Cp(L1, 1);       // 591
             L3 = L2;                // 592
             L4 = L1;                // 593
         }
         else
         {
-            CO = g.Cp[L1][1];       // 585
-            CT = g.Cp[L2][2];       // 586
+            CO = g.Cp(L1, 1);       // 585
+            CT = g.Cp(L2, 2);       // 586
             L3 = L1;                // 587
             L4 = L2;                // 588
         }
@@ -127,7 +127,7 @@ void PrintCurrents(SimulationState& S)
         int N2 = g.Na(K, 2);                        // 508
         int I = N1;                                 // 509
 
-        int C = g.Cp[I][1];                         // 510
+        int C = g.Cp(I, 1);                         // 510
         if (N1 == 0 && N2 == 0) C = K;              // 511
 
         // BASIC 512-514 ground logic
@@ -160,7 +160,7 @@ void PrintCurrents(SimulationState& S)
         }
 
         I = N2;                                     // 532
-        C = g.Cp[I][2];                             // 533
+        C = g.Cp(I, 2);                             // 533
         if (N1 == 0 && N2 == 0) C = K;              // 534
 
         if (S.G == 1 || !(g.J1a[K] == 1))           // 535 & 536
