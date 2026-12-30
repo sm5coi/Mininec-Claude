@@ -40,6 +40,8 @@ public:
         return (i == p) ? point(i) : (point(i) + point(i + 1)) * 0.5;
     }
 private:
+    void completeConnections();
+
     int m_N = 0;
     int m_NW = 0;
 

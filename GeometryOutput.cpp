@@ -3,18 +3,18 @@
 #include <iomanip>
 #include "GeometryOutput.hpp"
 
-std::vector<std::vector<int>> GeometryOutput(
-    int N,
-    const std::vector<int>& Wp,
-    int NW,
-    const std::vector<std::vector<int>>& Na,
-    // const std::vector<double>& X,
-    // const std::vector<double>& Y,
-    // const std::vector<double>& Z,
-    const Geometry& g,                  // ersätter X, Y och Z
-    const std::vector<double>& A,
-    std::vector<std::vector<int>> Cp)
+void GeometryOutput(const Geometry& g)
 {
+    const int N = g.N();
+    const int NW = g.NW();
+
+    // Lokal kopia: utskriften visar en ansluten ände även efter att den fyllts i
+    std::vector<std::vector<int>> Cp(N + 1, std::vector<int>(3, 0));
+    for (int I = 1; I <= N; ++I) {
+        Cp[I][1] = g.Cp(I, 1);
+        Cp[I][2] = g.Cp(I, 2);
+    }
+
     int K = 1;
     int J = 0;
 
@@ -22,7 +22,7 @@ std::vector<std::vector<int>> GeometryOutput(
 
     for (int I = 1; I <= N; ++I)
     {
-        int I1 = 2 * Wp[I] - 1 + I;
+        int I1 = 2 * g.Wp(I) - 1 + I;
 
         if (K > NW || K == J)
         {
@@ -30,25 +30,25 @@ std::vector<std::vector<int>> GeometryOutput(
             std::cout << std::setw(8) << p.x << "\t"
                       << std::setw(8) << p.y << "\t"
                       << std::setw(8) << p.z << "\t"
-                      << std::setw(7) << std::setprecision(5) << A[Wp[I]] << std::setprecision(4) << "\t"
+                      << std::setw(7) << std::setprecision(5) << g.A(g.Wp(I)) << std::setprecision(4) << "\t"
                       << std::setw(4) << Cp[I][1] << "\t"
                       << std::setw(4) << Cp[I][2] << "\t"
                       << std::setw(4) << I << "\n";
 
-            if (I == Na[K][2] ||
-                Na[K][1] == Na[K][2] ||
+            if (I == g.Na(K, 2) ||
+                g.Na(K, 1) == g.Na(K, 2) ||
                 Cp[I][2] == 0)
             {
                 K++;
             }
 
             if (Cp[I][1] == 0)
-                Cp[I][1] = Wp[I];
+                Cp[I][1] = g.Wp(I);
 
             if (Cp[I][2] == 0)
-                Cp[I][2] = Wp[I];
+                Cp[I][2] = g.Wp(I);
 
-            if (!((K == NW) && (Na[K][1] == 0) && (Na[K][2] == 0)))
+            if (!((K == NW) && (g.Na(K, 1) == 0) && (g.Na(K, 2) == 0)))
             {
                 if (!((I == N) && (K < NW)))
                     continue;
@@ -65,31 +65,31 @@ std::vector<std::vector<int>> GeometryOutput(
 
             std::cout << "  X      Y      Z    RADIUS\tEND 1\tEND 2\t NO.\n";
 
-            if (Na[K][1] != 0 || Na[K][2] != 0)
+            if (g.Na(K, 1) != 0 || g.Na(K, 2) != 0)
             {
                 const Vec3 p = g.point(I1);
                 std::cout << std::setw(8) << p.x << "\t"
                           << std::setw(8) << p.y << "\t"
                           << std::setw(8) << p.z << "\t"
-                          << std::setw(6) << std::setprecision(5) << A[Wp[I]] << std::setprecision(4) << "\t"
+                          << std::setw(6) << std::setprecision(5) << g.A(g.Wp(I)) << std::setprecision(4) << "\t"
                           << std::setw(4) << Cp[I][1] << "\t"
                           << std::setw(4) << Cp[I][2] << "\t"
                           << std::setw(4) << I << "\n";
 
-                if (I == Na[K][2] ||
-                    Na[K][1] == Na[K][2] ||
+                if (I == g.Na(K, 2) ||
+                    g.Na(K, 1) == g.Na(K, 2) ||
                     Cp[I][2] == 0)
                 {
                     K++;
                 }
 
                 if (Cp[I][1] == 0)
-                    Cp[I][1] = Wp[I];
+                    Cp[I][1] = g.Wp(I);
 
                 if (Cp[I][2] == 0)
-                    Cp[I][2] = Wp[I];
+                    Cp[I][2] = g.Wp(I);
 
-                if (!((K == NW) && (Na[K][1] == 0) && (Na[K][2] == 0)))
+                if (!((K == NW) && (g.Na(K, 1) == 0) && (g.Na(K, 2) == 0)))
                 {
                     if (!((I == N) && (K < NW)))
                         break;
@@ -106,6 +106,4 @@ std::vector<std::vector<int>> GeometryOutput(
     }
 
     std::cout << "Leaving GeometryOutput. " << std::endl;
-
-    return Cp;     // MATLAB: Cp = ...
 }

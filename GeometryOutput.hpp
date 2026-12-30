@@ -1,21 +1,9 @@
 ﻿#ifndef GEOMETRYOUTPUT_HPP
 #define GEOMETRYOUTPUT_HPP
 
-#include <vector>
 #include "Geometry.hpp"
 
-std::vector<std::vector<int>> GeometryOutput(
-    int N,
-    const std::vector<int>& Wp,
-    int NW,
-    const std::vector<std::vector<int>>& Na,
-    // const std::vector<double>& X,
-    // const std::vector<double>& Y,
-    // const std::vector<double>& Z,
-
-    const Geometry& g,
-
-    const std::vector<double>& A,
-    std::vector<std::vector<int>> Cp);
+// Skriver ut geometrin, ändrar ingenting
+void GeometryOutput(const Geometry& g);
 
 #endif // GEOMETRYOUTPUT_HPP

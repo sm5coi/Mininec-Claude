@@ -141,8 +141,18 @@ Geometry::Geometry(SimulationState& S, const InputFile& input)
     } // end FOR
 
     //   GEOMETRY OUTPUT
-    m_Cp = GeometryOutput(m_N, m_Wp, m_NW, m_Na, *this, m_A, m_Cp);
+    GeometryOutput(*this);
+    completeConnections();
     ExcitationInput(S, m_N, input.source());
 
     S.FLG = 0;
+}
+
+// Fria ändar (0) får trådens eget nummer (MININEC3: i geometriutskriften)
+void Geometry::completeConnections()
+{
+    for (int I = 1; I <= m_N; ++I) {                 // 12660
+        if (m_Cp[I][1] == 0) m_Cp[I][1] = m_Wp[I];   // 12820
+        if (m_Cp[I][2] == 0) m_Cp[I][2] = m_Wp[I];   // 12830
+    }
 }
