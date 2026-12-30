@@ -44,3 +44,21 @@ install(TARGETS Mininec-Claude
     LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR}
     RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR}
 )
+
+# ----- Testfall (299.8 MHz, 1 V): impedansen jämförs med facit -----
+enable_testing()
+
+function(mininec_test name inputFile impedance)
+    add_test(NAME ${name}
+        COMMAND Mininec-Claude ${CMAKE_CURRENT_SOURCE_DIR}/${inputFile}
+        WORKING_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR})
+    set_tests_properties(${name} PROPERTIES
+        PASS_REGULAR_EXPRESSION "IMPEDANCE = ${impedance}")
+endfunction()
+
+#            namn       indatafil             R                                     X
+mininec_test(dipol      MININEC_DIPOLE.INP   "8\\.0985[0-9]e\\+01 , 3\\.(8799|8800)[0-9]e\\+01j")
+mininec_test(monopol    MININEC_VERTICAL.INP "4\\.049(2[5-9]|3[0-4])e\\+01 , 1\\.(9399|9400)[0-9]e\\+01j")
+mininec_test(tunn_dipol MININEC_THIN.INP     "7\\.7182[0-9]e\\+01 , 4\\.175[45][0-9]e\\+01j")
+mininec_test(tva_tradar MININEC_2WIRE.INP    "8\\.0985[0-9]e\\+01 , 3\\.(8799|8800)[0-9]e\\+01j")
+mininec_test(l_antenn   MININEC_L.INP        "3\\.1168[0-9]e\\+02 , -4\\.68(19|20)[0-9]e\\+02j")
