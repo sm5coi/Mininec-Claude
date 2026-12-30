@@ -19,13 +19,13 @@ void buildZ(SimulationState& S)
         double F5i = std::copysign(g.Sa[I2], g.Cp[S.I][2]);     // 215
 
         // 216 REM ----- R(M + 1/2) - R(M - 1/2) HAS COMPONENTS (T5,T6,T7)
-        double T5 = F4i * g.CABG[I1][1] + F5i * g.CABG[I2][1];    // 217
-        double T6 = F4i * g.CABG[I1][2] + F5i * g.CABG[I2][2];    // 218
-        double T7 = F4i * g.CABG[I1][3] + F5i * g.CABG[I2][3];    // 219
+        double T5 = F4i * g.CABG[I1].x + F5i * g.CABG[I2].x;    // 217
+        double T6 = F4i * g.CABG[I1].y + F5i * g.CABG[I2].y;    // 218
+        double T7 = F4i * g.CABG[I1].z + F5i * g.CABG[I2].z;    // 219
 
         if (g.Cp[S.I][1] == -g.Cp[S.I][2])
         {
-            T7 = g.Sa[I1] * (g.CABG[I1][3] + g.CABG[I2][3]);
+            T7 = g.Sa[I1] * (g.CABG[I1].z + g.CABG[I2].z);
         }
 
         // 221 REM ----- COMPUTE COLUMN J OF ROW I (SOURCE LOOP)
@@ -56,10 +56,10 @@ void buildZ(SimulationState& S)
                 else {
                     // REM ----- SET FLAG TO AVOID REDUNANT CALCULATIONS
                     bool L238 = (I1 != I2);
-                    bool L239 = ((g.CABG[I1][1] + g.CABG[I1][2]) == 0);
+                    bool L239 = ((g.CABG[I1].x + g.CABG[I1].y) == 0);
                     bool L240 = (g.Cp[S.I][1] != g.Cp[S.I][2]);
                     bool L241 = (J1 != J2);
-                    bool L242 = ((g.CABG[J1][1] + g.CABG[J1][2]) == 0);
+                    bool L242 = ((g.CABG[J1].x + g.CABG[J1].y) == 0);
                     bool L243 = (g.Cp[S.J][1] != g.Cp[S.J][2]);
 
                     //  Tested with http://electronics-course.com/boolean-algebra
@@ -89,7 +89,7 @@ void buildZ(SimulationState& S)
                 if (!(g.Cp[P1][2] == g.Cp[S.J][2]))         // 325
                 {
                     if (g.Cp[P1][2] != -g.Cp[S.J][2]) continue;         // 326
-                    if ((g.CABG[J2][1] + g.CABG[J2][2]) != 0) continue; // 327
+                    if ((g.CABG[J2].x + g.CABG[J2].y) != 0) continue; // 327
                 }
                 int P2 = S.I + 1;                           // 328
                 if (P2 > g.N) continue;                     // 329

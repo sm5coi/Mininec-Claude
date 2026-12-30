@@ -8,17 +8,13 @@ struct GeometryData
 {
     int N;
     int NW;
-    std::vector<std::vector<double>> CABG;
+    std::vector<Vec3> CABG;     // riktningskosinus (enhetsvektor) per tråd
     std::vector<double> Sa;
     std::vector<std::vector<int>> Na;
     std::vector<std::vector<int>> Cp;
     std::vector<double> A;
     std::vector<int> Wp;
-    // std::vector<double> Xa;
-    // std::vector<double> Ya;
-    // std::vector<double> Za;
     std::vector<Vec3> points;       // brytpunkter, index från 1
-    // std::vector<std::vector<double>> ELM;
     std::vector<Vec3> ELM;
     std::vector<int> J1a;
     std::vector<std::vector<int>> J2a;
