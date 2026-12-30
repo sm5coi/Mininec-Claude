@@ -19,13 +19,14 @@ void MatSolve(SimulationState& S)
         S.CI[I] = 0.0;      // 430 CI(I) = 0
     }  // 431 NEXT I
 
-    for (int J = 1; J <= S.NS; ++J)     // 432 FOR J = 1 TO NS
+    for (const Source& source : S.sources)     // 432 FOR J = 1 TO NS
     {
+        const int E = source.pulse();
         double F2 = 1 / S.M;            // 433 F2 = 1 / M
         //   434 IF C%(E(J), 1) = -C%(E(J), 2) THEN F2 = 2 / M
-        if (g.Cp(S.Ea[J], 1) == -g.Cp(S.Ea[J], 2))  F2 = 2.0/S.M;
-        S.CR[S.Ea[J]] = -F2*S.Ma[J];       // 435 CR(E(J)) = F2 * M(J)
-        S.CI[S.Ea[J]] = -F2*S.La[J];       //   436 CI(E(J)) = -F2 * L(J)
+        if (g.Cp(E, 1) == -g.Cp(E, 2))  F2 = 2.0/S.M;
+        S.CR[E] = -F2*source.imag();       // 435 CR(E(J)) = F2 * M(J)
+        S.CI[E] = -F2*source.real();       //   436 CI(E(J)) = -F2 * L(J)
     }   //   437 NEXT J
     S.zm.solve(S.CR, S.CI);    // 438-474
 

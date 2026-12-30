@@ -6,6 +6,7 @@
 #include <string>
 #include <cmath>
 #include "Geometry.hpp"
+#include "Source.hpp"
 #include "ZMatrix.hpp"
 
 struct SimulationState
@@ -60,11 +61,8 @@ struct SimulationState
     int J;
     int K;
 
-    // Excitaion Input
-    int NS = 1;  // Number of Sources
-    std::vector<int> Ea;
-    std::vector<double> La;
-    std::vector<double> Ma;
+    // Spänningskällor
+    std::vector<Source> sources;
 
     Geometry geom;
     ZMatrix zm;

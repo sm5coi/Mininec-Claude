@@ -1,5 +1,4 @@
 ﻿#include "SimulationState.hpp"
-#include <cmath>
 #include <iostream>
 #include "ExcitationInput.hpp"
 #include "InputFile.hpp"
@@ -15,14 +14,8 @@ void ExcitationInput(SimulationState& S, int N, const SourceInput& source)
         std::exit(1);
     }
 
-    S.Ea.resize(2);
-    S.La.resize(2);
-    S.Ma.resize(2);
-
-    S.NS = 1;
-    S.Ea[1] = EM;
-    S.La[1] = VM * std::cos(VP * S.P0);
-    S.Ma[1] = VM * std::sin(VP * S.P0);
+    S.sources.clear();
+    S.sources.emplace_back(EM, VM, VP);
 
     if (S.FLG == 2) S.FLG = 1;
 }

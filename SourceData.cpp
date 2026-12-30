@@ -13,19 +13,19 @@ void SourceData(SimulationState& S)
     cout << endl << S.BSd << " SOURCE DATA " << S.BSd << endl;
 
     double PWR = 0;            // 479
-    for (int I = 1; I <= S.NS; I++)
+    for (const Source& source : S.sources)
     {
-        double cR = real(S.CurrX[S.Ea[I]]);
-        double cI = imag(S.CurrX[S.Ea[I]]);
+        double cR = real(S.CurrX[source.pulse()]);
+        double cI = imag(S.CurrX[source.pulse()]);
         double T = cR*cR + cI*cI;
-        double T1 = (S.La[I]*cR + S.Ma[I]*cI)/T;
-        double T2 = (S.Ma[I]*cR - S.La[I]*cI)/T;
-        double O2 = (S.La[I]*cR + S.Ma[I]*cI)/2;
+        double T1 = (source.real()*cR + source.imag()*cI)/T;
+        double T2 = (source.imag()*cR - source.real()*cI)/T;
+        double O2 = (source.real()*cR + source.imag()*cI)/2;
         PWR = PWR + O2;
 
-        cout << "PULSE " << S.Ea[I] << " VOLTAGE = "
-             << std::fixed << std::setprecision(1) << S.La[I]
-             << " , " << S.Ma[I] <<"j" << endl; // Ea(I), La(I),Ma(I));
+        cout << "PULSE " << source.pulse() << " VOLTAGE = "
+             << std::fixed << std::setprecision(1) << source.real()
+             << " , " << source.imag() <<"j" << endl; // Ea(I), La(I),Ma(I));
 
         cout << "CURRENT = " << std::scientific << std::setprecision(5) << cR
              << " , " << cI << "j" << endl;

@@ -30,6 +30,7 @@ add_executable(Mininec-Claude
     SourceData.cpp
     ExcitationInput.cpp
     ExcitationInput.hpp
+    Source.hpp
     MatSolve.cpp
     ZMatrix.hpp
     ZMatrix.cpp
