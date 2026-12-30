@@ -2,7 +2,7 @@
 
 void Factorization(SimulationState& S)
 {
-    const GeometryData g = S.geom;
+    const Geometry g = S.geom;
 
     S.Pa.resize(50);
 

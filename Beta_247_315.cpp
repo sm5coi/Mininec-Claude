@@ -13,7 +13,7 @@ void Beta_247_315(
     double T7
     )
 {
-    const GeometryData g = S.geom;
+    const Geometry g = S.geom;
 
     // 247 REM ----- COMPUTE PSI(M,N,N+1/2)
     S.P1 = 2 * g.Wp[S.I] + S.I - 1;     // 248

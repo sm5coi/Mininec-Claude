@@ -2,7 +2,7 @@
 #define GEOMETRYOUTPUT_HPP
 
 #include <vector>
-#include "GeometryData.hpp"
+#include "Geometry.hpp"
 
 std::vector<std::vector<int>> GeometryOutput(
     int N,
@@ -13,7 +13,7 @@ std::vector<std::vector<int>> GeometryOutput(
     // const std::vector<double>& Y,
     // const std::vector<double>& Z,
 
-    const GeometryData& g,
+    const Geometry& g,
 
     const std::vector<double>& A,
     std::vector<std::vector<int>> Cp);

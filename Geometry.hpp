@@ -1,11 +1,12 @@
-﻿#ifndef GEOMETRYDATA_HPP
-#define GEOMETRYDATA_HPP
+﻿#ifndef GEOMETRY_HPP
+#define GEOMETRY_HPP
 
 #include <vector>
 #include "Vec3.hpp"
 
-struct GeometryData
+class Geometry
 {
+public:
     int N;
     int NW;
     std::vector<Vec3> CABG;     // riktningskosinus (enhetsvektor) per tråd
@@ -31,4 +32,4 @@ struct GeometryData
 
 };
 
-#endif // GEOMETRYDATA_HPP
+#endif // GEOMETRY_HPP

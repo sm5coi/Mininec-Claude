@@ -8,7 +8,7 @@ void IntegratePsi(
     double& T1,
     double& T2)
 {
-    const GeometryData& g = S.geom;
+    const Geometry& g = S.geom;
 
     // Gaussian quadrature coefficients Q
     static const double Q[15] = {0.0,

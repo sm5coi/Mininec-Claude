@@ -1,12 +1,12 @@
 ﻿#include "ImpedanceMatrix.hpp"
 #include "SimulationState.hpp"
-#include "GeometryData.hpp"
+#include "Geometry.hpp"
 #include <vector>
 #include <complex>
 
 void MatSolve(SimulationState& S)
 {
-    const GeometryData g = S.geom;
+    const Geometry g = S.geom;
 
     S.CR.resize(50);
     S.CI.resize(50);

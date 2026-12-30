@@ -12,7 +12,7 @@ add_executable(Mininec-Claude
     Connections.cpp
     GeometryInput.cpp
     GeometryOutput.cpp
-    GeometryData.hpp
+    Geometry.hpp
     SimulationState.hpp
     PrintCurrents.cpp
     PrintCurrents.hpp

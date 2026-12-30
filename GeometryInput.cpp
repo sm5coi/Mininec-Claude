@@ -6,9 +6,9 @@
 #include "ExcitationInput.hpp"
 #include "SimulationState.hpp"
 
-GeometryData GeometryInput(SimulationState& S, const InputFile& input)
+Geometry GeometryInput(SimulationState& S, const InputFile& input)
 {
-    GeometryData g_;
+    Geometry g_;
 
     const std::vector<WireInput>& wires = input.wires();
     if (wires.empty() || wires.size() > static_cast<size_t>(S.MW)) {

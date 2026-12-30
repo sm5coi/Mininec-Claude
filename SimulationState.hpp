@@ -5,7 +5,7 @@
 #include <complex>
 #include <string>
 #include <cmath>
-#include "GeometryData.hpp"
+#include "Geometry.hpp"
 
 struct SimulationState
 {
@@ -73,7 +73,7 @@ struct SimulationState
     std::vector<double> La;
     std::vector<double> Ma;
 
-    GeometryData geom;
+    Geometry geom;
 };
 
 #endif // SIMULATIONSTATE_HPP

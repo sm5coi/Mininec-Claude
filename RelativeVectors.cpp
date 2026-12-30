@@ -4,7 +4,7 @@
 
 // namespace {
 // // Punkten vid index p. Heltal = brytpunkt, annars mitten av segmentet.
-// Vec3 pointAt(const GeometryData& g, double p)
+// Vec3 pointAt(const Geometry& g, double p)
 // {
 //     const int i = static_cast<int>(std::floor(p));
 //     const Vec3 a{g.Xa[i], g.Ya[i], g.Za[i]};

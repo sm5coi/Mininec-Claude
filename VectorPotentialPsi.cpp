@@ -3,7 +3,7 @@
 
 void VectorPotentialPsi( SimulationState& S, double& T1, double& T2)
 {
-    const GeometryData& g = S.geom;
+    const Geometry& g = S.geom;
 
     // 100 REM ----- S(M) GOES IN (X1,Y1,Z1) FOR VECTOR POTENTIAL
     // 101 REM ----- MOD FOR SMALL RADIUS TO WAVE LENGTH RATIO

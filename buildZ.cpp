@@ -7,7 +7,7 @@ void buildZ(SimulationState& S)
     // MAIN IMPEDANCE CALC LOOP
     // =========================
 
-    const GeometryData g = S.geom;
+    const Geometry g = S.geom;
 
     // REM ----- COMPUTE ROW I OF MATRIX (OBSERVATION LOOP)
     for (S.I = 1; S.I <= g.N; ++S.I)                        // 211

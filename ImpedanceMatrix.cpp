@@ -4,7 +4,7 @@
 
 void ImpedanceMatrix(SimulationState& S)
 {
-    const GeometryData g = S.geom;
+    const Geometry g = S.geom;
 
     // init real & imag Z parts
     S.ZR.assign(g.N+1, std::vector<double>(g.N+1, 0.0));
