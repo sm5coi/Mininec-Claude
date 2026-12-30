@@ -131,11 +131,11 @@ void PrintCurrents(SimulationState& S)
         if (N1 == 0 && N2 == 0) C = K;              // 511
 
         // BASIC 512-514 ground logic
-        if (S.G != 1 && g.J1a[K] == -1 && N1 > N2)  //
+        if (S.G != 1 && g.J1a(K) == -1 && N1 > N2)  //
             N2 = N1;                                // 513
 
 
-        if (!(g.J1a[K] == -1) || S.G == 1)
+        if (!(g.J1a(K) == -1) || S.G == 1)
         {
             int Ep = 1;                             // 515
             SortJunction(Ep, I, C, K, S, Iju, Is);  // 516
@@ -163,7 +163,7 @@ void PrintCurrents(SimulationState& S)
         C = g.Cp(I, 2);                             // 533
         if (N1 == 0 && N2 == 0) C = K;              // 534
 
-        if (S.G == 1 || !(g.J1a[K] == 1))           // 535 & 536
+        if (S.G == 1 || !(g.J1a(K) == 1))           // 535 & 536
         {
             int Ep = 2;                             // 537
             SortJunction(Ep, I, C, K, S, Iju, Is);   // 538
@@ -176,7 +176,7 @@ void PrintCurrents(SimulationState& S)
             {
                 if (C == K)                         // 541
                 {
-                    fAlfa_2(g.J1a[K], N2, S.CurrX[N2], Iju, Is); //
+                    fAlfa_2(g.J1a(K), N2, S.CurrX[N2], Iju, Is); //
                 }
                 else
                 {
@@ -186,15 +186,15 @@ void PrintCurrents(SimulationState& S)
                     }
                     else
                     {
-                        fAlfa_2(g.J1a[K], N2, S.CurrX[N2], Iju, Is);
+                        fAlfa_2(g.J1a(K), N2, S.CurrX[N2], Iju, Is);
                     }
 
                 }
             }
         }
-        else if (g.J1a[K] == 1)
+        else if (g.J1a(K) == 1)
         {
-            fAlfa_2(g.J1a[K], N2, S.CurrX[N2], Iju, Is);
+            fAlfa_2(g.J1a(K), N2, S.CurrX[N2], Iju, Is);
         }
     }  // 555 (NEXT K)
 

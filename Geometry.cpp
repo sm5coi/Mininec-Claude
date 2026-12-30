@@ -24,14 +24,14 @@ Geometry::Geometry(SimulationState& S, const InputFile& input)
     m_Sa.resize(S.MW+1);
     m_CABG.resize(S.MW+1);
 
-    ELM.assign(S.MW+S.MP, Vec3{});
+    m_ELM.assign(S.MW+S.MP, Vec3{});
 
     // make Cp, Wp, Na large enough for pulses
     m_Cp.resize(S.MP+1, std::vector<int>(3, 0));
     m_Wp.resize(S.MP+1, 0);
     m_Na.resize(S.MW+1, std::vector<int>(3, 0));
 
-    points.resize(S.MS+1);           // 6
+    m_points.resize(S.MS+1);           // 6
 
     for (int I = 1; I <= m_NW; I++) {   // 1163
         int S1 = wires[I-1].segments;
@@ -44,7 +44,7 @@ Geometry::Geometry(SimulationState& S, const InputFile& input)
         int I2 = 0;
 
         // 1184
-        Connections(I, m_NW, S.G, XYZ1, XYZ2, m_A, S1, ELM, J1a, J2a, I1, I2);
+        Connections(I, m_NW, S.G, XYZ1, XYZ2, m_A, S1, m_ELM, m_J1a, m_J2a, I1, I2);
 
         // direction cosines
 
@@ -90,13 +90,13 @@ Geometry::Geometry(SimulationState& S, const InputFile& input)
             int I1idx = N1 + 2*(I-1);   //1217
             int I3 = I1idx;             // 1218
 
-            points[I1idx] = XYZ1;        // 1219-1221
+            m_points[I1idx] = XYZ1;        // 1219-1221
 
             if (m_Cp[N1][1] != 0) {    // 1222
                 int II = std::abs(m_Cp[N1][1]);                        // 1223
                 double F3 = (m_Cp[N1][1] > 0 ? 1 : -1) * m_Sa[II];    // 1224
 
-                Vec3& p = points[I1idx];
+                Vec3& p = m_points[I1idx];
                 p.x -= F3 * m_CABG[II].x;                    // 1225
                 p.y -= F3 * m_CABG[II].y;                    // 1226
                 if (m_Cp[N1][1] == -I) F3 = -F3;              // 1227
@@ -110,7 +110,7 @@ Geometry::Geometry(SimulationState& S, const InputFile& input)
             for (int I4 = I1idx+1; I4 <= I6; ++I4) {                    // 1231
                 int J = I4 - I3;                                        // 1232
 
-                points[I4] = {XYZ1.x + J*XYZ3.x/S1,                // 1233-1235
+                m_points[I4] = {XYZ1.x + J*XYZ3.x/S1,                // 1233-1235
                                  XYZ1.y + J*XYZ3.y/S1,
                                  XYZ1.z + J*XYZ3.z/S1};
             }
@@ -121,8 +121,8 @@ Geometry::Geometry(SimulationState& S, const InputFile& input)
 
                 int I3x = I6 - 1;                                       // 1240
 
-                const Vec3 q = points[I3x];
-                Vec3& p = points[I6];
+                const Vec3 q = m_points[I3x];
+                Vec3& p = m_points[I6];
                 p.x = q.x + F3*m_CABG[II].x;                 // 1241
                 p.y = q.y + F3*m_CABG[II].y;                 // 1242
                 if (I == -m_Cp[m_N][2]) F3 = -F3;            // 1243
@@ -133,8 +133,8 @@ Geometry::Geometry(SimulationState& S, const InputFile& input)
             // single segment  0 pulse case
             int I1idx = N1 + 2*(I-1);           // 1247
 
-            points[I1idx]   = XYZ1;      // 1248-1250
-            points[I1idx+1] = XYZ2;      // 1252-1254
+            m_points[I1idx]   = XYZ1;      // 1248-1250
+            m_points[I1idx+1] = XYZ2;      // 1252-1254
 
         }
 

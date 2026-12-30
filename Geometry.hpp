@@ -26,13 +26,12 @@ public:
     int Cp(int i, int k) const { return m_Cp[i][k]; }    // anslutning, k = 1 eller 2
     int Wp(int i) const { return m_Wp[i]; }              // trådens nummer
 
-    std::vector<Vec3> points;       // brytpunkter, index från 1
-    std::vector<Vec3> ELM;
-    std::vector<int> J1a;
-    std::vector<std::vector<int>> J2a;
+    // Anslutningar för tråd nummer i
+    int J1a(int i) const { return m_J1a[i]; }            // jordanslutning: -1, 0 eller 1
+    int J2a(int i, int k) const { return m_J2a[i][k]; }  // k = 1: ände 1, 2: ände 2
 
     // Brytpunkt nummer i
-    Vec3 point(int i) const { return points[i]; }
+    Vec3 point(int i) const { return m_points[i]; }
 
     // Heltal = brytpunkt, annars mitten av segmentet
     Vec3 pointAt(double p) const
@@ -51,6 +50,11 @@ private:
 
     std::vector<std::vector<int>> m_Cp;
     std::vector<int> m_Wp;
+
+    std::vector<Vec3> m_points;     // brytpunkter, index från 1
+    std::vector<Vec3> m_ELM;        // trådändarnas koordinater
+    std::vector<int> m_J1a;
+    std::vector<std::vector<int>> m_J2a;
 };
 
 #endif // GEOMETRY_HPP
