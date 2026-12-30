@@ -67,3 +67,62 @@ void ZMatrix::factorize()
         //           419 GOSUB 1599
     }           //  420 NEXT K
 }
+
+void ZMatrix::solve(std::vector<double>& CR, std::vector<double>& CI) const
+{
+    //   438 REM ----- PERMUTE EXCITATION
+    for (int K = 1; K <= m_N -1; ++K)    //   439 FOR K = 1 TO N - 1
+    {
+        int I1 = m_Pa[K];       // 440 I1 = P(K)
+        if (I1 != K)      // 441 IF I1 = K THEN 448
+        {
+            double T1 = CR[K];    // 442 T1 = CR(K)
+            double T2 = CI[K];    // 443 T2 = CI(K)
+            CR[K] = CR[I1];     // 444 CR(K) = CR(I1)
+            CI[K] = CI[I1];     // 445 CI(K) = CI(I1)
+            CR[I1] = T1;          // 446 CR(I1) = T1
+            CI[I1] = T2;          // 447 CI(I1) = T2
+        }
+    }   // 448 NEXT K
+
+    // 449 REM ----- FORWARD ELIMINATION
+    for (int I = 2; I <= m_N; ++I)   // 450 FOR I = 2 TO N
+    {
+        double T1 = 0.0;    // 451 T1 = 0
+        double T2 = 0.0;    // 452 T2 = 0
+        for (int J = 1; J <= I-1; ++J)  // 453 FOR J = 1 TO I - 1
+        {
+            // 454 T1 = T1 + ZR(I, J) * CR(J) - ZI(I, J) * CI(J)
+            T1 = T1 + ZR[I][J]*CR[J] - ZI[I][J]*CI[J];
+            // 455 T2 = T2 + ZR(I, J) * CI(J) + ZI(I, J) * CR(J)
+            T2 = T2 + ZR[I][J]*CI[J] + ZI[I][J]*CR[J];
+        }   // 456 NEXT J
+        CR[I] = CR[I] - T1;  // 457 CR(I) = CR(I) - T1
+        CI[I] = CI[I] - T2; // 458 CI(I) = CI(I) - T2
+    }   // 459 NEXT I
+
+    // 460 REM ----- BACK SUBSTITUTION
+    for (int I = m_N; I >= 1; --I)     // 461 FOR I = N TO 1 STEP -1
+    {
+        double T1 = 0.0;    // 462 T1 = 0
+        double T2 = 0.0;    // 463 T2 = 0
+        if (I != m_N)       // 464 IF I = N THEN 469
+        {
+            for (int J = I + 1; J <= m_N; ++J)    // 465 FOR J = I + 1 TO N
+            {
+                // 466 T1 = T1 + ZR(I, J) * CR(J) - ZI(I, J) * CI(J)
+                T1 = T1 + ZR[I][J]*CR[J] - ZI[I][J]*CI[J];
+                // 467 T2 = T2 + ZR(I, J) * CI(J) + ZI(I, J) * CR(J)
+                T2 = T2 + ZR[I][J]*CI[J] + ZI[I][J]*CR[J];
+            }   // 468 NEXT J
+        }
+        // 469 T = ZR(I, I) * ZR(I, I) + ZI(I, I) * ZI(I, I)
+        double T = ZR[I][I] * ZR[I][I] + ZI[I][I]*ZI[I][I];
+        T1 = CR[I] - T1;     // 470 T1 = CR(I) - T1
+        T2 = CI[I] - T2;     // 471 T2 = CI(I) - T2
+        // 472 CR(I) = (T1 * ZR(I, I) + T2 * ZI(I, I)) / T
+        CR[I] = (T1*ZR[I][I] + T2*ZI[I][I])/T;
+        // 473 CI(I) = (T2 * ZR(I, I) - T1 * ZI(I, I)) / T
+        CI[I] = (T2 * ZR[I][I] - T1*ZI[I][I])/T;
+    }           //   474 NEXT I
+}

@@ -27,61 +27,7 @@ void MatSolve(SimulationState& S)
         S.CR[S.Ea[J]] = -F2*S.Ma[J];       // 435 CR(E(J)) = F2 * M(J)
         S.CI[S.Ea[J]] = -F2*S.La[J];       //   436 CI(E(J)) = -F2 * L(J)
     }   //   437 NEXT J
-    //   438 REM ----- PERMUTE EXCITATION
-    for (int K = 1; K <= g.N() -1; ++K)    //   439 FOR K = 1 TO N - 1
-    {
-        int I1 = S.zm.pivot(K);       // 440 I1 = P(K)
-        if (I1 != K)      // 441 IF I1 = K THEN 448
-        {
-            double T1 = S.CR[K];    // 442 T1 = CR(K)
-            double T2 = S.CI[K];    // 443 T2 = CI(K)
-            S.CR[K] = S.CR[I1];     // 444 CR(K) = CR(I1)
-            S.CI[K] = S.CI[I1];     // 445 CI(K) = CI(I1)
-            S.CR[I1] = T1;          // 446 CR(I1) = T1
-            S.CI[I1] = T2;          // 447 CI(I1) = T2
-        }
-    }   // 448 NEXT K
-
-    // 449 REM ----- FORWARD ELIMINATION
-    for (int I = 2; I <= g.N(); ++I)   // 450 FOR I = 2 TO N
-    {
-        double T1 = 0.0;    // 451 T1 = 0
-        double T2 = 0.0;    // 452 T2 = 0
-        for (int J = 1; J <= I-1; ++J)  // 453 FOR J = 1 TO I - 1
-        {
-            // 454 T1 = T1 + ZR(I, J) * CR(J) - ZI(I, J) * CI(J)
-            T1 = T1 + S.zm.ZR[I][J]*S.CR[J] - S.zm.ZI[I][J]*S.CI[J];
-            // 455 T2 = T2 + ZR(I, J) * CI(J) + ZI(I, J) * CR(J)
-            T2 = T2 + S.zm.ZR[I][J]*S.CI[J] + S.zm.ZI[I][J]*S.CR[J];
-        }   // 456 NEXT J
-        S.CR[I] = S.CR[I] - T1;  // 457 CR(I) = CR(I) - T1
-        S.CI[I] = S.CI[I] - T2; // 458 CI(I) = CI(I) - T2
-    }   // 459 NEXT I
-
-    // 460 REM ----- BACK SUBSTITUTION
-    for (int I = g.N(); I >= 1; --I)     // 461 FOR I = N TO 1 STEP -1
-    {
-        double T1 = 0.0;    // 462 T1 = 0
-        double T2 = 0.0;    // 463 T2 = 0
-        if (I != g.N())       // 464 IF I = N THEN 469
-        {
-            for (int J = I + 1; J <= g.N(); ++J)    // 465 FOR J = I + 1 TO N
-            {
-                // 466 T1 = T1 + ZR(I, J) * CR(J) - ZI(I, J) * CI(J)
-                T1 = T1 + S.zm.ZR[I][J]*S.CR[J] - S.zm.ZI[I][J]*S.CI[J];
-                // 467 T2 = T2 + ZR(I, J) * CI(J) + ZI(I, J) * CR(J)
-                T2 = T2 + S.zm.ZR[I][J]*S.CI[J] + S.zm.ZI[I][J]*S.CR[J];
-            }   // 468 NEXT J
-        }
-        // 469 T = ZR(I, I) * ZR(I, I) + ZI(I, I) * ZI(I, I)
-        double T = S.zm.ZR[I][I] * S.zm.ZR[I][I] + S.zm.ZI[I][I]*S.zm.ZI[I][I];
-        T1 = S.CR[I] - T1;     // 470 T1 = CR(I) - T1
-        T2 = S.CI[I] - T2;     // 471 T2 = CI(I) - T2
-        // 472 CR(I) = (T1 * ZR(I, I) + T2 * ZI(I, I)) / T
-        S.CR[I] = (T1*S.zm.ZR[I][I] + T2*S.zm.ZI[I][I])/T;
-        // 473 CI(I) = (T2 * ZR(I, I) - T1 * ZI(I, I)) / T
-        S.CI[I] = (T2 * S.zm.ZR[I][I] - T1*S.zm.ZI[I][I])/T;
-    }           //   474 NEXT I
+    S.zm.solve(S.CR, S.CI);    // 438-474
 
     //std::vector<std::complex<double>> CurrX;
     S.CurrX.resize(g.N() + 1);

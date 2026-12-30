@@ -10,8 +10,9 @@ public:
     void reset(int n);      // n x n, nollställd
     void factorize();       // LU-uppdelning med pivotering (BASIC rad 381-420)
 
-    // Raden som bytte plats med rad k vid faktoriseringen
-    int pivot(int k) const { return m_Pa[k]; }
+    // Löser ekvationssystemet efter factorize() (BASIC rad 438-474).
+    // In: högerledet (real- och imaginärdel). Ut: lösningen.
+    void solve(std::vector<double>& CR, std::vector<double>& CI) const;
 
     std::vector<std::vector<double>> ZR;    // realdel
     std::vector<std::vector<double>> ZI;    // imaginärdel
