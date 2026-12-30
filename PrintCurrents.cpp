@@ -62,8 +62,8 @@ void SortJunction(int Ep, int I, int C, int K, const SimulationState& S,
     {
         if (J == K) continue;           // 581
 
-        L1 = g.Na[J][1];            // 582
-        L2 = g.Na[J][2];            // 583
+        L1 = g.Na(J, 1);            // 582
+        L2 = g.Na(J, 2);            // 583
 
         if (Ep == 2)                // 584
         {
@@ -123,8 +123,8 @@ void PrintCurrents(SimulationState& S)
             std::cout << " NO.         (AMPS)       (AMPS)        (AMPS)        (DEGREES)\n";   // 506
         }
 
-        int N1 = g.Na[K][1];                        // 507
-        int N2 = g.Na[K][2];                        // 508
+        int N1 = g.Na(K, 1);                        // 507
+        int N2 = g.Na(K, 2);                        // 508
         int I = N1;                                 // 509
 
         int C = g.Cp[I][1];                         // 510

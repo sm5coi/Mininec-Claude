@@ -19,17 +19,17 @@ Geometry::Geometry(SimulationState& S, const InputFile& input)
     m_N = 0;  // 1162
 
     // resize arrays generously
-    A.resize(S.MW+1);
+    m_A.resize(S.MW+1);
 
-    Sa.resize(S.MW+1);
-    CABG.resize(S.MW+1);
+    m_Sa.resize(S.MW+1);
+    m_CABG.resize(S.MW+1);
 
     ELM.assign(S.MW+S.MP, Vec3{});
 
     // make Cp, Wp, Na large enough for pulses
     Cp.resize(S.MP+1, std::vector<int>(3, 0));
     Wp.resize(S.MP+1, 0);
-    Na.resize(S.MW+1, std::vector<int>(3, 0));
+    m_Na.resize(S.MW+1, std::vector<int>(3, 0));
 
     points.resize(S.MS+1);           // 6
 
@@ -37,42 +37,42 @@ Geometry::Geometry(SimulationState& S, const InputFile& input)
         int S1 = wires[I-1].segments;
         const Vec3 XYZ1 = wires[I-1].end1;
         const Vec3 XYZ2 = wires[I-1].end2;
-        A[I] = wires[I-1].radius;
+        m_A[I] = wires[I-1].radius;
 
         // MATLAB: [ELM,I1,I2] = Connections(...)
         int I1 = 0;
         int I2 = 0;
 
         // 1184
-        Connections(I, m_NW, S.G, XYZ1, XYZ2, A, S1, ELM, J1a, J2a, I1, I2);
+        Connections(I, m_NW, S.G, XYZ1, XYZ2, m_A, S1, ELM, J1a, J2a, I1, I2);
 
         // direction cosines
 
         const Vec3 XYZ3 = XYZ2 - XYZ1;      // 1190-1192
         const double D = XYZ3.length();     // 1193
 
-        CABG[I].x = XYZ3.x/D;  // 1194
-        CABG[I].y = XYZ3.y/D;  // 1195
-        CABG[I].z = XYZ3.z/D;  // 1196
+        m_CABG[I].x = XYZ3.x/D;  // 1194
+        m_CABG[I].y = XYZ3.y/D;  // 1195
+        m_CABG[I].z = XYZ3.z/D;  // 1196
 
-        Sa[I] = (D / S1);        // 1197
+        m_Sa[I] = (D / S1);        // 1197
 
         // Compute connectivity data (Pulse N1 to N)
         int N1 = m_N + 1;          // 1199
-        Na[I][1] = N1;           // 1200
+        m_Na[I][1] = N1;           // 1200
 
         if (S1 == 1 && I1 == 0)     // 1201
-            Na[I][1] = 0;
+            m_Na[I][1] = 0;
 
         m_N = N1 + S1;             // 1202
 
         if (I1 == 0) m_N--;        // 1203
         if (I2 == 0) m_N--;        // 1204
 
-        Na[I][2] = m_N;         // 1206
+        m_Na[I][2] = m_N;         // 1206
 
         if (S1 == 1 && I2 == 0)     // 1207
-            Na[I][2] = 0;
+            m_Na[I][2] = 0;
 
             // Fill Cp and Wp
         if (m_N >= N1) {           // 1208
@@ -94,13 +94,13 @@ Geometry::Geometry(SimulationState& S, const InputFile& input)
 
             if (Cp[N1][1] != 0) {    // 1222
                 int II = std::abs(Cp[N1][1]);                        // 1223
-                double F3 = (Cp[N1][1] > 0 ? 1 : -1) * Sa[II];    // 1224
+                double F3 = (Cp[N1][1] > 0 ? 1 : -1) * m_Sa[II];    // 1224
 
                 Vec3& p = points[I1idx];
-                p.x -= F3 * CABG[II].x;                    // 1225
-                p.y -= F3 * CABG[II].y;                    // 1226
+                p.x -= F3 * m_CABG[II].x;                    // 1225
+                p.y -= F3 * m_CABG[II].y;                    // 1226
                 if (Cp[N1][1] == -I) F3 = -F3;              // 1227
-                p.z -= F3 * CABG[II].z;                    // 1228
+                p.z -= F3 * m_CABG[II].z;                    // 1228
 
                 I3++;                                                   // 1229
             }
@@ -117,16 +117,16 @@ Geometry::Geometry(SimulationState& S, const InputFile& input)
 
             if (Cp[m_N][2] != 0) {                                  // 1237
                 int II = std::abs(Cp[m_N][2]);                      // 1238
-                double F3 = (Cp[m_N][2] > 0 ? 1 : -1) * Sa[II];  // 1239
+                double F3 = (Cp[m_N][2] > 0 ? 1 : -1) * m_Sa[II];  // 1239
 
                 int I3x = I6 - 1;                                       // 1240
 
                 const Vec3 q = points[I3x];
                 Vec3& p = points[I6];
-                p.x = q.x + F3*CABG[II].x;                 // 1241
-                p.y = q.y + F3*CABG[II].y;                 // 1242
+                p.x = q.x + F3*m_CABG[II].x;                 // 1241
+                p.y = q.y + F3*m_CABG[II].y;                 // 1242
                 if (I == -Cp[m_N][2]) F3 = -F3;            // 1243
-                p.z = q.z + F3*CABG[II].z;                 // 1244
+                p.z = q.z + F3*m_CABG[II].z;                 // 1244
             }
         }
         else {
@@ -141,7 +141,7 @@ Geometry::Geometry(SimulationState& S, const InputFile& input)
     } // end FOR
 
     //   GEOMETRY OUTPUT
-    Cp = GeometryOutput(m_N, Wp, m_NW, Na, *this, A, Cp);
+    Cp = GeometryOutput(m_N, Wp, m_NW, m_Na, *this, m_A, Cp);
     ExcitationInput(S, m_N, input.source());
 
     S.FLG = 0;

@@ -14,7 +14,6 @@ void Sub_273_312(
     // auto& Ya  = g.Ya;
     // auto& Za  = g.Za;
     // auto& W   = S.W;
-    auto& A   = g.A;
 
     // 273 REM ----- COMPUTE PSI(M+1/2,N,N+1)
     S.P1 = S.P1 + 0.5;              // 274
@@ -41,8 +40,8 @@ void Sub_273_312(
         }
         else
         {
-            U1 = (2*T1_local - 4*U1*S.F5) / g.Sa[J1];   // 285
-            U2 = (2*T2_local - 4*U2*S.F5) / g.Sa[J1];   // 286
+            U1 = (2*T1_local - 4*U1*S.F5) / g.Sa(J1);   // 285
+            U2 = (2*T2_local - 4*U2*S.F5) / g.Sa(J1);   // 286
             return;
         }
     }
@@ -59,8 +58,8 @@ void Sub_273_312(
 
     ScalarPotentialPsi(S, T1_local, T2_local);         // 292
 
-    U1 = (T1_local - U5) / g.Sa[J2];    //293
-    U2 = (T2_local - U6) / g.Sa[J2];    // 294
+    U1 = (T1_local - U5) / g.Sa(J2);    //293
+    U2 = (T2_local - U6) / g.Sa(J2);    // 294
     //}
 
     // ===== THIRD CALL =====
@@ -92,6 +91,6 @@ void Sub_273_312(
 
     // 310 REM ----- GRADIENT OF SCALAR POTENTIAL CONTRIBUTION
 
-    U1 = U1 + (U3 - T1_local) / g.Sa[J1];       // 311
-    U2 = U2 + (U4 - T2_local) / g.Sa[J1];       // 312
+    U1 = U1 + (U3 - T1_local) / g.Sa(J1);       // 311
+    U2 = U2 + (U4 - T2_local) / g.Sa(J1);       // 312
 }

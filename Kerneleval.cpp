@@ -13,7 +13,7 @@ void KernelEval(
 {
     const Geometry& g = S.geom;
 
-    const double A2 = g.A[S.P4] * g.A[S.P4];
+    const double A2 = g.A(S.P4) * g.A(S.P4);
 
     // 27 REM ********** KERNEL EVALUATION OF INTEGRALS I2 & I3 **********
 
@@ -27,7 +27,7 @@ void KernelEval(
 
     // 37 REM ----- MOD FOR SMALL RADIUS TO WAVELENGTH RATIO
     // small-radius condition
-    if (g.A[S.P4] <= S.SRM)         // 38
+    if (g.A(S.P4) <= S.SRM)         // 38
     {
         D = std::sqrt(D3);  // 38
     }
@@ -46,7 +46,7 @@ void KernelEval(
             double V0 = EllipticIntegral(B);    // 45, 46, 47
             V0 *= std::sqrt(1.0 - B);           // part of 47
 
-            T3 += (V0 + std::log(D3/(64.0*A2))/2.0) / (M_PI * g.A[S.P4]) - 1.0/D; // 48
+            T3 += (V0 + std::log(D3/(64.0*A2))/2.0) / (M_PI * g.A(S.P4)) - 1.0/D; // 48
         }
     }
 

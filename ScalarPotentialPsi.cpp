@@ -14,12 +14,12 @@ void ScalarPotentialPsi( SimulationState& S, double& T1, double& T2)
 
     if (S.K >= 1)               // 88
     {
-        if (g.A[S.P4] <= S.SRM) // 89
+        if (g.A(S.P4) <= S.SRM) // 89
         {
             if ((S.P3 == S.P2 + 1.0) && (S.P1 == (S.P2 + S.P3) / 2.0))  // 90
             {
-                T1 = 2.0 * std::log(g.Sa[S.P4] / g.A[S.P4]);            // 91
-                T2 = -S.W * g.Sa[S.P4];                                 // 92
+                T1 = 2.0 * std::log(g.Sa(S.P4) / g.A(S.P4));            // 91
+                T2 = -S.W * g.Sa(S.P4);                                 // 92
                 return;                                                 // 93
             }
         }

@@ -16,11 +16,13 @@ public:
     int N() const { return m_N; }      // antal pulser
     int NW() const { return m_NW; }    // antal trådar
 
-    std::vector<Vec3> CABG;     // riktningskosinus (enhetsvektor) per tråd
-    std::vector<double> Sa;
-    std::vector<std::vector<int>> Na;
+    // Data för tråd nummer i
+    const Vec3& CABG(int i) const { return m_CABG[i]; }  // riktningskosinus (enhetsvektor)
+    double Sa(int i) const { return m_Sa[i]; }           // segmentlängd
+    double A(int i) const { return m_A[i]; }             // radie
+    int Na(int i, int k) const { return m_Na[i][k]; }    // k = 1: första pulsen, 2: sista
+
     std::vector<std::vector<int>> Cp;
-    std::vector<double> A;
     std::vector<int> Wp;
     std::vector<Vec3> points;       // brytpunkter, index från 1
     std::vector<Vec3> ELM;
@@ -39,6 +41,11 @@ public:
 private:
     int m_N = 0;
     int m_NW = 0;
+
+    std::vector<Vec3> m_CABG;
+    std::vector<double> m_Sa;
+    std::vector<std::vector<int>> m_Na;
+    std::vector<double> m_A;
 };
 
 #endif // GEOMETRY_HPP
