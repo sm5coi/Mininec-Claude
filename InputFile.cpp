@@ -47,4 +47,17 @@ InputFile::InputFile(const std::string& fileName)
     if (m_environment != 1 && m_environment != -1) fail("environment must be 1 or -1");
     if (m_wires.empty()) fail("No wires");
     if (sources != 1) fail("Need exactly one source line");
+
+    // Samma kontroller av trådarna som i MININEC3
+    for (size_t i = 0; i < m_wires.size(); ++i) {
+        const WireInput& w = m_wires[i];
+        const std::string wire = "Wire " + std::to_string(i + 1) + ": ";
+
+        if (m_environment < 0 && (w.end1.z < 0 || w.end2.z < 0))   // 11720, 11760
+            fail(wire + "Z cannot be negative");
+        if (w.end1 == w.end2)                                      // 11770
+            fail(wire + "zero length wire");
+        if (w.radius <= 0)                                         // 11810
+            fail(wire + "radius must be greater than zero");
+    }
 }

@@ -62,3 +62,16 @@ mininec_test(monopol    MININEC_VERTICAL.INP "4\\.049(2[5-9]|3[0-4])e\\+01 , 1\\
 mininec_test(tunn_dipol MININEC_THIN.INP     "7\\.7182[0-9]e\\+01 , 4\\.175[45][0-9]e\\+01j")
 mininec_test(tva_tradar MININEC_2WIRE.INP    "8\\.0985[0-9]e\\+01 , 3\\.(8799|8800)[0-9]e\\+01j")
 mininec_test(l_antenn   MININEC_L.INP        "3\\.1168[0-9]e\\+02 , -4\\.68(19|20)[0-9]e\\+02j")
+
+# ----- Felaktiga indata ska stoppas -----
+function(mininec_error_test name inputFile message)
+    add_test(NAME ${name}
+        COMMAND Mininec-Claude ${CMAKE_CURRENT_SOURCE_DIR}/tests/${inputFile}
+        WORKING_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR})
+    set_tests_properties(${name} PROPERTIES
+        PASS_REGULAR_EXPRESSION "ERROR: ${message}")
+endfunction()
+
+mininec_error_test(fel_langd_noll  err_zero_length.inp "Wire 1: zero length wire")
+mininec_error_test(fel_radie       err_radius.inp      "Wire 1: radius must be greater than zero")
+mininec_error_test(fel_negativt_z  err_negative_z.inp  "Wire 1: Z cannot be negative")
