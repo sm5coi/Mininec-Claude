@@ -31,7 +31,8 @@ add_executable(Mininec-Claude
     ExcitationInput.cpp
     ExcitationInput.hpp
     MatSolve.cpp
-    Factorization.cpp
+    ZMatrix.hpp
+    ZMatrix.cpp
     main.cpp
     buildZ.cpp
     InputFile.hpp

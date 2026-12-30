@@ -6,6 +6,7 @@
 #include <string>
 #include <cmath>
 #include "Geometry.hpp"
+#include "ZMatrix.hpp"
 
 struct SimulationState
 {
@@ -25,9 +26,6 @@ struct SimulationState
     std:: string Os = "D";
     char CSd = ' ';
 
-    // In ImpedanceMatrixFactorization
-    std::vector<int> Pa;
-
     // State variables due to PrintCurrents()
     std::vector<std::complex<double>> CurrX;
 
@@ -38,8 +36,6 @@ struct SimulationState
     std::vector<double> CR;
     std::vector<double> CI;
     // impedance
-    std::vector<std::vector<double>> ZR;
-    std::vector<std::vector<double>> ZI;
     std::vector<std::complex<double>> Z;
 
     // =================== BASIC frequency globals =====================
@@ -74,6 +70,7 @@ struct SimulationState
     std::vector<double> Ma;
 
     Geometry geom;
+    ZMatrix zm;
 };
 
 #endif // SIMULATIONSTATE_HPP

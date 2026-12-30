@@ -69,7 +69,7 @@ void buildZ(SimulationState& S)
                         if (S.I == S.J) S.F8 = 2;           // 245
                     }
 
-                    if (S.ZR[S.I][S.J] == 0)                // 246
+                    if (S.zm.ZR[S.I][S.J] == 0)                // 246
                     {
                         // COMPUTE PSI AND GRADIENT OF SCALAR POTENTIAL CONTRIBUTION
                         Beta_247_315(S, J1, J2, T5, T6, T7); // 247 - 315
@@ -79,8 +79,8 @@ void buildZ(SimulationState& S)
 
                 if (S.J < S.I) continue;                    // 317
                 if (S.F8 == 0) continue;                    // 318
-                S.ZR[S.J][S.I] = S.ZR[S.I][S.J];            // 319
-                S.ZI[S.J][S.I] = S.ZI[S.I][S.J];            // 320
+                S.zm.ZR[S.J][S.I] = S.zm.ZR[S.I][S.J];            // 319
+                S.zm.ZI[S.J][S.I] = S.zm.ZI[S.I][S.J];            // 320
 
                 // 321 REM ----- SEGMENTS ON SAME WIRE SAME DISTANCE APART HAVE SAME Z
                 int P1 = S.J + 1;                           // 322
@@ -93,8 +93,8 @@ void buildZ(SimulationState& S)
                 }
                 int P2 = S.I + 1;                           // 328
                 if (P2 > g.N()) continue;                     // 329
-                S.ZR[P2][P1] = S.ZR[S.I][S.J];              // 330
-                S.ZI[P2][P1] = S.ZI[S.I][S.J];              // 331
+                S.zm.ZR[P2][P1] = S.zm.ZR[S.I][S.J];              // 330
+                S.zm.ZI[P2][P1] = S.zm.ZI[S.I][S.J];              // 331
             } // Next K                                     // 332
         } // Next J                                         // 333
     } // Next I                                             // 336

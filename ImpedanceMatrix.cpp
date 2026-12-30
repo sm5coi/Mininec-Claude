@@ -7,8 +7,7 @@ void ImpedanceMatrix(SimulationState& S)
     const Geometry& g = S.geom;
 
     // init real & imag Z parts
-    S.ZR.assign(g.N()+1, std::vector<double>(g.N()+1, 0.0));
-    S.ZI.assign(g.N()+1, std::vector<double>(g.N()+1, 0.0));
+    S.zm.reset(g.N());
 
     std::cout << "Entry of buildZ" << std::endl;
     buildZ( S);
@@ -16,7 +15,7 @@ void ImpedanceMatrix(SimulationState& S)
      // AdditionOfLoads()
 
     std::cout << "Entry of Factorization" << std::endl;
-    Factorization( S);
+    S.zm.factorize();
 
     std::cout << "Entry of MatSolve" << std::endl;
     MatSolve( S);
