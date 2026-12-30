@@ -6,7 +6,7 @@
 
 void MatSolve(SimulationState& S)
 {
-    const Geometry g = S.geom;
+    const Geometry& g = S.geom;
 
     S.CR.resize(50);
     S.CI.resize(50);

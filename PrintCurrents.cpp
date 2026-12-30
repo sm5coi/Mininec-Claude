@@ -36,7 +36,7 @@ static void fAlfa_2( int j1aK, int N2, std::complex<double> Cx,std::complex<doub
 void SortJunction(int Ep, int I, int C, int K, const SimulationState& S,
              std::complex<double>& IJu, char& Is)
 {
-    const Geometry g = S.geom;
+    const Geometry& g = S.geom;
 
     // 571 REM ----- SORT JUNCTION CURRENTS
     // BASIC: I$ = "E" or "J"
@@ -98,7 +98,7 @@ void SortJunction(int Ep, int I, int C, int K, const SimulationState& S,
 
 void PrintCurrents(SimulationState& S)
 {
-    const Geometry g = S.geom;
+    const Geometry& g = S.geom;
 
     std::cout << "Entry of PrintCurrents" << std::endl;
 

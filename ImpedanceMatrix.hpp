@@ -27,7 +27,7 @@ void ScalarPotentialPsi( SimulationState& S, double& T1, double& T2);
 
 void Sub_273_312(
     SimulationState& S,
-    Geometry g,
+    const Geometry& g,
     int J1, int J2,
     double T1, double T2,
     double& U1, double& U2
