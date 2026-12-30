@@ -71,6 +71,13 @@ mininec_test(stor_dipol tests/large_dipole.inp "8\\.3313[0-9]e\\+01 , 4\\.484[89
 # Kalla med fas skild fran 0 (referens: MININEC4.BAS)
 mininec_test(kalla_fas tests/source_phase.inp "1\\.2819[89]e\\+02 , 4\\.960[0-9][0-9]e\\+01j")
 
+# Fler varianter, kontrollerade mot MININEC4.BAS (avvikelse under 1e-4)
+mininec_test(jordpuls_fas tests/jordpuls_fas.inp "4\\.132[0-9][0-9]e\\+01 , 2\\.002[0-9][0-9]e\\+01j")
+mininec_test(tre_tradar tests/tre_tradar.inp "3\\.185[0-9][0-9]e\\+01 , -1\\.423[0-9][0-9]e\\+01j")
+mininec_test(olika_radie_segment tests/olika_radie_segment.inp "8\\.145[0-9][0-9]e\\+01 , 4\\.361[0-9][0-9]e\\+01j")
+mininec_test(omvanda_riktningar tests/omvanda_riktningar.inp "8\\.631[0-9][0-9]e\\+02 , -5\\.284[0-9][0-9]e\\+02j")
+mininec_test(jord_knut_tunn tests/jord_knut_tunn.inp "4\\.502[0-9][0-9]e\\+02 , -3\\.642[0-9][0-9]e\\+02j")
+
 # ----- Felaktiga indata ska stoppas -----
 function(mininec_error_test name inputFile message)
     add_test(NAME ${name}
