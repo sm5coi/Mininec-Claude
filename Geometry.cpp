@@ -1,14 +1,13 @@
 ﻿#include <iostream>
 #include <cmath>
+#include <cstdlib>
 #include <algorithm>
 #include "Geometry.hpp"
 #include "InputFile.hpp"
 #include "GeometryOutput.hpp"
 #include "Connections.hpp"
-#include "ExcitationInput.hpp"
-#include "SimulationState.hpp"
 
-Geometry::Geometry(SimulationState& S, const InputFile& input)
+Geometry::Geometry(const InputFile& input)
 {
     const std::vector<WireInput>& wires = input.wires();
     if (wires.empty()) {
@@ -49,7 +48,7 @@ Geometry::Geometry(SimulationState& S, const InputFile& input)
         int I2 = 0;
 
         // 1184
-        Connections(I, m_NW, S.G, XYZ1, XYZ2, m_A, S1, m_ELM, m_J1a, m_J2a, I1, I2);
+        Connections(I, m_NW, input.environment(), XYZ1, XYZ2, m_A, S1, m_ELM, m_J1a, m_J2a, I1, I2);
 
         // direction cosines
 
@@ -148,9 +147,6 @@ Geometry::Geometry(SimulationState& S, const InputFile& input)
     //   GEOMETRY OUTPUT
     GeometryOutput(*this);
     completeConnections();
-    ExcitationInput(S, m_N, input.source());
-
-    S.FLG = 0;
 }
 
 // Fria ändar (0) får trådens eget nummer (MININEC3: i geometriutskriften)

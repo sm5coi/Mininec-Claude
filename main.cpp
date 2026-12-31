@@ -9,6 +9,7 @@
 #include <sstream>
 
 #include "SimulationState.hpp"
+#include "ExcitationInput.hpp"
 #include "PrintCurrents.hpp"
 #include "InputFile.hpp"
 
@@ -46,7 +47,9 @@ int main(int argc, char* argv[]) {
     S.freq.printWaveLength();
     S.G = input.environment();
     std::cout << "INPUT FILE: " << std::filesystem::absolute(fileName).string() << std::endl;
-    S.geom = Geometry(S, input);
+    S.geom = Geometry(input);
+    ExcitationInput(S, input.source());
+    S.FLG = 0;      // 1296
 
     PrintCurrents( S);
 

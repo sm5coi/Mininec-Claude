@@ -4,6 +4,7 @@
 #include "SimulationState.hpp"
 #include "InputFile.hpp"
 
-void ExcitationInput(SimulationState& S, int N, const SourceInput& source);
+// Sätter källan. Geometrin måste vara klar, eftersom pulsnumret kontrolleras.
+void ExcitationInput(SimulationState& S, const SourceInput& source);
 
 #endif // EXCITATIONINPUT_HPP

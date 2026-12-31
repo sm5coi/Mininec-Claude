@@ -4,14 +4,13 @@
 #include <vector>
 #include "Vec3.hpp"
 
-struct SimulationState;
 class InputFile;
 
 class Geometry
 {
 public:
-    Geometry() = default;                                       // tom geometri
-    Geometry(SimulationState& S, const InputFile& input);       // byggs från indatafilen
+    Geometry() = default;                       // tom geometri
+    explicit Geometry(const InputFile& input);  // byggs från indatafilen
 
     int N() const { return m_N; }      // antal pulser
     int NW() const { return m_NW; }    // antal trådar
