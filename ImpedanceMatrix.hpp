@@ -54,6 +54,9 @@ void Beta_247_315(
 
 void buildZ(SimulationState& S);
 
+// Lägger till lasterna på matrisens diagonal
+void AdditionOfLoads(SimulationState& S);
+
 // void KernelEval(
 //     SimulationState& S,
 //     double X2, double Y2, double Z2,

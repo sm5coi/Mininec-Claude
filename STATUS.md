@@ -31,15 +31,16 @@ Klart:
 - Klasserna InputFile, Vec3, Geometry, ZMatrix, Source, Currents och
   Frequency, samt strukturerna PsiArgs och PulseFlags.
 - SimulationState är uppdelad. Kvar i den: G, FLG, P0, G0, BSd, CSd,
-  frekvensen, källorna, geometrin och matrisen.
+  frekvensen, källorna, lasterna, geometrin och matrisen.
 - Geometry är fristående. Beräkning och utskrift är åtskilda.
-- Flera källor, kontrollerade mot MININEC4.BAS.
+- Flera källor och laster R + jX, kontrollerade mot MININEC4.BAS.
 - Inga fasta storleksgränser. Indata kontrolleras.
-- 22 ctest-tester. L-antennen stämmer med manualens avsnitt 4.1.
+- 26 ctest-tester. L-antennen stämmer med manualens avsnitt 4.1.
 
-Nästa steg: laster eller städning i Matlab-versionen.
+Nästa steg: S-parameterlaster (BASIC rad 347-364). L och C anges i
+µH och µF, eftersom BASIC räknar med frekvensen i MHz.
 
-Senare: fjärrfält och närfält.
+Senare: städning i Matlab-versionen, fjärrfält och närfält.
 
 Bra att veta:
 - C6 och C8 i EllipticIntegral skiljer sig i sista siffrorna från

@@ -38,6 +38,15 @@ InputFile::InputFile(const std::string& fileName)
                         fail("Pulse " + std::to_string(source.pulse) + " has more than one source");
                 m_sources.push_back(source);
             }
+        } else if (key == "load") {
+            LoadInput load;
+            ok = static_cast<bool>(in >> load.pulse >> load.resistance >> load.reactance);
+            if (ok) {
+                for (const LoadInput& other : m_loads)        // MININEC3 lägger ihop dem i serie
+                    if (other.pulse == load.pulse)
+                        fail("Pulse " + std::to_string(load.pulse) + " has more than one load");
+                m_loads.push_back(load);
+            }
         } else {                                  // trådrad
             std::istringstream wire(line);
             double n, x1, y1, z1, x2, y2, z2, r;

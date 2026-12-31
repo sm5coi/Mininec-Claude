@@ -6,6 +6,7 @@
 #include <cmath>
 #include "Frequency.hpp"
 #include "Geometry.hpp"
+#include "Load.hpp"
 #include "Source.hpp"
 #include "ZMatrix.hpp"
 
@@ -24,6 +25,9 @@ struct SimulationState
 
     // Spänningskällor
     std::vector<Source> sources;
+
+    // Laster
+    std::vector<Load> loads;
 
     Geometry geom;
     ZMatrix zm;

@@ -11,6 +11,7 @@
 #include "SimulationState.hpp"
 #include "ExcitationInput.hpp"
 #include "ImpedanceMatrix.hpp"
+#include "LoadsInput.hpp"
 #include "PrintCurrents.hpp"
 #include "SourceData.hpp"
 #include "InputFile.hpp"
@@ -51,6 +52,7 @@ int main(int argc, char* argv[]) {
     std::cout << "INPUT FILE: " << std::filesystem::absolute(fileName).string() << std::endl;
     S.geom = Geometry(input);
     ExcitationInput(S, input.sources());
+    LoadsInput(S, input.loads());
     S.FLG = 0;      // 1296
 
     const Currents currents = ImpedanceMatrix(S);   // 497

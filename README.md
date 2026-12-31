@@ -35,6 +35,7 @@ Utan filnamn läses `MININEC_DIPOLE.INP` i den aktuella mappen.
 | `frequency` | frekvens i MHz |
 | trådrad | antal segment (heltal, minst 1), ände 1 (x y z), ände 2 (x y z), radie. Allt i meter. |
 | `source` | puls, spänning i volt, fas i grader. En rad per källa, högst en källa per puls. |
+| `load` | puls, resistans och reaktans i ohm. Valfri. En rad per last, högst en last per puls. |
 
 Pulsernas nummer står i geometritabellen som programmet skriver ut.
 Hur trådar, pulser och kopplingar fungerar beskrivs i `docs/GEOMETRI.md`.
@@ -48,12 +49,14 @@ Hur trådar, pulser och kopplingar fungerar beskrivs i `docs/GEOMETRI.md`.
         Connections             vilka trådändar som sitter ihop
         GeometryOutput          skriver ut geometrin
       ExcitationInput           sätter källorna
+      LoadsInput                sätter lasterna och skriver ut dem
       ImpedanceMatrix           räknar ut strömmarna
         buildZ                  fyller matrisen (manualen ekv. 27)
           Beta_247_315          ett element i matrisen
             VectorPotentialPsi
             Sub_273_312         skalärpotentialens del
               ScalarPotentialPsi
+        AdditionOfLoads         lägger till lasterna på diagonalen
         ZMatrix::factorize      LU-uppdelning
         MatSolve                högerled och lösning
           ZMatrix::solve
@@ -77,12 +80,13 @@ Hur trådar, pulser och kopplingar fungerar beskrivs i `docs/GEOMETRI.md`.
 | `Frequency` | `W`, `W2`, `M`, `SRM` och `S0` |
 | `Geometry` | antennens geometri |
 | `Source` | en spänningskälla |
+| `Load` | en last, R + jX |
 | `ZMatrix` | impedansmatrisen |
 | `Currents` | strömmen i varje puls |
 | `PsiArgs` | argumenten till psi: `I`, `J`, `K` och `P1`-`P4` |
 | `PulseFlags` | tecken och flaggor för ett matriselement: `F4`-`F8` |
-| `SimulationState` | samlar miljö, frekvens, källor, geometri och matris |
+| `SimulationState` | samlar miljö, frekvens, källor, laster, geometri och matris |
 
 ## Finns inte ännu
 
-Laster, fjärrfält, närfält, verklig jord och menyn i BASIC.
+S-parameterlaster, fjärrfält, närfält, verklig jord och menyn i BASIC.

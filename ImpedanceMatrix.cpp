@@ -9,7 +9,7 @@ Currents ImpedanceMatrix(SimulationState& S)
 
     buildZ( S);
 
-     // AdditionOfLoads()
+    AdditionOfLoads(S);
 
     S.zm.factorize();
 
