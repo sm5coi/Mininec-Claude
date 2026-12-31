@@ -2,7 +2,8 @@
 #include "ImpedanceMatrix.hpp"
 
 void IntegratePsi(
-    SimulationState& S,
+    const SimulationState& S,
+    const PsiArgs& psi,
     const PulseVectors& r,
     int FVS,
     double& T1,
@@ -27,7 +28,7 @@ void IntegratePsi(
     // 141 A2 = A(P4) * A(P4) In KernelEval()
     // 142 REM ----- MAGNITUDE OF S(V) - S(U)
 
-    double S4 = (S.P3 - S.P2) * g.Sa(S.P4);        // 143
+    double S4 = (psi.P3 - psi.P2) * g.Sa(psi.P4);        // 143
 
     // 144 REM ----- ORDER OF INTEGRATION
     // 145 REM ----- LTH ORDER GAUSSIAN QUADRATURE
@@ -39,7 +40,7 @@ void IntegratePsi(
 
     int L = 7;                          // 150
 
-    double T = (D0 + D3) / g.Sa(S.P4);  // 151
+    double T = (D0 + D3) / g.Sa(psi.P4);  // 151
 
     // criteria for exact kernel
     // 152 REM ----- CRITERIA FOR EXACT KERNEL
@@ -59,24 +60,24 @@ void IntegratePsi(
 
         if (cond)
         {
-            if (g.A(S.P4) <= S.freq.SRM())                         // 160
+            if (g.A(psi.P4) <= S.freq.SRM())                         // 160
             {
                 if (FVS == 1)                       // 161
                 {
-                    T1 = 2 * std::log(g.Sa(S.P4) / g.A(S.P4));   // 91
-                    T2 = -S.freq.W() * g.Sa(S.P4);                  // 92
+                    T1 = 2 * std::log(g.Sa(psi.P4) / g.A(psi.P4));   // 91
+                    T2 = -S.freq.W() * g.Sa(psi.P4);                  // 92
                     return;                         // 93
                 }
                 else
                 {
-                    T1 = std::log(g.Sa(S.P4) / g.A(S.P4));       // 106
-                    T2 = -S.freq.W() * g.Sa(S.P4) / 2.0;            // 107
+                    T1 = std::log(g.Sa(psi.P4) / g.A(psi.P4));       // 106
+                    T2 = -S.freq.W() * g.Sa(psi.P4) / 2.0;            // 107
                     return;                         // 108
                 }
             }
 
-            F2 = 2 * (S.P3 - S.P2);                                     // 162
-            I6u = (1 - std::log(S4 / F2 / 8.0 / g.A(S.P4))) / M_PI / g.A(S.P4); // 163
+            F2 = 2 * (psi.P3 - psi.P2);                                     // 162
+            I6u = (1 - std::log(S4 / F2 / 8.0 / g.A(psi.P4))) / M_PI / g.A(psi.P4); // 163
         }
         else                        // 159
         {
@@ -93,10 +94,10 @@ void IntegratePsi(
         double T4 = 0.0;            // 169
 
         double TT = (Q[L] + 0.5) / F2;          // 170
-        KernelEval(S, r, TT, I6u, T3, T4);
+        KernelEval(S, psi, r, TT, I6u, T3, T4);
 
         TT = (0.5 - Q[L]) / F2;                 // 172
-        KernelEval(S, r, TT, I6u, T3, T4);
+        KernelEval(S, psi, r, TT, I6u, T3, T4);
 
         L++;                // 174
         T1 += Q[L] * T3;    // 175

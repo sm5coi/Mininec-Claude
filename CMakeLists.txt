@@ -40,6 +40,7 @@ add_executable(Mininec-Claude
     InputFile.hpp
     InputFile.cpp
     Vec3.hpp
+    PsiArgs.hpp
 )
 
 include(GNUInstallDirs)

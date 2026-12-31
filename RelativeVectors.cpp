@@ -15,13 +15,10 @@
 // }
 // }
 
-PulseVectors RelativeVectors(const SimulationState& S, const Vec3& sm)
+PulseVectors RelativeVectors(const SimulationState& S, const PsiArgs& psi, const Vec3& sm)
 {
-    Vec3 su = S.geom.pointAt(S.P2);
-    Vec3 sv = S.geom.pointAt(S.P3);
-
-    // Vec3 su = pointAt(S.geom, S.P2);    // BASIC 113-122
-    // Vec3 sv = pointAt(S.geom, S.P3);    // BASIC 124-133
+    Vec3 su = S.geom.pointAt(psi.P2);     // 113-122
+    Vec3 sv = S.geom.pointAt(psi.P3);     // 124-133
 
     su.z *= S.K;                        // spegling: endast z
     sv.z *= S.K;

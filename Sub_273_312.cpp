@@ -2,8 +2,9 @@
 #include "ImpedanceMatrix.hpp"
 
 void Sub_273_312(
-    SimulationState& S,
+    const SimulationState& S,
     const Geometry& g,
+    PsiArgs psi,
     int J1, int J2,
     double T1, double T2,
     double& U1, double& U2)
@@ -16,11 +17,11 @@ void Sub_273_312(
     // auto& W   = S.W;
 
     // 273 REM ----- COMPUTE PSI(M+1/2,N,N+1)
-    S.P1 = S.P1 + 0.5;              // 274
-    if (S.F8 == 2) S.P1 = S.P1 - 1; // 275
-    S.P2 = S.P3;                    // 276
-    S.P3 = S.P3 + 1.0;              // 277
-    S.P4 = J2;                      // 278
+    psi.P1 = psi.P1 + 0.5;              // 274
+    if (S.F8 == 2) psi.P1 = psi.P1 - 1; // 275
+    psi.P2 = psi.P3;                    // 276
+    psi.P3 = psi.P3 + 1.0;              // 277
+    psi.P4 = J2;                      // 278
 
     double T1_local = T1;
     double T2_local = T2;
@@ -31,7 +32,7 @@ void Sub_273_312(
     // ===== FIRST CALL =====
     if (S.F8 != 1)                              // 279
     {
-        ScalarPotentialPsi(S, T1_local, T2_local);         // 283
+        ScalarPotentialPsi(S, psi, T1_local, T2_local);         // 283
 
         if (S.F8 < 2)                           // 284
         {
@@ -54,9 +55,9 @@ void Sub_273_312(
     // ===== SECOND CALL =====
 
     // 290 REM ----- COMPUTE PSI(M-1/2,N,N+1)
-    S.P1 = S.P1 - 1;                        // 291
+    psi.P1 = psi.P1 - 1;                        // 291
 
-    ScalarPotentialPsi(S, T1_local, T2_local);         // 292
+    ScalarPotentialPsi(S, psi, T1_local, T2_local);         // 292
 
     U1 = (T1_local - U5) / g.Sa(J2);    //293
     U2 = (T2_local - U6) / g.Sa(J2);    // 294
@@ -65,12 +66,12 @@ void Sub_273_312(
     // ===== THIRD CALL =====
     // BASIC 296–299
     // 295 REM ----- COMPUTE PSI(M+1/2,N-1,N)
-    S.P1 = S.P1 + 1;        // 296
-    S.P3 = S.P2;            // 297
-    S.P2 = S.P2 - 1.0;      // 298
-    S.P4 = J1;              // 299
+    psi.P1 = psi.P1 + 1;        // 296
+    psi.P3 = psi.P2;            // 297
+    psi.P2 = psi.P2 - 1.0;      // 298
+    psi.P4 = J1;              // 299
 
-    ScalarPotentialPsi(S, T1_local, T2_local);             // 300
+    ScalarPotentialPsi(S, psi, T1_local, T2_local);             // 300
 
     double U3 = T1_local;                       // 301
     double U4 = T2_local;                       // 302
@@ -79,9 +80,9 @@ void Sub_273_312(
     // 303 REM ----- COMPUTE PSI(M-1/2,N-1,N)
     if (S.F8 < 1)                               // 304
     {
-        S.P1 = S.P1 - 1;                        // 308
+        psi.P1 = psi.P1 - 1;                        // 308
 
-        ScalarPotentialPsi(S, T1_local, T2_local);         // 309
+        ScalarPotentialPsi(S, psi, T1_local, T2_local);         // 309
     }
     else
     {

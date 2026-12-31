@@ -15,26 +15,28 @@ void Beta_247_315(
 {
     const Geometry& g = S.geom;
 
+    PsiArgs psi;
+
     // 247 REM ----- COMPUTE PSI(M,N,N+1/2)
-    S.P1 = 2 * g.Wp(S.I) + S.I - 1;     // 248
-    S.P2 = 2 * g.Wp(S.J) + S.J - 1;     // 249
-    S.P3 = S.P2 + 0.5;                    // 250
-    S.P4 = J2;                          // 251
+    psi.P1 = 2 * g.Wp(S.I) + S.I - 1;     // 248
+    psi.P2 = 2 * g.Wp(S.J) + S.J - 1;     // 249
+    psi.P3 = psi.P2 + 0.5;                    // 250
+    psi.P4 = J2;                          // 251
 
     double T1, T2;
 
-    VectorPotentialPsi( S, T1, T2);                   // 252
+    VectorPotentialPsi(S, psi, T1, T2);                   // 252
 
     double U1 = S.F5 * T1;                  // 253
     double U2 = S.F5 * T2;                  // 254
 
     // 255 REM ----- COMPUTE PSI(M,N-1/2,N)
-    S.P3 = S.P2;                            // 256
-    S.P2 -= 0.5;                            // 257
-    S.P4 = J1;                              // 258
+    psi.P3 = psi.P2;                            // 256
+    psi.P2 -= 0.5;                            // 257
+    psi.P4 = J1;                              // 258
     if (S.F8 < 2)                           // 259
     {
-        VectorPotentialPsi( S, T1, T2);
+        VectorPotentialPsi(S, psi, T1, T2);
     }
 
     double V1 = S.F4 * T1;    // 260
@@ -58,6 +60,7 @@ void Beta_247_315(
     Sub_273_312(
         S,
         g,
+        psi,
         J1, J2,
         T1, T2,
         U1, U2

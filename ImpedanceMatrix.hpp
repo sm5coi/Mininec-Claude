@@ -2,6 +2,7 @@
 #define IMPEDANCEMATRIX_H
 
 #include "Currents.hpp"
+#include "PsiArgs.hpp"
 #include "SimulationState.hpp"
 #include "Vec3.hpp"
 
@@ -14,22 +15,24 @@ struct PulseVectors {
 };
 
 void IntegratePsi(
-    SimulationState& S,
+    const SimulationState& S,
+    const PsiArgs& psi,
     const PulseVectors& r,
     int FVS,
     double& T1,
     double& T2
     );
 
-PulseVectors RelativeVectors(const SimulationState& S, const Vec3& sm);
+PulseVectors RelativeVectors(const SimulationState& S, const PsiArgs& psi, const Vec3& sm);
 
-void VectorPotentialPsi( SimulationState& S, double& T1, double& T2);
+void VectorPotentialPsi(const SimulationState& S, const PsiArgs& psi, double& T1, double& T2);
 
-void ScalarPotentialPsi( SimulationState& S, double& T1, double& T2);
+void ScalarPotentialPsi(const SimulationState& S, const PsiArgs& psi, double& T1, double& T2);
 
 void Sub_273_312(
-    SimulationState& S,
+    const SimulationState& S,
     const Geometry& g,
+    PsiArgs psi,
     int J1, int J2,
     double T1, double T2,
     double& U1, double& U2
@@ -58,7 +61,8 @@ void buildZ(SimulationState& S);
 //     );
 
 void KernelEval(
-    SimulationState& S,
+    const SimulationState& S,
+    const PsiArgs& psi,
     const PulseVectors& r,
     double T,
     double I6u,

@@ -29,11 +29,6 @@ struct SimulationState
     int F7 = 0;
     int F8 = 0;
 
-    double P1 = 0.0;
-    double P2 = 0.0;
-    double P3 = 0.0;
-    int P4 = 0;
-
     // loop variabels in ImpedanceMatrixCalculation ad it subs
     int I;
     int J;
