@@ -35,7 +35,7 @@ Klart:
 - Geometry är fristående. Beräkning och utskrift är åtskilda.
 - Flera källor och laster R + jX, kontrollerade mot MININEC4.BAS.
 - Inga fasta storleksgränser. Indata kontrolleras.
-- 26 ctest-tester. L-antennen stämmer med manualens avsnitt 4.1.
+- 29 ctest-tester. L-antennen stämmer med manualens avsnitt 4.1.
 
 Nästa steg: S-parameterlaster (BASIC rad 347-364). L och C anges i
 µH och µF, eftersom BASIC räknar med frekvensen i MHz.

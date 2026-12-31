@@ -11,6 +11,22 @@ void fail(const std::string& message)
     std::cerr << "ERROR: " << message << "\n";
     std::exit(1);
 }
+
+// Sant om inget mer står på raden
+bool atEnd(std::istream& in)
+{
+    std::string rest;
+    return !(in >> rest);
+}
+
+// Läser ett heltal. Ett decimaltal som 5.5 ger false.
+bool readInteger(std::istream& in, int& value)
+{
+    double number;
+    if (!(in >> number) || number != std::floor(number) || std::abs(number) > 1e9) return false;
+    value = static_cast<int>(number);
+    return true;
+}
 }
 
 InputFile::InputFile(const std::string& fileName)
@@ -26,12 +42,12 @@ InputFile::InputFile(const std::string& fileName)
 
         bool ok = false;
         if (key == "frequency") {
-            ok = static_cast<bool>(in >> m_frequency);
+            ok = (in >> m_frequency) && atEnd(in);
         } else if (key == "environment") {
-            ok = static_cast<bool>(in >> m_environment);
+            ok = readInteger(in, m_environment) && atEnd(in);
         } else if (key == "source") {
             SourceInput source;
-            ok = static_cast<bool>(in >> source.pulse >> source.magnitude >> source.phase);
+            ok = readInteger(in, source.pulse) && (in >> source.magnitude >> source.phase) && atEnd(in);
             if (ok) {
                 for (const SourceInput& other : m_sources)    // kontrolleras inte i MININEC3
                     if (other.pulse == source.pulse)
@@ -40,7 +56,7 @@ InputFile::InputFile(const std::string& fileName)
             }
         } else if (key == "load") {
             LoadInput load;
-            ok = static_cast<bool>(in >> load.pulse >> load.resistance >> load.reactance);
+            ok = readInteger(in, load.pulse) && (in >> load.resistance >> load.reactance) && atEnd(in);
             if (ok) {
                 for (const LoadInput& other : m_loads)        // MININEC3 lägger ihop dem i serie
                     if (other.pulse == load.pulse)
@@ -50,7 +66,7 @@ InputFile::InputFile(const std::string& fileName)
         } else {                                  // trådrad
             std::istringstream wire(line);
             double n, x1, y1, z1, x2, y2, z2, r;
-            ok = static_cast<bool>(wire >> n >> x1 >> y1 >> z1 >> x2 >> y2 >> z2 >> r);
+            ok = (wire >> n >> x1 >> y1 >> z1 >> x2 >> y2 >> z2 >> r) && atEnd(wire);
             if (ok) {
                 if (n < 1 || n != std::floor(n))                   // 11680, här även negativa tal och decimaltal
                     fail("Wire " + std::to_string(m_wires.size() + 1)

@@ -103,6 +103,9 @@ mininec_error_test(fel_segment_noll err_segments_zero.inp "Wire 2: number of seg
 mininec_error_test(fel_segment_neg err_segments_negative.inp "Wire 2: number of segments must be a whole number, at least 1")
 mininec_error_test(fel_segment_decimal err_segments_decimal.inp "Wire 2: number of segments must be a whole number, at least 1")
 mininec_error_test(fel_tva_kallor_samma_puls err_source_twice.inp "Pulse 5 has more than one source")
+mininec_error_test(fel_kallpuls_decimal err_source_decimal.inp "Bad line: source 5.5 1 0")
+mininec_error_test(fel_decimalkomma err_decimal_comma.inp "Bad line: frequency 299,8")
+mininec_error_test(fel_extra_tal err_extra_value.inp "Bad line: source 5 1 0 7")
 
 # ----- Flera kallor: alla impedanser och total effekt, kontrollerade mot MININEC4.BAS (avvikelse under 1e-4) -----
 mininec_test(tva_kallor tests/tva_kallor.inp "5\\.174[0-9][0-9]e\\+01 , 3\\.418[0-9][0-9]e\\+01j.*IMPEDANCE = 6\\.451[0-9][0-9]e\\+01 , 5\\.958[0-9][0-9]e\\+01j.*TOTAL POWER = 0\\.009404[0-9][0-9] WATTS")

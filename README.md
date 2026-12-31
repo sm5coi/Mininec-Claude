@@ -37,6 +37,9 @@ Utan filnamn läses `MININEC_DIPOLE.INP` i den aktuella mappen.
 | `source` | puls, spänning i volt, fas i grader. En rad per källa, högst en källa per puls. |
 | `load` | puls, resistans och reaktans i ohm. Valfri. En rad per last, högst en last per puls. |
 
+Tal skrivs med decimalpunkt. En rad med något extra på slutet, till exempel en
+kommentar, ger felet `Bad line`.
+
 Pulsernas nummer står i geometritabellen som programmet skriver ut.
 Hur trådar, pulser och kopplingar fungerar beskrivs i `docs/GEOMETRI.md`.
 
