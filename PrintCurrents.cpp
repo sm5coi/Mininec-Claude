@@ -33,11 +33,9 @@ static void fAlfa_2( int j1aK, int N2, std::complex<double> Cx,std::complex<doub
     if (!(j1aK == 1)) PrintOutS(std::cout, Is, IJu);
 }
 
-void SortJunction(int Ep, int I, int C, int K, const SimulationState& S,
+void SortJunction(int Ep, int I, int C, int K, const Geometry& g, const Currents& currents,
              std::complex<double>& IJu, char& Is)
 {
-    const Geometry& g = S.geom;
-
     // 571 REM ----- SORT JUNCTION CURRENTS
     // BASIC: I$ = "E" or "J"
     Is = 'E';                       // 572
@@ -54,7 +52,7 @@ void SortJunction(int Ep, int I, int C, int K, const SimulationState& S,
     if (!((C == K) || (C == 0)))            // 575
     {
         Is = 'J';                           // 576
-        IJu = S.CurrX[I];                   // 577, 578
+        IJu = currents[I];                   // 577, 578
     }
     // 579 REM ----- CHECK FOR OTHER OVERLAPPING WIRES
     // loop wires 1..NW
@@ -81,7 +79,7 @@ void SortJunction(int Ep, int I, int C, int K, const SimulationState& S,
         }
 
         if (CO == -K) {             // 594
-            IJu = IJu - S.CurrX[L3];// 596, 597
+            IJu = IJu - currents[L3];// 596, 597
             Is = 'J';               // 598
         }
         if (!(CT == K))             // 599
@@ -90,7 +88,7 @@ void SortJunction(int Ep, int I, int C, int K, const SimulationState& S,
         }
         else
         {
-            IJu = IJu + S.CurrX[L4];// 601, 602
+            IJu = IJu + currents[L4];// 601, 602
             Is = 'J';               // 603
         }
     }                               // 604
@@ -105,7 +103,7 @@ void PrintCurrents(SimulationState& S)
     char Is;
 
     // BASIC line 497 compute impedances + currents
-    ImpedanceMatrix( S);    // 497
+    const Currents currents = ImpedanceMatrix(S);    // 497
 
     char Sflag = 'N';                   // 498
 
@@ -135,7 +133,7 @@ void PrintCurrents(SimulationState& S)
         if (!(g.J1a(K) == -1) || S.G == 1)
         {
             int Ep = 1;                             // 515
-            SortJunction(Ep, I, C, K, S, Iju, Is);  // 516
+            SortJunction(Ep, I, C, K, g, currents, Iju, Is);  // 516
 
             PrintOutS(std::cout, Is, Iju);
 
@@ -147,13 +145,13 @@ void PrintCurrents(SimulationState& S)
                 }
 
                 for (int seg = N1; seg <= N2 - 1; ++seg)        // 525
-                    PrintOutD(std::cout, seg, S.CurrX[seg]);
+                    PrintOutD(std::cout, seg, currents[seg]);
             }
         }
         else
         {
             for (int seg = N1; seg <= N2 - 1; ++seg)
-                PrintOutD(std::cout, seg, S.CurrX[seg]);
+                PrintOutD(std::cout, seg, currents[seg]);
         }
 
         I = N2;                                     // 532
@@ -163,7 +161,7 @@ void PrintCurrents(SimulationState& S)
         if (S.G == 1 || !(g.J1a(K) == 1))           // 535 & 536
         {
             int Ep = 2;                             // 537
-            SortJunction(Ep, I, C, K, S, Iju, Is);   // 538
+            SortJunction(Ep, I, C, K, g, currents, Iju, Is);   // 538
 
             if ((N1 == 0 && N2 == 0) || (N1 > N2))  // 539 & 540
             {
@@ -173,7 +171,7 @@ void PrintCurrents(SimulationState& S)
             {
                 if (C == K)                         // 541
                 {
-                    fAlfa_2(g.J1a(K), N2, S.CurrX[N2], Iju, Is); //
+                    fAlfa_2(g.J1a(K), N2, currents[N2], Iju, Is); //
                 }
                 else
                 {
@@ -183,7 +181,7 @@ void PrintCurrents(SimulationState& S)
                     }
                     else
                     {
-                        fAlfa_2(g.J1a(K), N2, S.CurrX[N2], Iju, Is);
+                        fAlfa_2(g.J1a(K), N2, currents[N2], Iju, Is);
                     }
 
                 }
@@ -191,7 +189,7 @@ void PrintCurrents(SimulationState& S)
         }
         else if (g.J1a(K) == 1)
         {
-            fAlfa_2(g.J1a(K), N2, S.CurrX[N2], Iju, Is);
+            fAlfa_2(g.J1a(K), N2, currents[N2], Iju, Is);
         }
     }  // 555 (NEXT K)
 

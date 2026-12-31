@@ -24,15 +24,9 @@ struct SimulationState
     std:: string Os = "D";
     char CSd = ' ';
 
-    // State variables due to PrintCurrents()
-    std::vector<std::complex<double>> CurrX;
-
     // source vector + currents
     std::vector<std::complex<double>> b;
 
-    // solve vectors
-    std::vector<double> CR;
-    std::vector<double> CI;
     // impedance
     std::vector<std::complex<double>> Z;
 

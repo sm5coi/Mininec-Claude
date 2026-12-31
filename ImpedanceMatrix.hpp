@@ -1,10 +1,12 @@
 ﻿#ifndef IMPEDANCEMATRIX_H
 #define IMPEDANCEMATRIX_H
 
+#include "Currents.hpp"
 #include "SimulationState.hpp"
 #include "Vec3.hpp"
 
-void ImpedanceMatrix(SimulationState& S);
+// Fyller och löser matrisen, ger strömmen i varje puls
+Currents ImpedanceMatrix(SimulationState& S);
 
 struct PulseVectors {
     Vec3 u;     // S(U) - S(M)
@@ -66,9 +68,9 @@ void KernelEval(
 
 double EllipticIntegral(double B);
 
-void MatSolve(SimulationState& S);
+Currents MatSolve(SimulationState& S);
 
-void SourceData(SimulationState& S);
+void SourceData(const SimulationState& S, const Currents& currents);
 
 #endif
 

@@ -2,7 +2,7 @@
 #include <iostream>
 #include "ImpedanceMatrix.hpp"
 
-void ImpedanceMatrix(SimulationState& S)
+Currents ImpedanceMatrix(SimulationState& S)
 {
     const Geometry& g = S.geom;
 
@@ -15,10 +15,9 @@ void ImpedanceMatrix(SimulationState& S)
 
     S.zm.factorize();
 
-    MatSolve( S);
+    const Currents currents = MatSolve(S);
 
-    SourceData( S);
+    SourceData(S, currents);
 
-
-
+    return currents;
 }

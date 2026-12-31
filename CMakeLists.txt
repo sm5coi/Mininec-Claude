@@ -31,6 +31,7 @@ add_executable(Mininec-Claude
     ExcitationInput.cpp
     ExcitationInput.hpp
     Source.hpp
+    Currents.hpp
     MatSolve.cpp
     ZMatrix.hpp
     ZMatrix.cpp

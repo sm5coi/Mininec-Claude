@@ -6,7 +6,7 @@
 
 using namespace std;
 
-void SourceData(SimulationState& S)
+void SourceData(const SimulationState& S, const Currents& currents)
 {
     // 476 REM ********** SOURCE DATA **********
 
@@ -15,8 +15,8 @@ void SourceData(SimulationState& S)
     double PWR = 0;            // 479
     for (const Source& source : S.sources)
     {
-        double cR = real(S.CurrX[source.pulse()]);
-        double cI = imag(S.CurrX[source.pulse()]);
+        double cR = real(currents[source.pulse()]);
+        double cI = imag(currents[source.pulse()]);
         double T = cR*cR + cI*cI;
         double T1 = (source.real()*cR + source.imag()*cI)/T;
         double T2 = (source.imag()*cR - source.real()*cI)/T;
