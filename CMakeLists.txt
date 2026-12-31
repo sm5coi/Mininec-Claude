@@ -95,3 +95,6 @@ mininec_error_test(fel_langd_noll  err_zero_length.inp "Wire 1: zero length wire
 mininec_error_test(fel_radie       err_radius.inp      "Wire 1: radius must be greater than zero")
 mininec_error_test(fel_negativt_z  err_negative_z.inp  "Wire 1: Z cannot be negative")
 mininec_error_test(fel_kallpuls    err_source_pulse.inp "Source pulse must be 1-9")
+mininec_error_test(fel_segment_noll err_segments_zero.inp "Wire 2: number of segments must be a whole number, at least 1")
+mininec_error_test(fel_segment_neg err_segments_negative.inp "Wire 2: number of segments must be a whole number, at least 1")
+mininec_error_test(fel_segment_decimal err_segments_decimal.inp "Wire 2: number of segments must be a whole number, at least 1")

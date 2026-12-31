@@ -1,4 +1,5 @@
 ﻿#include "InputFile.hpp"
+#include <cmath>
 #include <cstdlib>
 #include <fstream>
 #include <iostream>
@@ -36,8 +37,12 @@ InputFile::InputFile(const std::string& fileName)
             std::istringstream wire(line);
             double n, x1, y1, z1, x2, y2, z2, r;
             ok = static_cast<bool>(wire >> n >> x1 >> y1 >> z1 >> x2 >> y2 >> z2 >> r);
-            if (ok)
+            if (ok) {
+                if (n < 1 || n != std::floor(n))                   // 11680, här även negativa tal och decimaltal
+                    fail("Wire " + std::to_string(m_wires.size() + 1)
+                         + ": number of segments must be a whole number, at least 1");
                 m_wires.push_back({static_cast<int>(n), {x1, y1, z1}, {x2, y2, z2}, r});
+            }
                 //m_wires.push_back({static_cast<int>(n), {0.0, x1, y1, z1}, {0.0, x2, y2, z2}, r});
         }
         if (!ok) fail("Bad line: " + line);

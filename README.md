@@ -33,7 +33,7 @@ Utan filnamn läses `MININEC_DIPOLE.INP` i den aktuella mappen.
 |-----|-----------|
 | `environment` | `1` = fri rymd, `-1` = perfekt ledande jord |
 | `frequency` | frekvens i MHz |
-| trådrad | antal segment, ände 1 (x y z), ände 2 (x y z), radie. Allt i meter. |
+| trådrad | antal segment (heltal, minst 1), ände 1 (x y z), ände 2 (x y z), radie. Allt i meter. |
 | `source` | puls, spänning i volt, fas i grader. Exakt en källa. |
 
 Pulsernas nummer står i geometritabellen som programmet skriver ut.

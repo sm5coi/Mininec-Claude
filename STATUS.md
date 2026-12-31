@@ -34,13 +34,11 @@ Klart:
   frekvensen, källorna, geometrin och matrisen.
 - Geometry är fristående. Beräkning och utskrift är åtskilda.
 - Inga fasta storleksgränser. Indata kontrolleras.
-- 16 ctest-tester. L-antennen stämmer med manualens avsnitt 4.1.
+- 19 ctest-tester. L-antennen stämmer med manualens avsnitt 4.1.
 
-Nästa steg: kontroll av antal segment i InputFile (0 ger ett
-missvisande felmeddelande i dag, och ett negativt antal ger en krasch).
+Nästa steg: städning i Matlab-versionen eller flera källor.
 
-Senare: städning i Matlab-versionen, flera källor, laster, fjärrfält
-och närfält.
+Senare: laster, fjärrfält och närfält.
 
 Bra att veta:
 - C6 och C8 i EllipticIntegral skiljer sig i sista siffrorna från
