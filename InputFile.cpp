@@ -18,7 +18,6 @@ InputFile::InputFile(const std::string& fileName)
     std::ifstream fid(fileName);
     if (!fid) fail("Cannot open " + fileName);
 
-    int sources = 0;
     std::string line;
     while (std::getline(fid, line)) {
         std::istringstream in(line);
@@ -31,8 +30,14 @@ InputFile::InputFile(const std::string& fileName)
         } else if (key == "environment") {
             ok = static_cast<bool>(in >> m_environment);
         } else if (key == "source") {
-            ok = static_cast<bool>(in >> m_source.pulse >> m_source.magnitude >> m_source.phase);
-            ++sources;
+            SourceInput source;
+            ok = static_cast<bool>(in >> source.pulse >> source.magnitude >> source.phase);
+            if (ok) {
+                for (const SourceInput& other : m_sources)    // kontrolleras inte i MININEC3
+                    if (other.pulse == source.pulse)
+                        fail("Pulse " + std::to_string(source.pulse) + " has more than one source");
+                m_sources.push_back(source);
+            }
         } else {                                  // trådrad
             std::istringstream wire(line);
             double n, x1, y1, z1, x2, y2, z2, r;
@@ -51,7 +56,7 @@ InputFile::InputFile(const std::string& fileName)
     if (m_frequency <= 0.0) fail("Missing or invalid frequency");
     if (m_environment != 1 && m_environment != -1) fail("environment must be 1 or -1");
     if (m_wires.empty()) fail("No wires");
-    if (sources != 1) fail("Need exactly one source line");
+    if (m_sources.empty()) fail("No sources");
 
     // Samma kontroller av trådarna som i MININEC3
     for (size_t i = 0; i < m_wires.size(); ++i) {

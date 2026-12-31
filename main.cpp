@@ -50,7 +50,7 @@ int main(int argc, char* argv[]) {
     S.G = input.environment();
     std::cout << "INPUT FILE: " << std::filesystem::absolute(fileName).string() << std::endl;
     S.geom = Geometry(input);
-    ExcitationInput(S, input.source());
+    ExcitationInput(S, input.sources());
     S.FLG = 0;      // 1296
 
     const Currents currents = ImpedanceMatrix(S);   // 497

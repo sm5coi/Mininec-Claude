@@ -98,3 +98,8 @@ mininec_error_test(fel_kallpuls    err_source_pulse.inp "Source pulse must be 1-
 mininec_error_test(fel_segment_noll err_segments_zero.inp "Wire 2: number of segments must be a whole number, at least 1")
 mininec_error_test(fel_segment_neg err_segments_negative.inp "Wire 2: number of segments must be a whole number, at least 1")
 mininec_error_test(fel_segment_decimal err_segments_decimal.inp "Wire 2: number of segments must be a whole number, at least 1")
+mininec_error_test(fel_tva_kallor_samma_puls err_source_twice.inp "Pulse 5 has more than one source")
+
+# ----- Flera kallor: alla impedanser och total effekt, kontrollerade mot MININEC4.BAS (avvikelse under 1e-4) -----
+mininec_test(tva_kallor tests/tva_kallor.inp "5\\.174[0-9][0-9]e\\+01 , 3\\.418[0-9][0-9]e\\+01j.*IMPEDANCE = 6\\.451[0-9][0-9]e\\+01 , 5\\.958[0-9][0-9]e\\+01j.*TOTAL POWER = 0\\.009404[0-9][0-9] WATTS")
+mininec_test(tre_kallor_jord tests/tre_kallor_jord.inp "9\\.469[0-9][0-9]e\\+01 , 5\\.67[56][0-9][0-9]e\\+01j.*IMPEDANCE = 4\\.535[0-9][0-9]e\\+01 , 4\\.132[0-9][0-9]e\\+01j.*IMPEDANCE = 1\\.852[0-9][0-9]e\\+00 , -2\\.392[0-9][0-9]e\\+01j.*TOTAL POWER = 0\\.01783[0-9][0-9][0-9] WATTS")

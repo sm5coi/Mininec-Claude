@@ -34,7 +34,7 @@ Utan filnamn läses `MININEC_DIPOLE.INP` i den aktuella mappen.
 | `environment` | `1` = fri rymd, `-1` = perfekt ledande jord |
 | `frequency` | frekvens i MHz |
 | trådrad | antal segment (heltal, minst 1), ände 1 (x y z), ände 2 (x y z), radie. Allt i meter. |
-| `source` | puls, spänning i volt, fas i grader. Exakt en källa. |
+| `source` | puls, spänning i volt, fas i grader. En rad per källa, högst en källa per puls. |
 
 Pulsernas nummer står i geometritabellen som programmet skriver ut.
 Hur trådar, pulser och kopplingar fungerar beskrivs i `docs/GEOMETRI.md`.
@@ -47,7 +47,7 @@ Hur trådar, pulser och kopplingar fungerar beskrivs i `docs/GEOMETRI.md`.
       Geometry                  trådar, pulser och brytpunkter
         Connections             vilka trådändar som sitter ihop
         GeometryOutput          skriver ut geometrin
-      ExcitationInput           sätter källan
+      ExcitationInput           sätter källorna
       ImpedanceMatrix           räknar ut strömmarna
         buildZ                  fyller matrisen (manualen ekv. 27)
           Beta_247_315          ett element i matrisen
@@ -57,7 +57,7 @@ Hur trådar, pulser och kopplingar fungerar beskrivs i `docs/GEOMETRI.md`.
         ZMatrix::factorize      LU-uppdelning
         MatSolve                högerled och lösning
           ZMatrix::solve
-      SourceData                skriver ut ström, impedans och effekt i källan
+      SourceData                skriver ut ström, impedans och effekt i källorna
       PrintCurrents             skriver ut strömmarna tråd för tråd
 
 `VectorPotentialPsi` och `ScalarPotentialPsi` beräknar integralen psi
@@ -85,4 +85,4 @@ Hur trådar, pulser och kopplingar fungerar beskrivs i `docs/GEOMETRI.md`.
 
 ## Finns inte ännu
 
-Laster, flera källor, fjärrfält, närfält, verklig jord och menyn i BASIC.
+Laster, fjärrfält, närfält, verklig jord och menyn i BASIC.

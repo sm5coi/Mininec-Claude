@@ -37,4 +37,9 @@ void SourceData(const SimulationState& S, const Currents& currents)
         cout << std::setprecision(5);
     }
 
+    if (S.sources.size() > 1)       // 493, 494
+    {
+        cout << endl << "TOTAL POWER = " << std::fixed << std::setprecision(8) << PWR << " WATTS" << endl;
+        cout << std::setprecision(5);
+    }
 }

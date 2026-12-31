@@ -33,12 +33,13 @@ Klart:
 - SimulationState är uppdelad. Kvar i den: G, FLG, P0, G0, BSd, CSd,
   frekvensen, källorna, geometrin och matrisen.
 - Geometry är fristående. Beräkning och utskrift är åtskilda.
+- Flera källor, kontrollerade mot MININEC4.BAS.
 - Inga fasta storleksgränser. Indata kontrolleras.
-- 19 ctest-tester. L-antennen stämmer med manualens avsnitt 4.1.
+- 22 ctest-tester. L-antennen stämmer med manualens avsnitt 4.1.
 
-Nästa steg: städning i Matlab-versionen eller flera källor.
+Nästa steg: laster eller städning i Matlab-versionen.
 
-Senare: laster, fjärrfält och närfält.
+Senare: fjärrfält och närfält.
 
 Bra att veta:
 - C6 och C8 i EllipticIntegral skiljer sig i sista siffrorna från

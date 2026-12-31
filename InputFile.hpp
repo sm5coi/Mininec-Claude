@@ -25,13 +25,13 @@ public:
     double frequency() const { return m_frequency; }
     int environment() const { return m_environment; }
     const std::vector<WireInput>& wires() const { return m_wires; }
-    const SourceInput& source() const { return m_source; }
+    const std::vector<SourceInput>& sources() const { return m_sources; }
 
 private:
     double m_frequency = 0.0;
     int m_environment = 0;
     std::vector<WireInput> m_wires;
-    SourceInput m_source;
+    std::vector<SourceInput> m_sources;
 };
 
 #endif
