@@ -1,0 +1,52 @@
+# Status
+
+Klistra in texten nedan när en ny chatt startas. Uppdatera den vid varje milstolpe.
+
+---
+
+Jag skriver om MININEC3.BAS till objektorienterad C++.
+Miljö: Ubuntu (på svenska), Qt Creator, CMake, Git/GitHub
+(sm5coi/Mininec-Claude), gren: objektorientering.
+Även Windows och en Matlab-version finns.
+BASIC-facit: mininec4/MININEC4.BAS, körs med pcbasic.
+Läs först: README.md (struktur och indata) och docs/GEOMETRI.md.
+Teorin finns i manualen MININEC(3), som jag kan ladda upp som PDF.
+
+Arbetssätt: små steg, ingen ändring av logiken (fel rättas i egen
+commit), BASIC-radnumren behålls i kommentarerna. Du ger mig en
+patchfil, jag kör git apply --index, bygger, kör ctest, committar
+och pushar. Byggmapp: build/Desktop_Qt_6_10_1_Debug.
+Svara vänligt och kort.
+
+Kommandon (fungerar oavsett språk på datorn):
+
+    git pull
+    git apply --index "$(xdg-user-dir DOWNLOAD)/NAMN.patch"
+    cmake --build build/Desktop_Qt_6_10_1_Debug
+    ctest --test-dir build/Desktop_Qt_6_10_1_Debug
+    git commit -m "..."
+    git push
+
+Klart:
+- Klasserna InputFile, Vec3, Geometry, ZMatrix, Source, Currents och
+  Frequency, samt strukturerna PsiArgs och PulseFlags.
+- SimulationState är uppdelad. Kvar i den: G, FLG, P0, G0, BSd, CSd,
+  frekvensen, källorna, geometrin och matrisen.
+- Geometry är fristående. Beräkning och utskrift är åtskilda.
+- Inga fasta storleksgränser. Indata kontrolleras.
+- 16 ctest-tester. L-antennen stämmer med manualens avsnitt 4.1.
+
+Nästa steg: kontroll av antal segment i InputFile (0 ger ett
+missvisande felmeddelande i dag, och ett negativt antal ger en krasch).
+
+Senare: städning i Matlab-versionen, flera källor, laster, fjärrfält
+och närfält.
+
+Bra att veta:
+- C6 och C8 i EllipticIntegral skiljer sig i sista siffrorna från
+  manualen, men är som i BASIC. Det påverkar inte resultatet. Låt dem vara.
+- FLG, P0, G0 och Frequency::S0 påverkar inget ännu. De behövs för menyn,
+  fjärrfältet och närfältet.
+
+Tips för BASIC-körning: välj utdata till fil (D, OUT.TXT) och
+avsluta indatan med Q och SYSTEM. Håll fallen under 20 pulser.
