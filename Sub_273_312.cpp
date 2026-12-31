@@ -5,6 +5,7 @@ void Sub_273_312(
     const SimulationState& S,
     const Geometry& g,
     PsiArgs psi,
+    const PulseFlags& f,
     int J1, int J2,
     double T1, double T2,
     double& U1, double& U2)
@@ -18,7 +19,7 @@ void Sub_273_312(
 
     // 273 REM ----- COMPUTE PSI(M+1/2,N,N+1)
     psi.P1 = psi.P1 + 0.5;              // 274
-    if (S.F8 == 2) psi.P1 = psi.P1 - 1; // 275
+    if (f.F8 == 2) psi.P1 = psi.P1 - 1; // 275
     psi.P2 = psi.P3;                    // 276
     psi.P3 = psi.P3 + 1.0;              // 277
     psi.P4 = J2;                      // 278
@@ -30,26 +31,26 @@ void Sub_273_312(
     double U6 = 0.0;
 
     // ===== FIRST CALL =====
-    if (S.F8 != 1)                              // 279
+    if (f.F8 != 1)                              // 279
     {
         ScalarPotentialPsi(S, psi, T1_local, T2_local);         // 283
 
-        if (S.F8 < 2)                           // 284
+        if (f.F8 < 2)                           // 284
         {
             U5 = T1_local;                      // 288
             U6 = T2_local;                      // 289
         }
         else
         {
-            U1 = (2*T1_local - 4*U1*S.F5) / g.Sa(J1);   // 285
-            U2 = (2*T2_local - 4*U2*S.F5) / g.Sa(J1);   // 286
+            U1 = (2*T1_local - 4*U1*f.F5) / g.Sa(J1);   // 285
+            U2 = (2*T2_local - 4*U2*f.F5) / g.Sa(J1);   // 286
             return;
         }
     }
     else
     {
-        U5 = S.F5 * U1 + T1_local;      // 280
-        U6 = S.F5 * U2 + T2_local;      // 281
+        U5 = f.F5 * U1 + T1_local;      // 280
+        U6 = f.F5 * U2 + T2_local;      // 281
     }
 
     // ===== SECOND CALL =====
@@ -78,7 +79,7 @@ void Sub_273_312(
 
     // BASIC 304–309
     // 303 REM ----- COMPUTE PSI(M-1/2,N-1,N)
-    if (S.F8 < 1)                               // 304
+    if (f.F8 < 1)                               // 304
     {
         psi.P1 = psi.P1 - 1;                        // 308
 

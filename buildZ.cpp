@@ -33,10 +33,11 @@ void buildZ(SimulationState& S)
         {
             int J1 = std::abs(g.Cp(S.J, 1));            // 223
             int J2 = std::abs(g.Cp(S.J, 2));            // 224
-            S.F4 = (int) copysign(1, g.Cp(S.J, 1));   // 225
-            S.F5 = (int) copysign(1, g.Cp(S.J, 2));   // 226
-            S.F6 = 1;                                 // 227
-            S.F7 = 1;                                 // 228
+            PulseFlags f;
+            f.F4 = (int) copysign(1, g.Cp(S.J, 1));   // 225
+            f.F5 = (int) copysign(1, g.Cp(S.J, 2));   // 226
+            f.F6 = 1;                                 // 227
+            f.F7 = 1;                                 // 228
 
             // 229 REM ----- IMAGE LOOP
             for (S.K = 1; S.K >= S.G; S.K -= 2)         // 230
@@ -44,14 +45,14 @@ void buildZ(SimulationState& S)
                 if (!(g.Cp(S.J, 1) != -g.Cp(S.J, 2)))   // 231
                 {
                     if (S.K < 0) continue;              // 232
-                    S.F6 = S.F4;                            // 233
-                    S.F7 = S.F5;                            // 234
+                    f.F6 = f.F4;                            // 233
+                    f.F7 = f.F5;                            // 234
                 }
-                S.F8 = 0;                             // 235
+                f.F8 = 0;                             // 235
                 if (S.K < 0)                            // 236
                 {
                     // COMPUTE PSI AND GRADIENT OF SCALAR POTENTIAL CONTRIBUTION
-                    Beta_247_315(S, J1, J2, T5, T6, T7); // 247 - 315
+                    Beta_247_315(S, f, J1, J2, T5, T6, T7); // 247 - 315
                 }
                 else {
                     // REM ----- SET FLAG TO AVOID REDUNANT CALCULATIONS
@@ -65,20 +66,20 @@ void buildZ(SimulationState& S)
                     //  Tested with http://electronics-course.com/boolean-algebra
                     if ((L239 || !L240) && (L242 || !L243) && !L238 && !L241 )
                     {
-                        if (I1 == J1) S.F8 = 1;             // 244
-                        if (S.I == S.J) S.F8 = 2;           // 245
+                        if (I1 == J1) f.F8 = 1;             // 244
+                        if (S.I == S.J) f.F8 = 2;           // 245
                     }
 
                     if (S.zm.real(S.I, S.J) == 0)                // 246
                     {
                         // COMPUTE PSI AND GRADIENT OF SCALAR POTENTIAL CONTRIBUTION
-                        Beta_247_315(S, J1, J2, T5, T6, T7); // 247 - 315
+                        Beta_247_315(S, f, J1, J2, T5, T6, T7); // 247 - 315
                     }
                 }
                 // 316 REM ----- AVOID REDUNANT CALCULATIONS
 
                 if (S.J < S.I) continue;                    // 317
-                if (S.F8 == 0) continue;                    // 318
+                if (f.F8 == 0) continue;                    // 318
                 S.zm.copy(S.I, S.J, S.J, S.I);                     // 319, 320
 
                 // 321 REM ----- SEGMENTS ON SAME WIRE SAME DISTANCE APART HAVE SAME Z

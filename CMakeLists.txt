@@ -41,6 +41,7 @@ add_executable(Mininec-Claude
     InputFile.cpp
     Vec3.hpp
     PsiArgs.hpp
+    PulseFlags.hpp
 )
 
 include(GNUInstallDirs)

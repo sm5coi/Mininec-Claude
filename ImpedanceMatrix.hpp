@@ -3,6 +3,7 @@
 
 #include "Currents.hpp"
 #include "PsiArgs.hpp"
+#include "PulseFlags.hpp"
 #include "SimulationState.hpp"
 #include "Vec3.hpp"
 
@@ -33,6 +34,7 @@ void Sub_273_312(
     const SimulationState& S,
     const Geometry& g,
     PsiArgs psi,
+    const PulseFlags& f,
     int J1, int J2,
     double T1, double T2,
     double& U1, double& U2
@@ -40,6 +42,7 @@ void Sub_273_312(
 
 void Beta_247_315(
     SimulationState& S,
+    const PulseFlags& f,
     int J1,
     int J2,
     double T5,

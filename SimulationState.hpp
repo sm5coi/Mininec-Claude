@@ -22,13 +22,6 @@ struct SimulationState
     // Frekvensvärdena
     Frequency freq;
 
-    // =================== impedance calc flags ========================
-    int F4 = 0;
-    int F5 = 0;
-    int F6 = 0;
-    int F7 = 0;
-    int F8 = 0;
-
     // loop variabels in ImpedanceMatrixCalculation ad it subs
     int I;
     int J;
