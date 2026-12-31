@@ -10,11 +10,11 @@ void VectorPotentialPsi(const SimulationState& S, const PsiArgs& psi, double& T1
 
     int FVS = 0;                                        // 102
 
-    if (S.K >= 1)                                       // 103
+    if (psi.K >= 1)                                       // 103
     {
         if (g.A(psi.P4) < S.freq.SRM())                          // 104
         {
-            if ((S.I == S.J) && (psi.P3 == (psi.P2 + 0.5))) // 105
+            if ((psi.I == psi.J) && (psi.P3 == (psi.P2 + 0.5))) // 105
             {
                 T1 = std::log(g.Sa(psi.P4) / g.A(psi.P4));  // 106
                 T2 = -S.freq.W() * g.Sa(psi.P4) / 2.0;           // 107

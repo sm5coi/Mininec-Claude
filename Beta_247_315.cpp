@@ -7,6 +7,7 @@
 void Beta_247_315(
     SimulationState& S,
     const PulseFlags& f,
+    int I, int J, int K,
     int J1,
     int J2,
     double T5,
@@ -17,10 +18,13 @@ void Beta_247_315(
     const Geometry& g = S.geom;
 
     PsiArgs psi;
+    psi.I = I;
+    psi.J = J;
+    psi.K = K;
 
     // 247 REM ----- COMPUTE PSI(M,N,N+1/2)
-    psi.P1 = 2 * g.Wp(S.I) + S.I - 1;     // 248
-    psi.P2 = 2 * g.Wp(S.J) + S.J - 1;     // 249
+    psi.P1 = 2 * g.Wp(I) + I - 1;     // 248
+    psi.P2 = 2 * g.Wp(J) + J - 1;     // 249
     psi.P3 = psi.P2 + 0.5;                    // 250
     psi.P4 = J2;                          // 251
 
@@ -46,14 +50,14 @@ void Beta_247_315(
     // 262 REM ----- S(N+1/2)*PSI(M,N,N+1/2) + S(N-1/2)*PSI(M,N-1/2,N)
     double X3 = U1 * g.CABG(J2).x + V1 * g.CABG(J1).x;                // 263
     double Y3 = U1 * g.CABG(J2).y + V1 * g.CABG(J1).y;                // 264
-    double Z3 = (f.F7*U1*g.CABG(J2).z + f.F6*V1*g.CABG(J1).z)*S.K;    // 265
+    double Z3 = (f.F7*U1*g.CABG(J2).z + f.F6*V1*g.CABG(J1).z)*K;    // 265
 
     // // 266 REM ----- REAL PART OF VECTOR POTENTIAL CONTRIBUTION
     double D1 = S.freq.W2() * (X3*T5 + Y3*T6 + Z3*T7);                         // 267
 
     X3 = U2 * g.CABG(J2).x + V2 * g.CABG(J1).x;                       // 268
     Y3 = U2 * g.CABG(J2).y + V2 * g.CABG(J1).y;                       // 269
-    Z3 = (f.F7*U2*g.CABG(J2).z + f.F6*V2*g.CABG(J1).z)*S.K;           // 270
+    Z3 = (f.F7*U2*g.CABG(J2).z + f.F6*V2*g.CABG(J1).z)*K;           // 270
 
     // 271 REM ----- IMAGINARY PART OF VECTOR POTENTIAL CONTRIBUTION
     double D2 = S.freq.W2() * (X3*T5 + Y3*T6 + Z3*T7);                         // 272
@@ -69,6 +73,6 @@ void Beta_247_315(
         );
 
     // 313 REM ----- SUM INTO IMPEDANCE MATRIX
-    S.zm.add(S.I, S.J, S.K * (D1 + U1),                                     // 314
-                 S.K * (D2 + U2));                                    // 315
+    S.zm.add(I, J, K * (D1 + U1),                                     // 314
+                 K * (D2 + U2));                                    // 315
 }

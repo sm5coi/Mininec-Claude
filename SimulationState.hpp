@@ -22,11 +22,6 @@ struct SimulationState
     // Frekvensvärdena
     Frequency freq;
 
-    // loop variabels in ImpedanceMatrixCalculation ad it subs
-    int I;
-    int J;
-    int K;
-
     // Spänningskällor
     std::vector<Source> sources;
 

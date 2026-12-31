@@ -53,10 +53,10 @@ void IntegratePsi(
     {
         // Check J2a coincidence conditions
         bool cond =
-            (g.J2a(g.Wp(S.I), 1) == g.J2a(g.Wp(S.J), 1)) || // 155
-            (g.J2a(g.Wp(S.I), 1) == g.J2a(g.Wp(S.J), 2)) || // 156
-            (g.J2a(g.Wp(S.I), 2) == g.J2a(g.Wp(S.J), 1)) || // 157
-            (g.J2a(g.Wp(S.I), 2) == g.J2a(g.Wp(S.J), 2));   // 158
+            (g.J2a(g.Wp(psi.I), 1) == g.J2a(g.Wp(psi.J), 1)) || // 155
+            (g.J2a(g.Wp(psi.I), 1) == g.J2a(g.Wp(psi.J), 2)) || // 156
+            (g.J2a(g.Wp(psi.I), 2) == g.J2a(g.Wp(psi.J), 1)) || // 157
+            (g.J2a(g.Wp(psi.I), 2) == g.J2a(g.Wp(psi.J), 2));   // 158
 
         if (cond)
         {

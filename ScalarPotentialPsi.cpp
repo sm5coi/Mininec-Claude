@@ -12,7 +12,7 @@ void ScalarPotentialPsi(const SimulationState& S, const PsiArgs& psi, double& T1
 
     int FVS = 1;                // 87
 
-    if (S.K >= 1)               // 88
+    if (psi.K >= 1)               // 88
     {
         if (g.A(psi.P4) <= S.freq.SRM()) // 89
         {

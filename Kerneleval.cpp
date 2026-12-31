@@ -18,7 +18,7 @@ void KernelEval(
 
     // 27 REM ********** KERNEL EVALUATION OF INTEGRALS I2 & I3 **********
 
-    const Vec3 p = (S.K >= 0)
+    const Vec3 p = (psi.K >= 0)
                        ? r.u + (r.v - r.u) * T         // 29-31
                        : r.v + (r.u - r.v) * T;        // 33-35
 

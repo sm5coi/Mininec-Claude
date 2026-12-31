@@ -43,6 +43,7 @@ void Sub_273_312(
 void Beta_247_315(
     SimulationState& S,
     const PulseFlags& f,
+    int I, int J, int K,
     int J1,
     int J2,
     double T5,
