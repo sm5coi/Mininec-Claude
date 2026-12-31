@@ -59,18 +59,18 @@ void IntegratePsi(
 
         if (cond)
         {
-            if (g.A(S.P4) <= S.SRM)                         // 160
+            if (g.A(S.P4) <= S.freq.SRM())                         // 160
             {
                 if (FVS == 1)                       // 161
                 {
                     T1 = 2 * std::log(g.Sa(S.P4) / g.A(S.P4));   // 91
-                    T2 = -S.W * g.Sa(S.P4);                  // 92
+                    T2 = -S.freq.W() * g.Sa(S.P4);                  // 92
                     return;                         // 93
                 }
                 else
                 {
                     T1 = std::log(g.Sa(S.P4) / g.A(S.P4));       // 106
-                    T2 = -S.W * g.Sa(S.P4) / 2.0;            // 107
+                    T2 = -S.freq.W() * g.Sa(S.P4) / 2.0;            // 107
                     return;                         // 108
                 }
             }

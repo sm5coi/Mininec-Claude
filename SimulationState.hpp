@@ -5,6 +5,7 @@
 #include <complex>
 #include <string>
 #include <cmath>
+#include "Frequency.hpp"
 #include "Geometry.hpp"
 #include "Source.hpp"
 #include "ZMatrix.hpp"
@@ -30,13 +31,8 @@ struct SimulationState
     // impedance
     std::vector<std::complex<double>> Z;
 
-    // =================== BASIC frequency globals =====================
-    // Converted from global common block in MININEC
-    double S0 = 0.0;
-    double M  = 0.0;
-    double SRM = 0.0;
-    double W = 0.0;
-    double W2 = 0.0;
+    // Frekvensvärdena
+    Frequency freq;
 
     // =================== impedance calc flags ========================
     int F4 = 0;

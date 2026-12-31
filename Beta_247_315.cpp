@@ -46,14 +46,14 @@ void Beta_247_315(
     double Z3 = (S.F7*U1*g.CABG(J2).z + S.F6*V1*g.CABG(J1).z)*S.K;    // 265
 
     // // 266 REM ----- REAL PART OF VECTOR POTENTIAL CONTRIBUTION
-    double D1 = S.W2 * (X3*T5 + Y3*T6 + Z3*T7);                         // 267
+    double D1 = S.freq.W2() * (X3*T5 + Y3*T6 + Z3*T7);                         // 267
 
     X3 = U2 * g.CABG(J2).x + V2 * g.CABG(J1).x;                       // 268
     Y3 = U2 * g.CABG(J2).y + V2 * g.CABG(J1).y;                       // 269
     Z3 = (S.F7*U2*g.CABG(J2).z + S.F6*V2*g.CABG(J1).z)*S.K;           // 270
 
     // 271 REM ----- IMAGINARY PART OF VECTOR POTENTIAL CONTRIBUTION
-    double D2 = S.W2 * (X3*T5 + Y3*T6 + Z3*T7);                         // 272
+    double D2 = S.freq.W2() * (X3*T5 + Y3*T6 + Z3*T7);                         // 272
 
     Sub_273_312(
         S,

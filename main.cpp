@@ -9,7 +9,6 @@
 #include <sstream>
 
 #include "SimulationState.hpp"
-#include "FrequencyInput.hpp"
 #include "PrintCurrents.hpp"
 #include "InputFile.hpp"
 
@@ -43,7 +42,8 @@ int main(int argc, char* argv[]) {
     std::cout << S.BSd << S.BSd << std::endl;
 
     const InputFile input(fileName);
-    FrequencyInput(S, input.frequency());
+    S.freq = Frequency(input.frequency());
+    S.freq.printWaveLength();
     S.G = input.environment();
     std::cout << "INPUT FILE: " << std::filesystem::absolute(fileName).string() << std::endl;
     S.geom = Geometry(S, input);

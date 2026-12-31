@@ -22,8 +22,8 @@ add_executable(Mininec-Claude
     VectorPotentialPsi.cpp
     RelativeVectors.cpp
     IntegratePsi.cpp
-    FrequencyInput.cpp
-    FrequencyInput.hpp
+    Frequency.cpp
+    Frequency.hpp
     ScalarPotentialPsi.cpp
     Kerneleval.cpp
     EllipticIntegral.cpp

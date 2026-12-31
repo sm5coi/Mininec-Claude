@@ -27,7 +27,7 @@ void KernelEval(
 
     // 37 REM ----- MOD FOR SMALL RADIUS TO WAVELENGTH RATIO
     // small-radius condition
-    if (g.A(S.P4) <= S.SRM)         // 38
+    if (g.A(S.P4) <= S.freq.SRM())         // 38
     {
         D = std::sqrt(D3);  // 38
     }
@@ -50,7 +50,7 @@ void KernelEval(
         }
     }
 
-    const double B1 = D * S.W;    // 49
+    const double B1 = D * S.freq.W();    // 49
 
     // exp(-j k r) / r
     // 50 REM ----- EXP(-J*K*R)/R

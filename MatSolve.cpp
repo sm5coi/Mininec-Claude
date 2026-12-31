@@ -21,9 +21,9 @@ Currents MatSolve(SimulationState& S)
     for (const Source& source : S.sources)     // 432 FOR J = 1 TO NS
     {
         const int E = source.pulse();
-        double F2 = 1 / S.M;            // 433 F2 = 1 / M
+        double F2 = 1 / S.freq.M();            // 433 F2 = 1 / M
         //   434 IF C%(E(J), 1) = -C%(E(J), 2) THEN F2 = 2 / M
-        if (g.Cp(E, 1) == -g.Cp(E, 2))  F2 = 2.0/S.M;
+        if (g.Cp(E, 1) == -g.Cp(E, 2))  F2 = 2.0/S.freq.M();
         CR[E] = F2*source.imag();        // 435 CR(E(J)) = F2 * M(J)
         CI[E] = -F2*source.real();       //   436 CI(E(J)) = -F2 * L(J)
     }   //   437 NEXT J
