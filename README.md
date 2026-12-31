@@ -36,6 +36,27 @@ Utan filnamn läses `MININEC_DIPOLE.INP` i den aktuella mappen.
 | trådrad | antal segment (heltal, minst 1), ände 1 (x y z), ände 2 (x y z), radie. Allt i meter. |
 | `source` | puls, spänning i volt, fas i grader. En rad per källa, högst en källa per puls. |
 | `load` | puls, resistans och reaktans i ohm. Valfri. En rad per last, högst en last per puls. |
+| `sload` | S-parameterlast: puls, grad och sedan två tal för varje potens av S, se nedan. Valfri. |
+
+### S-parameterlast
+
+Impedansen är en kvot av två polynom i S = jω, så lasten följer med när
+frekvensen ändras. Efter graden kommer täljarens och nämnarens koefficient för
+S^0, sedan för S^1 och så vidare. R anges i ohm, L i µH och C i µF
+(1 pF = 1e-6 µF).
+
+| Last | Impedans | Rad |
+|------|----------|-----|
+| R och L i serie | R + SL | `sload puls 1  R 1  L 0` |
+| R, L och C i serie | (1 + S RC + S² LC) / (S C) | `sload puls 2  1 0  RC C  LC 0` |
+| Trap: R och L i serie, C parallellt | (R + S L) / (1 + S RC + S² LC) | `sload puls 2  R 1  L RC  0 LC` |
+
+`R`, `L`, `RC` och så vidare byts mot uträknade tal. Exempel: en trap på puls 8
+med R = 2 ohm, L = 0.02 µH och C = 5 pF:
+
+    sload 8 2  2 1  0.02 1e-5  0 1e-7
+
+### Regler
 
 Tal skrivs med decimalpunkt. En rad med något extra på slutet, till exempel en
 kommentar, ger felet `Bad line`.
@@ -60,6 +81,7 @@ Hur trådar, pulser och kopplingar fungerar beskrivs i `docs/GEOMETRI.md`.
             Sub_273_312         skalärpotentialens del
               ScalarPotentialPsi
         AdditionOfLoads         lägger till lasterna på diagonalen
+          Load::impedance       lastens impedans vid frekvensen
         ZMatrix::factorize      LU-uppdelning
         MatSolve                högerled och lösning
           ZMatrix::solve
@@ -83,7 +105,7 @@ Hur trådar, pulser och kopplingar fungerar beskrivs i `docs/GEOMETRI.md`.
 | `Frequency` | `W`, `W2`, `M`, `SRM` och `S0` |
 | `Geometry` | antennens geometri |
 | `Source` | en spänningskälla |
-| `Load` | en last, R + jX |
+| `Load` | en last, R + jX eller S-parameter |
 | `ZMatrix` | impedansmatrisen |
 | `Currents` | strömmen i varje puls |
 | `PsiArgs` | argumenten till psi: `I`, `J`, `K` och `P1`-`P4` |
@@ -92,4 +114,4 @@ Hur trådar, pulser och kopplingar fungerar beskrivs i `docs/GEOMETRI.md`.
 
 ## Finns inte ännu
 
-S-parameterlaster, fjärrfält, närfält, verklig jord och menyn i BASIC.
+Fjärrfält, närfält, verklig jord och menyn i BASIC.

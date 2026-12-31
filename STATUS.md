@@ -33,14 +33,14 @@ Klart:
 - SimulationState är uppdelad. Kvar i den: G, FLG, P0, G0, BSd, CSd,
   frekvensen, källorna, lasterna, geometrin och matrisen.
 - Geometry är fristående. Beräkning och utskrift är åtskilda.
-- Flera källor och laster R + jX, kontrollerade mot MININEC4.BAS.
+- Flera källor och laster (R + jX och S-parameter), kontrollerade mot
+  MININEC4.BAS. L anges i µH och C i µF.
 - Inga fasta storleksgränser. Indata kontrolleras.
-- 29 ctest-tester. L-antennen stämmer med manualens avsnitt 4.1.
+- 33 ctest-tester. L-antennen stämmer med manualens avsnitt 4.1.
 
-Nästa steg: S-parameterlaster (BASIC rad 347-364). L och C anges i
-µH och µF, eftersom BASIC räknar med frekvensen i MHz.
+Nästa steg: fjärrfält (BASIC rad 621-).
 
-Senare: städning i Matlab-versionen, fjärrfält och närfält.
+Senare: städning i Matlab-versionen och närfält.
 
 Bra att veta:
 - C6 och C8 i EllipticIntegral skiljer sig i sista siffrorna från

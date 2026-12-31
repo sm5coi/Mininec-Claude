@@ -27,6 +27,20 @@ bool readInteger(std::istream& in, int& value)
     value = static_cast<int>(number);
     return true;
 }
+
+// Läser graden och sedan täljarens och nämnarens koefficient för S^0, S^1, ...
+bool readCoefficients(std::istream& in, LoadInput& load)
+{
+    int order;
+    if (!readInteger(in, order) || order < 0) return false;
+    for (int j = 0; j <= order; ++j) {
+        double numerator, denominator;
+        if (!(in >> numerator >> denominator)) return false;
+        load.numerator.push_back(numerator);
+        load.denominator.push_back(denominator);
+    }
+    return true;
+}
 }
 
 InputFile::InputFile(const std::string& fileName)
@@ -54,9 +68,12 @@ InputFile::InputFile(const std::string& fileName)
                         fail("Pulse " + std::to_string(source.pulse) + " has more than one source");
                 m_sources.push_back(source);
             }
-        } else if (key == "load") {
+        } else if (key == "load" || key == "sload") {
             LoadInput load;
-            ok = readInteger(in, load.pulse) && (in >> load.resistance >> load.reactance) && atEnd(in);
+            if (key == "load")
+                ok = readInteger(in, load.pulse) && (in >> load.resistance >> load.reactance) && atEnd(in);
+            else
+                ok = readInteger(in, load.pulse) && readCoefficients(in, load) && atEnd(in);
             if (ok) {
                 for (const LoadInput& other : m_loads)        // MININEC3 lägger ihop dem i serie
                     if (other.pulse == load.pulse)

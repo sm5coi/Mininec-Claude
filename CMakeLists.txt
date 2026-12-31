@@ -33,6 +33,7 @@ add_executable(Mininec-Claude
     ExcitationInput.hpp
     Source.hpp
     Load.hpp
+    Load.cpp
     LoadsInput.cpp
     LoadsInput.hpp
     Currents.hpp
@@ -116,3 +117,9 @@ mininec_test(laster_dipol tests/laster_dipol.inp "1\\.3409[0-9]e\\+02 , 7\\.84[7
 mininec_test(laster_jord tests/laster_jord.inp "6\\.226[0-9][0-9]e\\+01 , 4\\.487[0-9][0-9]e\\+01j")
 mininec_error_test(fel_lastpuls err_load_pulse.inp "Load pulse must be 1-9")
 mininec_error_test(fel_tva_laster_samma_puls err_load_twice.inp "Pulse 3 has more than one load")
+
+# ----- S-parameterlaster, kontrollerade mot MININEC4.BAS (avvikelse under 1e-4) -----
+mininec_test(slaster_dipol tests/slaster_dipol.inp "1\\.04(09|10)[0-9]e\\+02 , 9\\.667[0-9][0-9]e\\+01j")
+mininec_test(slaster_jord tests/slaster_jord.inp "2\\.246[0-9][0-9]e\\+01 , -2\\.546[0-9][0-9]e\\+01j")
+mininec_error_test(fel_slast_for_fa_tal err_sload_short.inp "Bad line: sload 3 2")
+mininec_error_test(fel_slast_oandlig err_sload_infinite.inp "Load on pulse 3 has infinite impedance")

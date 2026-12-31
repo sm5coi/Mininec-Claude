@@ -4,6 +4,7 @@
 #include <iostream>
 
 Frequency::Frequency(double F)
+    : m_F(F)
 {
     m_lambda = 299.8 / F;               // 1137 W = 299.8 / F
     m_S0  = 0.001 * m_lambda;           // 1139 S0 = .001 * W

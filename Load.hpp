@@ -1,23 +1,30 @@
 ﻿#ifndef LOAD_HPP
 #define LOAD_HPP
 
-// En last med fast impedans, R + jX ohm, på en puls
+#include <complex>
+#include <vector>
+
+// En last på en puls. Antingen fast impedans, R + jX ohm, eller en
+// S-parameterlast, där impedansen är en kvot av två polynom i S = jw.
 class Load
 {
 public:
-    Load(int pulse, double resistance, double reactance)
-        : m_pulse(pulse), m_R(resistance), m_X(reactance)
-    {
-    }
+    Load(int pulse, double resistance, double reactance);
+
+    // Koefficienterna för S^0, S^1, ... Lika många i täljare och nämnare.
+    Load(int pulse, const std::vector<double>& numerator, const std::vector<double>& denominator);
 
     int pulse() const { return m_pulse; }           // LP(I) i BASIC
-    double resistance() const { return m_R; }       // LA(1, I, 1) i BASIC
-    double reactance() const { return m_X; }        // LA(2, I, 1) i BASIC
+
+    // Impedansen LR + j*LI vid frekvensen F i MHz. w räknas i 1e6 rad/s,
+    // så L anges i mikrohenry och C i mikrofarad.
+    std::complex<double> impedance(double F) const;
 
 private:
     int m_pulse;
-    double m_R;
-    double m_X;
+    std::complex<double> m_fixed;           // LA(1, I, 1) och LA(2, I, 1) i BASIC
+    std::vector<double> m_numerator;        // LA(1, I, J) i BASIC, tom vid fast impedans
+    std::vector<double> m_denominator;      // LA(2, I, J) i BASIC
 };
 
 #endif // LOAD_HPP

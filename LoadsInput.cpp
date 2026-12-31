@@ -20,6 +20,17 @@ void LoadsInput(SimulationState& S, const std::vector<LoadInput>& loads)
             std::exit(1);
         }
 
+        if (!load.numerator.empty())            // 1475 REM ----- S-PARAMETER LOADS
+        {
+            S.loads.emplace_back(load.pulse, load.numerator, load.denominator);     // 1477, 1484
+            out << "PULSE NO., ORDER OF S-PARAMETER FUNCTION: " << load.pulse << " , "
+                << load.numerator.size() - 1 << "\n";                              // 1480
+            for (size_t J = 0; J < load.numerator.size(); ++J)                      // 1481
+                out << "NUMERATOR, DENOMINATOR COEFFICIENTS OF S^ " << J << " : "
+                    << load.numerator[J] << " , " << load.denominator[J] << "\n";   // 1485
+            continue;
+        }
+
         S.loads.emplace_back(load.pulse, load.resistance, load.reactance);     // 1471
         out << "PULSE NO.,RESISTANCE,REACTANCE: " << load.pulse << " , "
             << load.resistance << " , " << load.reactance << "\n";             // 1473

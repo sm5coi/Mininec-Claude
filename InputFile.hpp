@@ -21,6 +21,8 @@ struct LoadInput {
     int pulse = 0;
     double resistance = 0.0;          // ohm
     double reactance = 0.0;           // ohm
+    std::vector<double> numerator;    // bara för S-parameterlast, annars tom
+    std::vector<double> denominator;
 };
 
 class InputFile

@@ -7,8 +7,9 @@ void AdditionOfLoads(SimulationState& S)
     // 342 REM ********** ADDITION OF LOADS **********
     for (const Load& load : S.loads)        // 345 FOR I = 1 TO NL
     {
-        const double LR = load.resistance();    // 366 LR = LA(1, I, 1)
-        const double LI = load.reactance();     // 367 LI = LA(2, I, 1)
+        const std::complex<double> Z = load.impedance(S.freq.F());     // 346-367
+        const double LR = Z.real();
+        const double LI = Z.imag();
         const int J = load.pulse();             // 368 J = LP(I)
 
         double F2 = 1 / S.freq.M();             // 369 F2 = 1 / M
