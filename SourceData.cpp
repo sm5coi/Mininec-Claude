@@ -24,7 +24,7 @@ void SourceData(const SimulationState& S, const Currents& currents)
         PWR = PWR + O2;
 
         cout << "PULSE " << source.pulse() << " VOLTAGE = "
-             << std::fixed << std::setprecision(1) << source.real()
+             << std::fixed << std::setprecision(4) << source.real()
              << " , " << source.imag() <<"j" << endl; // Ea(I), La(I),Ma(I));
 
         cout << "CURRENT = " << std::scientific << std::setprecision(5) << cR
