@@ -1,6 +1,4 @@
-﻿#include <cmath>
-#include <iostream>
-#include "ImpedanceMatrix.hpp"
+﻿#include "ImpedanceMatrix.hpp"
 
 Currents ImpedanceMatrix(SimulationState& S)
 {
@@ -15,9 +13,5 @@ Currents ImpedanceMatrix(SimulationState& S)
 
     S.zm.factorize();
 
-    const Currents currents = MatSolve(S);
-
-    SourceData(S, currents);
-
-    return currents;
+    return MatSolve(S);
 }

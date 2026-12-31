@@ -28,6 +28,7 @@ add_executable(Mininec-Claude
     Kerneleval.cpp
     EllipticIntegral.cpp
     SourceData.cpp
+    SourceData.hpp
     ExcitationInput.cpp
     ExcitationInput.hpp
     Source.hpp

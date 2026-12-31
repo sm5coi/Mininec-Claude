@@ -78,7 +78,5 @@ double EllipticIntegral(double B);
 
 Currents MatSolve(SimulationState& S);
 
-void SourceData(const SimulationState& S, const Currents& currents);
-
 #endif
 

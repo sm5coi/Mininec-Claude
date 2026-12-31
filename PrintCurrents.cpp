@@ -1,5 +1,4 @@
 ﻿#include "PrintCurrents.hpp"
-#include "ImpedanceMatrix.hpp"
 #include "Geometry.hpp"
 #include <iostream>
 #include <complex>
@@ -94,16 +93,13 @@ void SortJunction(int Ep, int I, int C, int K, const Geometry& g, const Currents
     }                               // 604
 }
 
-void PrintCurrents(SimulationState& S)
+void PrintCurrents(const SimulationState& S, const Currents& currents)
 {
     const Geometry& g = S.geom;
 
 
     std::complex<double>Iju;
     char Is;
-
-    // BASIC line 497 compute impedances + currents
-    const Currents currents = ImpedanceMatrix(S);    // 497
 
     char Sflag = 'N';                   // 498
 

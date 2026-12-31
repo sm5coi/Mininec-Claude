@@ -10,7 +10,9 @@
 
 #include "SimulationState.hpp"
 #include "ExcitationInput.hpp"
+#include "ImpedanceMatrix.hpp"
 #include "PrintCurrents.hpp"
+#include "SourceData.hpp"
 #include "InputFile.hpp"
 
 using namespace std;
@@ -51,7 +53,9 @@ int main(int argc, char* argv[]) {
     ExcitationInput(S, input.source());
     S.FLG = 0;      // 1296
 
-    PrintCurrents( S);
+    const Currents currents = ImpedanceMatrix(S);   // 497
+    SourceData(S, currents);                        // 476
+    PrintCurrents(S, currents);                     // 499
 
     /*
 
