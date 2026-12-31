@@ -2,7 +2,6 @@
 #define SIMULATIONSTATE_HPP
 
 #include <vector>
-#include <complex>
 #include <string>
 #include <cmath>
 #include "Frequency.hpp"
@@ -15,21 +14,10 @@ struct SimulationState
     // State variabled due to Common in MININEC3
     int G = 1;  // Freespace G = 1; Ground Plane G = -1
     int FLG = 0;
-    int ML = 11;;   // Maximum number of loads = 11
-    int MA = 8;     // Maximum order of S-paramer loads = 8
-    int MM = 6;     // Maximum number of media = 6
-    double P = M_PI;
     double P0 = M_PI / 180.0;;
     double G0 = 29.979221;  // Intrinsic impedance of free space divided by 2*pi
     std::string BSd = "********************";
-    std:: string Os = "D";
     char CSd = ' ';
-
-    // source vector + currents
-    std::vector<std::complex<double>> b;
-
-    // impedance
-    std::vector<std::complex<double>> Z;
 
     // Frekvensvärdena
     Frequency freq;
