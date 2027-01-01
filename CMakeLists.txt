@@ -144,3 +144,10 @@ mininec_farfield_test(fjarrfalt_tre_kallor fjarrfalt_tre_kallor.inp "45\\.00 +30
 mininec_farfield_test(fjarrfalt_tre_tradar fjarrfalt_tre_tradar.inp "45\\.00 +30\\.00 +-10\\.14[0-9][0-9] +-0\\.75[0-9][0-9] +-0\\.28[0-9][0-9]")
 mininec_error_test(fel_fjarrfalt_antal err_farfield_count.inp "Bad line: farfield D 0 15 2.5 0 30 4")
 mininec_error_test(fel_fjarrfalt_effekt err_farfield_power.inp "Far field needs a total power greater than zero")
+
+# ----- Fjarrfalt i volt/meter, kontrollerat mot MININEC4.BAS (avvikelse under 0.05 %, fasen 0.01 grader) -----
+# Raden som provas: zenitvinkel, azimutvinkel, E(theta) belopp och fas, E(phi) belopp och fas
+mininec_farfield_test(fjarrfalt_volt_l fjarrfalt_volt_l.inp "45\\.00 +30\\.00 +5\\.64[0-9][0-9]e-02 +-27\\.3[0-9] +1\\.139[0-9]e-01 +-69\\.(79|8[0-9])")
+mininec_farfield_test(fjarrfalt_volt_tre_kallor fjarrfalt_volt_tre_kallor.inp "45\\.00 +30\\.00 +8\\.28[0-9][0-9]e-01 +171\\.9[0-9] +0\\.0000e\\+00 +0\\.00")
+mininec_farfield_test(fjarrfalt_volt_tre_tradar fjarrfalt_volt_tre_tradar.inp "45\\.00 +30\\.00 +2\\.15[0-9][0-9]e-02 +(6\\.9|7\\.0)[0-9] +6\\.34[0-9][0-9]e-02 +127\\.[67][0-9]")
+mininec_error_test(fel_fjarrfalt_volt_for_fa_tal err_farfield_volt.inp "Bad line: farfield V 0 15 7 0 30 4")

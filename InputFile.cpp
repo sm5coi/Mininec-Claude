@@ -83,10 +83,13 @@ InputFile::InputFile(const std::string& fileName)
         } else if (key == "farfield") {
             FarFieldInput f;
             std::string unit;
-            ok = (in >> unit) && unit == "D"                                // 638
-                 && (in >> f.zenith >> f.zenithStep) && readInteger(in, f.zenithCount)        // 657
+            ok = (in >> unit) && (unit == "D" || unit == "V");              // 638
+            f.voltsPerMeter = (unit == "V");
+            if (f.voltsPerMeter) ok = ok && (in >> f.power >> f.distance);  // 647, 653
+            ok = ok && (in >> f.zenith >> f.zenithStep) && readInteger(in, f.zenithCount)        // 657
                  && (in >> f.azimuth >> f.azimuthStep) && readInteger(in, f.azimuthCount)     // 662
                  && atEnd(in) && f.zenithCount >= 0 && f.azimuthCount >= 0;
+            if (f.distance < 0) f.distance = 0;                             // 654
             if (f.zenithCount == 0) f.zenithCount = 1;                      // 658
             if (f.azimuthCount == 0) f.azimuthCount = 1;                    // 663
             if (ok) m_farFields.push_back(f);

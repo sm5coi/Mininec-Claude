@@ -3,7 +3,7 @@
 MININEC3 (J.C. Logan och J.W. Rockway, 1986) omskrivet från BASIC till
 objektorienterad C++. Programmet beräknar strömmar och matningsimpedans för
 trådantenner, i fri rymd eller över perfekt ledande jord. Det räknar även ut
-strålningsdiagram i dBi.
+fjärrfältet i dBi eller volt/meter.
 
 BASIC-programmet finns i `mininec4/MININEC4.BAS` och är facit. Siffrorna i
 kodens kommentarer är MININEC3:s radnummer. Samma rad i `MININEC4.BAS` har
@@ -67,6 +67,12 @@ därefter samma sak för azimutvinkeln, i grader. Exemplet ger zenit 0, 15, ... 
 för azimut 0, 30, 60 och 90. Zenitvinkeln räknas från z-axeln, så 90 är horisonten.
 Värdet -999 betyder att fältet är noll.
 
+    farfield V 100 1000  0 15 7  0 30 4
+
+`V` betyder volt/meter. Före vinklarna anges då effekt i watt och avstånd i meter,
+här 100 W och 1000 m. Effekt 0 ger den effekt som källorna matar in. Avstånd 0 ger
+fältet multiplicerat med avståndet, i volt. Beloppen är toppvärden.
+
 ### Regler
 
 Tal skrivs med decimalpunkt. En rad med något extra på slutet, till exempel en
@@ -98,7 +104,7 @@ Hur trådar, pulser och kopplingar fungerar beskrivs i `docs/GEOMETRI.md`.
           ZMatrix::solve
       SourceData                skriver ut ström, impedans och effekt i källorna
       PrintCurrents             skriver ut strömmarna tråd för tråd
-      PrintFarField             skriver ut strålningsdiagram i dBi
+      PrintFarField             skriver ut fjärrfältet i dBi eller volt/meter
         FarField                fjärrfältet i en riktning
 
 `VectorPotentialPsi` och `ScalarPotentialPsi` beräknar integralen psi
@@ -128,4 +134,4 @@ Hur trådar, pulser och kopplingar fungerar beskrivs i `docs/GEOMETRI.md`.
 
 ## Finns inte ännu
 
-Fjärrfält i volt/meter, närfält, verklig jord och menyn i BASIC.
+Närfält, verklig jord och menyn i BASIC.

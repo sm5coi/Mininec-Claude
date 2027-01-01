@@ -6,7 +6,7 @@
 #include "InputFile.hpp"
 #include "SimulationState.hpp"
 
-// Skriver ut strålningsdiagrammen i dBi. PWR är den totala effekten från SourceData.
+// Skriver ut fjärrfältet i dBi eller volt/meter. PWR är den totala effekten från SourceData.
 void PrintFarField(const SimulationState& S, const Currents& currents, double PWR,
                    const std::vector<FarFieldInput>& patterns);
 

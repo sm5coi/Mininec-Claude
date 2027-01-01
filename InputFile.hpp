@@ -26,6 +26,9 @@ struct LoadInput {
 };
 
 struct FarFieldInput {                // vinklar i grader
+    bool voltsPerMeter = false;       // P$ = "V" i BASIC, annars dBi
+    double power = 0.0;               // watt, 0 = antennens egen effekt. Bara för V.
+    double distance = 0.0;            // meter, 0 = fältet gånger avståndet. Bara för V.
     double zenith = 0.0;
     double zenithStep = 0.0;
     int zenithCount = 1;

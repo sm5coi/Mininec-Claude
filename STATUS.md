@@ -36,16 +36,18 @@ Klart:
 - Flera källor och laster (R + jX och S-parameter), kontrollerade mot
   MININEC4.BAS. L anges i µH och C i µF.
 - Inga fasta storleksgränser. Indata kontrolleras.
-- Fjärrfält i dBi (`farfield D ...`), fri rymd och perfekt jord,
-  kontrollerat mot MININEC4.BAS.
-- 39 ctest-tester. L-antennen stämmer med manualens avsnitt 4.1.
+- Fjärrfält i dBi och volt/meter (`farfield D` och `farfield V`), fri
+  rymd och perfekt jord, kontrollerat mot MININEC4.BAS.
+- 43 ctest-tester. L-antennen stämmer med manualens avsnitt 4.1.
 
-Nästa steg: fjärrfält i volt/meter (BASIC rad 641-654 och 842-863).
+Nästa steg: verklig jord i fjärrfältet (BASIC rad 623-633 och 747-811).
 
-Senare: verklig jord (BASIC rad 623-633 och 747-811), närfält och
-städning i Matlab-versionen.
+Senare: närfält och städning i Matlab-versionen.
 
 Bra att veta:
+- Fasen i fjärrfältet blir 0 när realdelen är exakt noll (ska vara +-90
+  grader) och när fältet är reellt och negativt (ska vara 180). Det är
+  som i BASIC rad 845-849.
 - C6 och C8 i EllipticIntegral skiljer sig i sista siffrorna från
   manualen, men är som i BASIC. Det påverkar inte resultatet. Låt dem vara.
 - FLG och Frequency::S0 påverkar inget ännu. De behövs för menyn och
