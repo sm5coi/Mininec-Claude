@@ -15,6 +15,10 @@ add_executable(Mininec-Claude
     SimulationState.hpp
     PrintCurrents.cpp
     PrintCurrents.hpp
+    FarField.cpp
+    FarField.hpp
+    PrintFarField.cpp
+    PrintFarField.hpp
     ImpedanceMatrix.cpp
     ImpedanceMatrix.hpp
     Beta_247_315.cpp
@@ -123,3 +127,20 @@ mininec_test(slaster_dipol tests/slaster_dipol.inp "1\\.04(09|10)[0-9]e\\+02 , 9
 mininec_test(slaster_jord tests/slaster_jord.inp "2\\.246[0-9][0-9]e\\+01 , -2\\.546[0-9][0-9]e\\+01j")
 mininec_error_test(fel_slast_for_fa_tal err_sload_short.inp "Bad line: sload 3 2")
 mininec_error_test(fel_slast_oandlig err_sload_infinite.inp "Load on pulse 3 has infinite impedance")
+
+# ----- Fjarrfalt i dBi, kontrollerat mot MININEC4.BAS (avvikelse under 0.002 dB) -----
+# Raden som provas: zenitvinkel, azimutvinkel, vertikal, horisontell, total
+function(mininec_farfield_test name inputFile row)
+    add_test(NAME ${name}
+        COMMAND Mininec-Claude ${CMAKE_CURRENT_SOURCE_DIR}/tests/${inputFile}
+        WORKING_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR})
+    set_tests_properties(${name} PROPERTIES
+        PASS_REGULAR_EXPRESSION "PATTERN DATA.*${row}")
+endfunction()
+
+mininec_farfield_test(fjarrfalt_dipol fjarrfalt_dipol.inp "60\\.00 +30\\.00 +0\\.37[0-9][0-9] +-999\\.0000 +0\\.37[0-9][0-9]")
+mininec_farfield_test(fjarrfalt_l fjarrfalt_l.inp "45\\.00 +30\\.00 +-2\\.75[0-9][0-9] +3\\.35[0-9][0-9] +4\\.30[0-9][0-9]")
+mininec_farfield_test(fjarrfalt_tre_kallor fjarrfalt_tre_kallor.inp "45\\.00 +30\\.00 +-1\\.92[0-9][0-9] +-999\\.0000 +-1\\.92[0-9][0-9]")
+mininec_farfield_test(fjarrfalt_tre_tradar fjarrfalt_tre_tradar.inp "45\\.00 +30\\.00 +-10\\.14[0-9][0-9] +-0\\.75[0-9][0-9] +-0\\.28[0-9][0-9]")
+mininec_error_test(fel_fjarrfalt_antal err_farfield_count.inp "Bad line: farfield D 0 15 2.5 0 30 4")
+mininec_error_test(fel_fjarrfalt_effekt err_farfield_power.inp "Far field needs a total power greater than zero")

@@ -6,7 +6,7 @@
 
 using namespace std;
 
-void SourceData(const SimulationState& S, const Currents& currents)
+double SourceData(const SimulationState& S, const Currents& currents)
 {
     // 476 REM ********** SOURCE DATA **********
 
@@ -42,4 +42,6 @@ void SourceData(const SimulationState& S, const Currents& currents)
         cout << endl << "TOTAL POWER = " << std::fixed << std::setprecision(8) << PWR << " WATTS" << endl;
         cout << std::setprecision(5);
     }
+
+    return PWR;
 }

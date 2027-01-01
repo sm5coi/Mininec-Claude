@@ -13,16 +13,13 @@
 #include "ImpedanceMatrix.hpp"
 #include "LoadsInput.hpp"
 #include "PrintCurrents.hpp"
+#include "PrintFarField.hpp"
 #include "SourceData.hpp"
 #include "InputFile.hpp"
 
 using namespace std;
 
 
-
-void FarFieldCalculation() {
-    // TODO: Implement
-}
 
 void NearField() {
     // TODO: Implement
@@ -56,8 +53,9 @@ int main(int argc, char* argv[]) {
     S.FLG = 0;      // 1296
 
     const Currents currents = ImpedanceMatrix(S);   // 497
-    SourceData(S, currents);                        // 476
+    const double PWR = SourceData(S, currents);     // 476
     PrintCurrents(S, currents);                     // 499
+    PrintFarField(S, currents, PWR, input.farFields());     // 621
 
     /*
 

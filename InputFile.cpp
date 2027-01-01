@@ -80,6 +80,16 @@ InputFile::InputFile(const std::string& fileName)
                         fail("Pulse " + std::to_string(load.pulse) + " has more than one load");
                 m_loads.push_back(load);
             }
+        } else if (key == "farfield") {
+            FarFieldInput f;
+            std::string unit;
+            ok = (in >> unit) && unit == "D"                                // 638
+                 && (in >> f.zenith >> f.zenithStep) && readInteger(in, f.zenithCount)        // 657
+                 && (in >> f.azimuth >> f.azimuthStep) && readInteger(in, f.azimuthCount)     // 662
+                 && atEnd(in) && f.zenithCount >= 0 && f.azimuthCount >= 0;
+            if (f.zenithCount == 0) f.zenithCount = 1;                      // 658
+            if (f.azimuthCount == 0) f.azimuthCount = 1;                    // 663
+            if (ok) m_farFields.push_back(f);
         } else {                                  // trådrad
             std::istringstream wire(line);
             double n, x1, y1, z1, x2, y2, z2, r;

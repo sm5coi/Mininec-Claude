@@ -36,17 +36,20 @@ Klart:
 - Flera källor och laster (R + jX och S-parameter), kontrollerade mot
   MININEC4.BAS. L anges i µH och C i µF.
 - Inga fasta storleksgränser. Indata kontrolleras.
-- 33 ctest-tester. L-antennen stämmer med manualens avsnitt 4.1.
+- Fjärrfält i dBi (`farfield D ...`), fri rymd och perfekt jord,
+  kontrollerat mot MININEC4.BAS.
+- 39 ctest-tester. L-antennen stämmer med manualens avsnitt 4.1.
 
-Nästa steg: fjärrfält (BASIC rad 621-).
+Nästa steg: fjärrfält i volt/meter (BASIC rad 641-654 och 842-863).
 
-Senare: städning i Matlab-versionen och närfält.
+Senare: verklig jord (BASIC rad 623-633 och 747-811), närfält och
+städning i Matlab-versionen.
 
 Bra att veta:
 - C6 och C8 i EllipticIntegral skiljer sig i sista siffrorna från
   manualen, men är som i BASIC. Det påverkar inte resultatet. Låt dem vara.
-- FLG, P0, G0 och Frequency::S0 påverkar inget ännu. De behövs för menyn,
-  fjärrfältet och närfältet.
+- FLG och Frequency::S0 påverkar inget ännu. De behövs för menyn och
+  närfältet.
 
 Tips för BASIC-körning: välj utdata till fil (D, OUT.TXT) och
 avsluta indatan med Q och SYSTEM. Håll fallen under 20 pulser.

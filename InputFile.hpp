@@ -25,6 +25,15 @@ struct LoadInput {
     std::vector<double> denominator;
 };
 
+struct FarFieldInput {                // vinklar i grader
+    double zenith = 0.0;
+    double zenithStep = 0.0;
+    int zenithCount = 1;
+    double azimuth = 0.0;
+    double azimuthStep = 0.0;
+    int azimuthCount = 1;
+};
+
 class InputFile
 {
 public:
@@ -35,6 +44,7 @@ public:
     const std::vector<WireInput>& wires() const { return m_wires; }
     const std::vector<SourceInput>& sources() const { return m_sources; }
     const std::vector<LoadInput>& loads() const { return m_loads; }
+    const std::vector<FarFieldInput>& farFields() const { return m_farFields; }
 
 private:
     double m_frequency = 0.0;
@@ -42,6 +52,7 @@ private:
     std::vector<WireInput> m_wires;
     std::vector<SourceInput> m_sources;
     std::vector<LoadInput> m_loads;
+    std::vector<FarFieldInput> m_farFields;
 };
 
 #endif

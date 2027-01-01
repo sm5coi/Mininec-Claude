@@ -5,6 +5,6 @@
 #include "SimulationState.hpp"
 
 // Skriver ut spänning, ström, impedans och effekt för varje källa
-void SourceData(const SimulationState& S, const Currents& currents);
+double SourceData(const SimulationState& S, const Currents& currents);
 
 #endif // SOURCEDATA_HPP

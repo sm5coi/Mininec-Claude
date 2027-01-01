@@ -2,7 +2,8 @@
 
 MININEC3 (J.C. Logan och J.W. Rockway, 1986) omskrivet från BASIC till
 objektorienterad C++. Programmet beräknar strömmar och matningsimpedans för
-trådantenner, i fri rymd eller över perfekt ledande jord.
+trådantenner, i fri rymd eller över perfekt ledande jord. Det räknar även ut
+strålningsdiagram i dBi.
 
 BASIC-programmet finns i `mininec4/MININEC4.BAS` och är facit. Siffrorna i
 kodens kommentarer är MININEC3:s radnummer. Samma rad i `MININEC4.BAS` har
@@ -37,6 +38,7 @@ Utan filnamn läses `MININEC_DIPOLE.INP` i den aktuella mappen.
 | `source` | puls, spänning i volt, fas i grader. En rad per källa, högst en källa per puls. |
 | `load` | puls, resistans och reaktans i ohm. Valfri. En rad per last, högst en last per puls. |
 | `sload` | S-parameterlast: puls, grad och sedan två tal för varje potens av S, se nedan. Valfri. |
+| `farfield` | fjärrfält, se nedan. Valfri. En rad per diagram. |
 
 ### S-parameterlast
 
@@ -55,6 +57,15 @@ S^0, sedan för S^1 och så vidare. R anges i ohm, L i µH och C i µF
 med R = 2 ohm, L = 0.02 µH och C = 5 pF:
 
     sload 8 2  2 1  0.02 1e-5  0 1e-7
+
+### Fjärrfält
+
+    farfield D 0 15 7  0 30 4
+
+`D` betyder dBi. Sedan följer startvärde, steg och antal för zenitvinkeln och
+därefter samma sak för azimutvinkeln, i grader. Exemplet ger zenit 0, 15, ... 90
+för azimut 0, 30, 60 och 90. Zenitvinkeln räknas från z-axeln, så 90 är horisonten.
+Värdet -999 betyder att fältet är noll.
 
 ### Regler
 
@@ -87,6 +98,8 @@ Hur trådar, pulser och kopplingar fungerar beskrivs i `docs/GEOMETRI.md`.
           ZMatrix::solve
       SourceData                skriver ut ström, impedans och effekt i källorna
       PrintCurrents             skriver ut strömmarna tråd för tråd
+      PrintFarField             skriver ut strålningsdiagram i dBi
+        FarField                fjärrfältet i en riktning
 
 `VectorPotentialPsi` och `ScalarPotentialPsi` beräknar integralen psi
 (manualen ekv. 12) på samma sätt:
@@ -108,10 +121,11 @@ Hur trådar, pulser och kopplingar fungerar beskrivs i `docs/GEOMETRI.md`.
 | `Load` | en last, R + jX eller S-parameter |
 | `ZMatrix` | impedansmatrisen |
 | `Currents` | strömmen i varje puls |
+| `FarFieldValue` | fjärrfältet i en riktning, E(theta) och E(phi) |
 | `PsiArgs` | argumenten till psi: `I`, `J`, `K` och `P1`-`P4` |
 | `PulseFlags` | tecken och flaggor för ett matriselement: `F4`-`F8` |
 | `SimulationState` | samlar miljö, frekvens, källor, laster, geometri och matris |
 
 ## Finns inte ännu
 
-Fjärrfält, närfält, verklig jord och menyn i BASIC.
+Fjärrfält i volt/meter, närfält, verklig jord och menyn i BASIC.
