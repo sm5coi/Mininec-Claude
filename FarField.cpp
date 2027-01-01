@@ -1,6 +1,8 @@
 ﻿#include "FarField.hpp"
 #include <cmath>
+#include <cstddef>
 #include <cstdlib>
+#include <vector>
 
 // Reflektionskoefficienterna för verklig jord
 struct Reflection
@@ -23,6 +25,25 @@ static Reflection reflection(std::complex<double> Z45, double R3, double T3)
     return r;
 }
 
+// 746 REM ----- BEGIN BY FINDING SPECULAR DISTANCE
+// Avståndet till speglingspunkten för en punkt P: x vid rak gräns, annars radien. B9 i BASIC.
+static double specularDistance(const Vec3& P, int TB, double R3, double T3, double V1, double V2)
+{
+    double T4 = 100000;                         // 747
+    if (R3 != 0) T4 = -P.z * T3 / R3;           // 748, 749
+    const double B9 = T4 * V2 + P.x;            // 750
+    if (TB == 1) return B9;                     // 751
+    return std::hypot(B9, P.y - T4 * V1);       // 752, 753
+}
+
+// 754 REM ----- SEARCH FOR THE CORRESPONDING MEDIUM
+static std::size_t findMedium(const std::vector<Medium>& media, double B9)
+{
+    std::size_t J2 = 0;                         // 755-759, här sökt inifrån och ut
+    while (J2 + 1 < media.size() && B9 > media[J2 + 1].start) ++J2;
+    return J2;
+}
+
 FarFieldValue FarField(const SimulationState& S, const Currents& currents,
                        double zenith, double azimuth)
 {
@@ -41,8 +62,9 @@ FarFieldValue FarField(const SimulationState& S, const Currents& currents,
     const double R2 = T3 * V1;                  // 706
 
     const bool realGround = !S.media.empty();   // NM <> 0 i BASIC
-    Reflection r;
-    if (realGround) r = reflection(S.media[0].impedance(S.freq.F()), R3, T3);   // 761, 762
+    std::vector<std::complex<double>> impedance;
+    for (const Medium& medium : S.media)        // 625
+        impedance.push_back(medium.impedance(S.freq.F()));
 
     // X1 + j*X2, Y1 + j*Y2 och Z1 + j*Z2 i BASIC
     std::complex<double> X, Y, Z;               // 707-712
@@ -57,6 +79,17 @@ FarFieldValue FarField(const SimulationState& S, const Currents& currents,
 
             const Vec3 P = g.point(2 * g.Wp(I) - 1 + I);        // 718
 
+            // Verklig jord: mediet i speglingspunkten bestämmer reflektion och höjd.
+            // Samma för pulsens båda halvor.
+            Reflection r;
+            double H = 0;
+            if (K < 0 && realGround)            // 725, 726
+            {
+                const std::size_t J2 = findMedium(S.media, specularDistance(P, S.TB, R3, T3, V1, V2));
+                r = reflection(impedance[J2], R3, T3);          // 761, 762
+                H = S.media[J2].height;
+            }
+
             // 719 REM ----- FOR EACH END OF PULSE COMPUTE A CONTRIBUTION TO E-FIELD
             for (int F5 = 1; F5 <= 2; ++F5)     // 720
             {
@@ -66,7 +99,7 @@ FarFieldValue FarField(const SimulationState& S, const Currents& currents,
                 if (grounded && F3 < 0) continue;               // 723, 724
 
                 // 727 REM ----- STANDARD CASE
-                const double S2 = W * (P.x * R1 + P.y * R2 + P.z * K * R3);     // 728, 796
+                const double S2 = W * (P.x * R1 + P.y * R2 + (P.z * K + 2 * H) * R3);   // 728, 796
                 const std::complex<double> B1 = F3 * std::polar(1.0, S2) * currents[I];   // 729-732, 797-800
                 const Vec3& CABG = g.CABG(L);
 

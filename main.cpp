@@ -48,7 +48,7 @@ int main(int argc, char* argv[]) {
     S.freq.printWaveLength();
     S.G = input.environment();
     std::cout << "INPUT FILE: " << std::filesystem::absolute(fileName).string() << std::endl;
-    MediaInput(S, input.media());                   // 1379
+    MediaInput(S, input);                           // 1379
     S.geom = Geometry(input);
     ExcitationInput(S, input.sources());
     LoadsInput(S, input.loads());

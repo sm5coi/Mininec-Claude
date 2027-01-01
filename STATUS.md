@@ -38,16 +38,17 @@ Klart:
 - Inga fasta storleksgränser. Indata kontrolleras.
 - Fjärrfält i dBi och volt/meter (`farfield D` och `farfield V`), fri
   rymd och perfekt jord, kontrollerat mot MININEC4.BAS.
-- Verklig jord i fjärrfältet, ett medium (`medium`), kontrollerat mot
-  MININEC4.BAS.
-- 49 ctest-tester. L-antennen stämmer med manualens avsnitt 4.1.
+- Verklig jord i fjärrfältet, ett eller flera medier med gräns och höjd
+  (`medium`, `boundary`), kontrollerat mot MININEC4.BAS.
+- 54 ctest-tester. L-antennen stämmer med manualens avsnitt 4.1.
 
-Nästa steg: flera medier med gräns och höjd samt jordradialer
-(BASIC rad 747-759, 763-774 och 1389-1427).
+Nästa steg: jordradialer (BASIC rad 763-774 och 1403-1412).
 
 Senare: närfält och städning i Matlab-versionen.
 
 Bra att veta:
+- Speglingspunkten räknas ut med antennens höjd över 0, även när mediet
+  där har en annan höjd (rad 749). Det är som i BASIC.
 - Verklig jord påverkar bara fjärrfältet. En puls som sitter i jorden
   räknas även där med perfekt spegelbild (rad 717 och 741-743), så
   fältet vid horisonten blir inte noll. Det är som i BASIC.

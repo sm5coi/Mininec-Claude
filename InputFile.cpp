@@ -61,8 +61,12 @@ InputFile::InputFile(const std::string& fileName)
             ok = readInteger(in, m_environment) && atEnd(in);
         } else if (key == "medium") {
             Medium medium;
-            ok = (in >> medium.permittivity >> medium.conductivity) && atEnd(in);       // 1400
+            ok = (in >> medium.permittivity >> medium.conductivity)                     // 1400
+                 && (m_media.empty() || (in >> medium.start >> medium.height))          // 1420, 1425
+                 && atEnd(in);
             if (ok) m_media.push_back(medium);
+        } else if (key == "boundary") {
+            ok = readInteger(in, m_boundary) && atEnd(in) && (m_boundary == 1 || m_boundary == 2);  // 1393
         } else if (key == "source") {
             SourceInput source;
             ok = readInteger(in, source.pulse) && (in >> source.magnitude >> source.phase) && atEnd(in);
@@ -115,7 +119,11 @@ InputFile::InputFile(const std::string& fileName)
     if (m_frequency <= 0.0) fail("Missing or invalid frequency");
     if (m_environment != 1 && m_environment != -1) fail("environment must be 1 or -1");
     if (!m_media.empty() && m_environment != -1) fail("medium needs environment -1");   // 1376
-    if (m_media.size() > 1) fail("Only one medium is supported");   // MININEC3 klarar 6
+    if (m_media.size() > 1 && m_boundary == 0) fail("More than one medium needs boundary 1 or 2");
+    if (m_media.size() < 2 && m_boundary != 0) fail("boundary needs more than one medium");   // 1389
+    for (size_t i = 1; i < m_media.size(); ++i)                     // kontrolleras inte i MININEC3
+        if ((i > 1 && m_media[i].start <= m_media[i - 1].start) || (m_boundary == 2 && m_media[i].start <= 0))
+            fail("Medium " + std::to_string(i + 1) + ": must start farther out than the medium before it");
     for (const Medium& medium : m_media)                            // kontrolleras inte i MININEC3
         if (medium.permittivity < 1 || medium.conductivity < 0)
             fail("medium: dielectric constant must be at least 1 and conductivity at least 0");

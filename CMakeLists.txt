@@ -163,3 +163,10 @@ mininec_farfield_test(jord_tre_kallor jord_tre_kallor.inp "45\\.00 +30\\.00 +-2\
 mininec_farfield_test(jord_volt_l jord_volt_l.inp "45\\.00 +30\\.00 +1\\.430[0-9]e-02 +-44\\.6[0-9] +8\\.737[0-9]e-02 +-88\\.3[0-9]")
 mininec_error_test(fel_medium_fri_rymd err_medium_free_space.inp "medium needs environment -1")
 mininec_error_test(fel_medium_varde err_medium_value.inp "medium: dielectric constant must be at least 1 and conductivity at least 0")
+
+# ----- Flera medier med grans och hojd, kontrollerat mot MININEC4.BAS (avvikelse under 0.001 dB resp. 0.05 %) -----
+mininec_farfield_test(jord_rak_grans jord_rak_grans.inp "30\\.00 +0\\.00 +-20\\.87[0-9][0-9] +2\\.45[0-9][0-9] +2\\.47[0-9][0-9]")
+mininec_farfield_test(jord_cirkular_grans jord_cirkular_grans.inp "30\\.00 +0\\.00 +-21\\.91[0-9][0-9] +1\\.92[0-9][0-9] +1\\.94[0-9][0-9]")
+mininec_farfield_test(jord_volt_rak_grans jord_volt_rak_grans.inp "45\\.00 +0\\.00 +5\\.079[0-9]e-02 +173\\.9[0-9] +0\\.0000e\\+00 +0\\.00")
+mininec_error_test(fel_medium_utan_grans err_medium_no_boundary.inp "More than one medium needs boundary 1 or 2")
+mininec_error_test(fel_medium_ordning err_medium_order.inp "Medium 3: must start farther out than the medium before it")

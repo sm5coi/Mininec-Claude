@@ -32,6 +32,7 @@ struct SimulationState
 
     // Markmedier, tom = perfekt ledande jord. Används bara i fjärrfältet.
     std::vector<Medium> media;
+    int TB = 1;     // gränsen mellan medierna: 1 = rak (x), 2 = cirkulär (radie)
 
     Geometry geom;
     ZMatrix zm;

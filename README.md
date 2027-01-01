@@ -33,7 +33,8 @@ Utan filnamn läses `MININEC_DIPOLE.INP` i den aktuella mappen.
 | Rad | Betydelse |
 |-----|-----------|
 | `environment` | `1` = fri rymd, `-1` = jord |
-| `medium` | jordens relativa dielektricitetskonstant och ledningsförmåga i S/m. Valfri. Utan raden är jorden perfekt ledande. |
+| `medium` | jordens relativa dielektricitetskonstant och ledningsförmåga i S/m. Valfri. Utan raden är jorden perfekt ledande. En rad per medium, se nedan. |
+| `boundary` | gränsen mellan medierna: `1` = rak, `2` = cirkulär. Krävs vid flera medier. |
 | `frequency` | frekvens i MHz |
 | trådrad | antal segment (heltal, minst 1), ände 1 (x y z), ände 2 (x y z), radie. Allt i meter. |
 | `source` | puls, spänning i volt, fas i grader. En rad per källa, högst en källa per puls. |
@@ -80,7 +81,20 @@ fältet multiplicerat med avståndet, i volt. Beloppen är toppvärden.
     medium 13 0.005
 
 Mediet påverkar bara fjärrfältet. Strömmar och impedans räknas alltid med perfekt
-ledande jord, som i MININEC3. Bara ett medium stöds ännu.
+ledande jord, som i MININEC3.
+
+Flera medier skrivs inifrån och ut. Från och med det andra anges också var mediet
+börjar och dess höjd, i meter:
+
+    environment -1
+    boundary 1
+    medium 13 0.005
+    medium 4 0.001  9 -2
+    medium 80 5  25 -6
+
+Här börjar medium 2 vid 9 m och ligger på höjden -2 m, och medium 3 börjar vid
+25 m på höjden -6 m. Vid rak gräns (`1`) är avståndet x-koordinaten. Vid cirkulär
+gräns (`2`) är det radien från origo. Medium 1 har alltid höjden 0.
 
 ### Regler
 
@@ -95,7 +109,7 @@ Hur trådar, pulser och kopplingar fungerar beskrivs i `docs/GEOMETRI.md`.
     main
       InputFile                 läser och kontrollerar indatafilen
       Frequency                 våglängd och värden som beror på frekvensen
-      MediaInput                sätter markmediet och skriver ut det
+      MediaInput                sätter markmedierna och skriver ut dem
       Geometry                  trådar, pulser och brytpunkter
         Connections             vilka trådändar som sitter ihop
         GeometryOutput          skriver ut geometrin
@@ -146,4 +160,4 @@ Hur trådar, pulser och kopplingar fungerar beskrivs i `docs/GEOMETRI.md`.
 
 ## Finns inte ännu
 
-Närfält, flera markmedier, jordradialer och menyn i BASIC.
+Närfält, jordradialer och menyn i BASIC.

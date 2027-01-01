@@ -49,6 +49,7 @@ public:
     const std::vector<SourceInput>& sources() const { return m_sources; }
     const std::vector<LoadInput>& loads() const { return m_loads; }
     const std::vector<Medium>& media() const { return m_media; }
+    int boundary() const { return m_boundary == 0 ? 1 : m_boundary; }   // 1387
     const std::vector<FarFieldInput>& farFields() const { return m_farFields; }
 
 private:
@@ -58,6 +59,7 @@ private:
     std::vector<SourceInput> m_sources;
     std::vector<LoadInput> m_loads;
     std::vector<Medium> m_media;
+    int m_boundary = 0;               // 0 = raden saknas
     std::vector<FarFieldInput> m_farFields;
 };
 
