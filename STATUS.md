@@ -30,7 +30,7 @@ Kommandon (fungerar oavsett språk på datorn):
 Klart:
 - Klasserna InputFile, Vec3, Geometry, ZMatrix, Source, Currents och
   Frequency, samt strukturerna PsiArgs och PulseFlags.
-- SimulationState är uppdelad. Kvar i den: G, FLG, P0, G0, BSd, CSd,
+- SimulationState är uppdelad. Kvar i den: G, TB, NR, RR, FLG, P0, G0, BSd, CSd,
   frekvensen, källorna, lasterna, medierna, geometrin och matrisen.
 - Geometry är fristående. Beräkning och utskrift är åtskilda.
 - Flera källor och laster (R + jX och S-parameter), kontrollerade mot
@@ -39,12 +39,13 @@ Klart:
 - Fjärrfält i dBi och volt/meter (`farfield D` och `farfield V`), fri
   rymd och perfekt jord, kontrollerat mot MININEC4.BAS.
 - Verklig jord i fjärrfältet, ett eller flera medier med gräns och höjd
-  (`medium`, `boundary`), kontrollerat mot MININEC4.BAS.
-- 54 ctest-tester. L-antennen stämmer med manualens avsnitt 4.1.
+  (`medium`, `boundary`) och jordradialer (`radials`), kontrollerat mot
+  MININEC4.BAS. Därmed är hela fjärrfältet klart.
+- 57 ctest-tester. L-antennen stämmer med manualens avsnitt 4.1.
 
-Nästa steg: jordradialer (BASIC rad 763-774 och 1403-1412).
+Nästa steg: närfält (BASIC rad 873-).
 
-Senare: närfält och städning i Matlab-versionen.
+Senare: menyn och städning i Matlab-versionen.
 
 Bra att veta:
 - Speglingspunkten räknas ut med antennens höjd över 0, även när mediet

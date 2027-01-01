@@ -50,6 +50,8 @@ public:
     const std::vector<LoadInput>& loads() const { return m_loads; }
     const std::vector<Medium>& media() const { return m_media; }
     int boundary() const { return m_boundary == 0 ? 1 : m_boundary; }   // 1387
+    int radialCount() const { return m_radialCount; }
+    double radialRadius() const { return m_radialRadius; }
     const std::vector<FarFieldInput>& farFields() const { return m_farFields; }
 
 private:
@@ -60,6 +62,8 @@ private:
     std::vector<LoadInput> m_loads;
     std::vector<Medium> m_media;
     int m_boundary = 0;               // 0 = raden saknas
+    int m_radialCount = 0;
+    double m_radialRadius = 0.0;
     std::vector<FarFieldInput> m_farFields;
 };
 

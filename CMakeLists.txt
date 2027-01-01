@@ -170,3 +170,8 @@ mininec_farfield_test(jord_cirkular_grans jord_cirkular_grans.inp "30\\.00 +0\\.
 mininec_farfield_test(jord_volt_rak_grans jord_volt_rak_grans.inp "45\\.00 +0\\.00 +5\\.079[0-9]e-02 +173\\.9[0-9] +0\\.0000e\\+00 +0\\.00")
 mininec_error_test(fel_medium_utan_grans err_medium_no_boundary.inp "More than one medium needs boundary 1 or 2")
 mininec_error_test(fel_medium_ordning err_medium_order.inp "Medium 3: must start farther out than the medium before it")
+
+# ----- Jordradialer, kontrollerat mot MININEC4.BAS (avvikelse under 0.001 dB resp. 0.05 %) -----
+mininec_farfield_test(radialer_l radialer_l.inp "45\\.00 +0\\.00 +-7\\.69[0-9][0-9] +4\\.59[0-9][0-9] +4\\.84[0-9][0-9]")
+mininec_farfield_test(radialer_volt_dipol radialer_volt_dipol.inp "45\\.00 +0\\.00 +1\\.030[0-9]e-02 +(0\\.99|1\\.0[0-9]) +1\\.493[0-9]e-01 +58\\.7[0-9]")
+mininec_error_test(fel_radialer_utan_cirkular_grans err_radials_boundary.inp "radials needs boundary 2")

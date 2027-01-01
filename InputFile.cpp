@@ -65,6 +65,9 @@ InputFile::InputFile(const std::string& fileName)
                  && (m_media.empty() || (in >> medium.start >> medium.height))          // 1420, 1425
                  && atEnd(in);
             if (ok) m_media.push_back(medium);
+        } else if (key == "radials") {
+            ok = readInteger(in, m_radialCount) && (in >> m_radialRadius) && atEnd(in)  // 1406, 1411
+                 && m_radialCount > 0 && m_radialRadius > 0;
         } else if (key == "boundary") {
             ok = readInteger(in, m_boundary) && atEnd(in) && (m_boundary == 1 || m_boundary == 2);  // 1393
         } else if (key == "source") {
@@ -121,6 +124,7 @@ InputFile::InputFile(const std::string& fileName)
     if (!m_media.empty() && m_environment != -1) fail("medium needs environment -1");   // 1376
     if (m_media.size() > 1 && m_boundary == 0) fail("More than one medium needs boundary 1 or 2");
     if (m_media.size() < 2 && m_boundary != 0) fail("boundary needs more than one medium");   // 1389
+    if (m_radialCount > 0 && m_boundary != 2) fail("radials needs boundary 2");               // 1403
     for (size_t i = 1; i < m_media.size(); ++i)                     // kontrolleras inte i MININEC3
         if ((i > 1 && m_media[i].start <= m_media[i - 1].start) || (m_boundary == 2 && m_media[i].start <= 0))
             fail("Medium " + std::to_string(i + 1) + ": must start farther out than the medium before it");

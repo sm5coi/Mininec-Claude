@@ -44,6 +44,15 @@ static std::size_t findMedium(const std::vector<Medium>& media, double B9)
     return J2;
 }
 
+// 763 REM ----- IF PRESENT INCLUDE GROUND SCREEN IMPEDANCE IN PARALLEL
+// Z45 är jordens impedans och B9 avståndet till speglingspunkten.
+static std::complex<double> withGroundScreen(std::complex<double> Z45, double B9, int NR, double RR, double W)
+{
+    const double R = B9 + NR * RR;                                              // 766
+    const std::complex<double> Z8(0.0, W * R * std::log(R / (NR * RR)) / NR);   // 767
+    return Z45 * Z8 / (Z45 + Z8);                                               // 768-774
+}
+
 FarFieldValue FarField(const SimulationState& S, const Currents& currents,
                        double zenith, double azimuth)
 {
@@ -85,8 +94,12 @@ FarFieldValue FarField(const SimulationState& S, const Currents& currents,
             double H = 0;
             if (K < 0 && realGround)            // 725, 726
             {
-                const std::size_t J2 = findMedium(S.media, specularDistance(P, S.TB, R3, T3, V1, V2));
-                r = reflection(impedance[J2], R3, T3);          // 761, 762
+                const double B9 = specularDistance(P, S.TB, R3, T3, V1, V2);
+                const std::size_t J2 = findMedium(S.media, B9);
+                std::complex<double> Z45 = impedance[J2];       // 761, 762
+                if (S.NR > 0 && J2 == 0)                        // 764, 765
+                    Z45 = withGroundScreen(Z45, B9, S.NR, S.RR, W);
+                r = reflection(Z45, R3, T3);
                 H = S.media[J2].height;
             }
 

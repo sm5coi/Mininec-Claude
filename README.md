@@ -35,6 +35,7 @@ Utan filnamn läses `MININEC_DIPOLE.INP` i den aktuella mappen.
 | `environment` | `1` = fri rymd, `-1` = jord |
 | `medium` | jordens relativa dielektricitetskonstant och ledningsförmåga i S/m. Valfri. Utan raden är jorden perfekt ledande. En rad per medium, se nedan. |
 | `boundary` | gränsen mellan medierna: `1` = rak, `2` = cirkulär. Krävs vid flera medier. |
+| `radials` | jordradialer: antal och trådens radie i meter. Valfri. Kräver `boundary 2`, se nedan. |
 | `frequency` | frekvens i MHz |
 | trådrad | antal segment (heltal, minst 1), ände 1 (x y z), ände 2 (x y z), radie. Allt i meter. |
 | `source` | puls, spänning i volt, fas i grader. En rad per källa, högst en källa per puls. |
@@ -95,6 +96,18 @@ börjar och dess höjd, i meter:
 Här börjar medium 2 vid 9 m och ligger på höjden -2 m, och medium 3 börjar vid
 25 m på höjden -6 m. Vid rak gräns (`1`) är avståndet x-koordinaten. Vid cirkulär
 gräns (`2`) är det radien från origo. Medium 1 har alltid höjden 0.
+
+Jordradialerna utgår från origo och når till slutet av medium 1. Det krävs därför
+minst två medier, men de kan ha samma värden. 16 radialer som är 10 m långa, med
+trådradien 1 mm:
+
+    environment -1
+    boundary 2
+    medium 13 0.005
+    medium 13 0.005  10 0
+    radials 16 0.001
+
+Radialerna påverkar också bara fjärrfältet, inte matningsimpedansen.
 
 ### Regler
 
@@ -160,4 +173,4 @@ Hur trådar, pulser och kopplingar fungerar beskrivs i `docs/GEOMETRI.md`.
 
 ## Finns inte ännu
 
-Närfält, jordradialer och menyn i BASIC.
+Närfält och menyn i BASIC.
