@@ -7,6 +7,7 @@
 #include "Frequency.hpp"
 #include "Geometry.hpp"
 #include "Load.hpp"
+#include "Medium.hpp"
 #include "Source.hpp"
 #include "ZMatrix.hpp"
 
@@ -28,6 +29,9 @@ struct SimulationState
 
     // Laster
     std::vector<Load> loads;
+
+    // Markmedier, tom = perfekt ledande jord. Används bara i fjärrfältet.
+    std::vector<Medium> media;
 
     Geometry geom;
     ZMatrix zm;

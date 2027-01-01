@@ -2,7 +2,7 @@
 
 MININEC3 (J.C. Logan och J.W. Rockway, 1986) omskrivet från BASIC till
 objektorienterad C++. Programmet beräknar strömmar och matningsimpedans för
-trådantenner, i fri rymd eller över perfekt ledande jord. Det räknar även ut
+trådantenner, i fri rymd eller över jord. Det räknar även ut
 fjärrfältet i dBi eller volt/meter.
 
 BASIC-programmet finns i `mininec4/MININEC4.BAS` och är facit. Siffrorna i
@@ -32,7 +32,8 @@ Utan filnamn läses `MININEC_DIPOLE.INP` i den aktuella mappen.
 
 | Rad | Betydelse |
 |-----|-----------|
-| `environment` | `1` = fri rymd, `-1` = perfekt ledande jord |
+| `environment` | `1` = fri rymd, `-1` = jord |
+| `medium` | jordens relativa dielektricitetskonstant och ledningsförmåga i S/m. Valfri. Utan raden är jorden perfekt ledande. |
 | `frequency` | frekvens i MHz |
 | trådrad | antal segment (heltal, minst 1), ände 1 (x y z), ände 2 (x y z), radie. Allt i meter. |
 | `source` | puls, spänning i volt, fas i grader. En rad per källa, högst en källa per puls. |
@@ -73,6 +74,14 @@ Värdet -999 betyder att fältet är noll.
 här 100 W och 1000 m. Effekt 0 ger den effekt som källorna matar in. Avstånd 0 ger
 fältet multiplicerat med avståndet, i volt. Beloppen är toppvärden.
 
+### Verklig jord
+
+    environment -1
+    medium 13 0.005
+
+Mediet påverkar bara fjärrfältet. Strömmar och impedans räknas alltid med perfekt
+ledande jord, som i MININEC3. Bara ett medium stöds ännu.
+
 ### Regler
 
 Tal skrivs med decimalpunkt. En rad med något extra på slutet, till exempel en
@@ -86,6 +95,7 @@ Hur trådar, pulser och kopplingar fungerar beskrivs i `docs/GEOMETRI.md`.
     main
       InputFile                 läser och kontrollerar indatafilen
       Frequency                 våglängd och värden som beror på frekvensen
+      MediaInput                sätter markmediet och skriver ut det
       Geometry                  trådar, pulser och brytpunkter
         Connections             vilka trådändar som sitter ihop
         GeometryOutput          skriver ut geometrin
@@ -106,6 +116,7 @@ Hur trådar, pulser och kopplingar fungerar beskrivs i `docs/GEOMETRI.md`.
       PrintCurrents             skriver ut strömmarna tråd för tråd
       PrintFarField             skriver ut fjärrfältet i dBi eller volt/meter
         FarField                fjärrfältet i en riktning
+          Medium::impedance     jordens impedans vid frekvensen
 
 `VectorPotentialPsi` och `ScalarPotentialPsi` beräknar integralen psi
 (manualen ekv. 12) på samma sätt:
@@ -125,13 +136,14 @@ Hur trådar, pulser och kopplingar fungerar beskrivs i `docs/GEOMETRI.md`.
 | `Geometry` | antennens geometri |
 | `Source` | en spänningskälla |
 | `Load` | en last, R + jX eller S-parameter |
+| `Medium` | ett markmedium, verklig jord |
 | `ZMatrix` | impedansmatrisen |
 | `Currents` | strömmen i varje puls |
 | `FarFieldValue` | fjärrfältet i en riktning, E(theta) och E(phi) |
 | `PsiArgs` | argumenten till psi: `I`, `J`, `K` och `P1`-`P4` |
 | `PulseFlags` | tecken och flaggor för ett matriselement: `F4`-`F8` |
-| `SimulationState` | samlar miljö, frekvens, källor, laster, geometri och matris |
+| `SimulationState` | samlar miljö, frekvens, källor, laster, medier, geometri och matris |
 
 ## Finns inte ännu
 
-Närfält, verklig jord och menyn i BASIC.
+Närfält, flera markmedier, jordradialer och menyn i BASIC.

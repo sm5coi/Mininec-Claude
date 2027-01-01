@@ -12,7 +12,8 @@ struct FarFieldValue
     std::complex<double> phi;       // E(phi),   X3 + j*X4 i BASIC
 };
 
-// Beräknar fjärrfältet (BASIC rad 694-818), i fri rymd eller över perfekt ledande jord.
+// Beräknar fjärrfältet (BASIC rad 694-818) i fri rymd, över perfekt ledande jord
+// eller över verklig jord.
 // Vinklarna anges i grader, zenitvinkeln räknas från z-axeln.
 FarFieldValue FarField(const SimulationState& S, const Currents& currents,
                        double zenith, double azimuth);

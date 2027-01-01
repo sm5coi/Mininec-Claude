@@ -17,6 +17,10 @@ add_executable(Mininec-Claude
     PrintCurrents.hpp
     FarField.cpp
     FarField.hpp
+    Medium.cpp
+    Medium.hpp
+    MediaInput.cpp
+    MediaInput.hpp
     PrintFarField.cpp
     PrintFarField.hpp
     ImpedanceMatrix.cpp
@@ -151,3 +155,11 @@ mininec_farfield_test(fjarrfalt_volt_l fjarrfalt_volt_l.inp "45\\.00 +30\\.00 +5
 mininec_farfield_test(fjarrfalt_volt_tre_kallor fjarrfalt_volt_tre_kallor.inp "45\\.00 +30\\.00 +8\\.28[0-9][0-9]e-01 +171\\.9[0-9] +0\\.0000e\\+00 +0\\.00")
 mininec_farfield_test(fjarrfalt_volt_tre_tradar fjarrfalt_volt_tre_tradar.inp "45\\.00 +30\\.00 +2\\.15[0-9][0-9]e-02 +(6\\.9|7\\.0)[0-9] +6\\.34[0-9][0-9]e-02 +127\\.[67][0-9]")
 mininec_error_test(fel_fjarrfalt_volt_for_fa_tal err_farfield_volt.inp "Bad line: farfield V 0 15 7 0 30 4")
+
+# ----- Fjarrfalt over verklig jord (ett medium), kontrollerat mot MININEC4.BAS (avvikelse under 0.001 dB) -----
+mininec_farfield_test(jord_l jord_l.inp "45\\.00 +30\\.00 +-9\\.22[0-9][0-9] +1\\.92[0-9][0-9] +2\\.24[0-9][0-9]")
+mininec_farfield_test(jord_lutande_dipol jord_lutande_dipol.inp "45\\.00 +30\\.00 +-4\\.84[0-9][0-9] +3\\.16[0-9][0-9] +3\\.80[0-9][0-9]")
+mininec_farfield_test(jord_tre_kallor jord_tre_kallor.inp "45\\.00 +30\\.00 +-2\\.59[0-9][0-9] +-999\\.0000 +-2\\.59[0-9][0-9]")
+mininec_farfield_test(jord_volt_l jord_volt_l.inp "45\\.00 +30\\.00 +1\\.430[0-9]e-02 +-44\\.6[0-9] +8\\.737[0-9]e-02 +-88\\.3[0-9]")
+mininec_error_test(fel_medium_fri_rymd err_medium_free_space.inp "medium needs environment -1")
+mininec_error_test(fel_medium_varde err_medium_value.inp "medium: dielectric constant must be at least 1 and conductivity at least 0")

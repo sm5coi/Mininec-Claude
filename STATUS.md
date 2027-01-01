@@ -31,20 +31,26 @@ Klart:
 - Klasserna InputFile, Vec3, Geometry, ZMatrix, Source, Currents och
   Frequency, samt strukturerna PsiArgs och PulseFlags.
 - SimulationState är uppdelad. Kvar i den: G, FLG, P0, G0, BSd, CSd,
-  frekvensen, källorna, lasterna, geometrin och matrisen.
+  frekvensen, källorna, lasterna, medierna, geometrin och matrisen.
 - Geometry är fristående. Beräkning och utskrift är åtskilda.
 - Flera källor och laster (R + jX och S-parameter), kontrollerade mot
   MININEC4.BAS. L anges i µH och C i µF.
 - Inga fasta storleksgränser. Indata kontrolleras.
 - Fjärrfält i dBi och volt/meter (`farfield D` och `farfield V`), fri
   rymd och perfekt jord, kontrollerat mot MININEC4.BAS.
-- 43 ctest-tester. L-antennen stämmer med manualens avsnitt 4.1.
+- Verklig jord i fjärrfältet, ett medium (`medium`), kontrollerat mot
+  MININEC4.BAS.
+- 49 ctest-tester. L-antennen stämmer med manualens avsnitt 4.1.
 
-Nästa steg: verklig jord i fjärrfältet (BASIC rad 623-633 och 747-811).
+Nästa steg: flera medier med gräns och höjd samt jordradialer
+(BASIC rad 747-759, 763-774 och 1389-1427).
 
 Senare: närfält och städning i Matlab-versionen.
 
 Bra att veta:
+- Verklig jord påverkar bara fjärrfältet. En puls som sitter i jorden
+  räknas även där med perfekt spegelbild (rad 717 och 741-743), så
+  fältet vid horisonten blir inte noll. Det är som i BASIC.
 - Fasen i fjärrfältet blir 0 när realdelen är exakt noll (ska vara +-90
   grader) och när fältet är reellt och negativt (ska vara 180). Det är
   som i BASIC rad 845-849.

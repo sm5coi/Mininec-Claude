@@ -59,6 +59,10 @@ InputFile::InputFile(const std::string& fileName)
             ok = (in >> m_frequency) && atEnd(in);
         } else if (key == "environment") {
             ok = readInteger(in, m_environment) && atEnd(in);
+        } else if (key == "medium") {
+            Medium medium;
+            ok = (in >> medium.permittivity >> medium.conductivity) && atEnd(in);       // 1400
+            if (ok) m_media.push_back(medium);
         } else if (key == "source") {
             SourceInput source;
             ok = readInteger(in, source.pulse) && (in >> source.magnitude >> source.phase) && atEnd(in);
@@ -110,6 +114,11 @@ InputFile::InputFile(const std::string& fileName)
 
     if (m_frequency <= 0.0) fail("Missing or invalid frequency");
     if (m_environment != 1 && m_environment != -1) fail("environment must be 1 or -1");
+    if (!m_media.empty() && m_environment != -1) fail("medium needs environment -1");   // 1376
+    if (m_media.size() > 1) fail("Only one medium is supported");   // MININEC3 klarar 6
+    for (const Medium& medium : m_media)                            // kontrolleras inte i MININEC3
+        if (medium.permittivity < 1 || medium.conductivity < 0)
+            fail("medium: dielectric constant must be at least 1 and conductivity at least 0");
     if (m_wires.empty()) fail("No wires");
     if (m_sources.empty()) fail("No sources");
 

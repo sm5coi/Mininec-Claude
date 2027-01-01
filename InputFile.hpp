@@ -3,6 +3,7 @@
 
 #include <string>
 #include <vector>
+#include "Medium.hpp"
 #include "Vec3.hpp"
 
 struct WireInput {
@@ -47,6 +48,7 @@ public:
     const std::vector<WireInput>& wires() const { return m_wires; }
     const std::vector<SourceInput>& sources() const { return m_sources; }
     const std::vector<LoadInput>& loads() const { return m_loads; }
+    const std::vector<Medium>& media() const { return m_media; }
     const std::vector<FarFieldInput>& farFields() const { return m_farFields; }
 
 private:
@@ -55,6 +57,7 @@ private:
     std::vector<WireInput> m_wires;
     std::vector<SourceInput> m_sources;
     std::vector<LoadInput> m_loads;
+    std::vector<Medium> m_media;
     std::vector<FarFieldInput> m_farFields;
 };
 
