@@ -1,0 +1,137 @@
+\begin{thebibliography}{10}
+
+\bibitem{julian}
+A.J. Julian J.C. Logan~J.W. Rockway.
+\newblock {MININEC: A Mini-numerical Electromagnetics Code}.
+\newblock {NOSC ID} 516, September 1982.
+
+\bibitem{wilton}
+D.R. Wilton.
+\newblock {Wire Problems}.
+\newblock Lecture Notes for Short Course on Computational Methods in
+  Electromagnetics, 1981.
+
+\bibitem{li}
+S.T. Li J.C. Logan J.W. Rookway~D.W. Tam.
+\newblock {Microcomputer Tools for Communications Engineering}.
+\newblock Artech House, Inc., Dedham, MA, 1984.
+
+\bibitem{burke}
+G.J. Burke and A.J. Poggi.
+\newblock {Numerical Electromagnetics Code (NEC)—Method of Moments}.
+\newblock {NOSC TD 116}, January 1981.
+
+\bibitem{harrington}
+R.F. Harrington.
+\newblock {Field Eomputatton by Moment Methods}.
+\newblock Macmillan Company, New York, 1968.
+
+\bibitem{abramowitz}
+M.~Abramowitz and I.~Stegun editor.
+\newblock {Handbook of Mathematical Functions, MBS Applied Mathematics Series
+  35}.
+\newblock {\em Government Printing Office}, pages pp. 590--59, November 1980.
+
+\bibitem{ralston}
+A.~Ralston.
+\newblock {A First Course in Numerical Analysis}.
+\newblock McGraw-Hill, New York, 1965.
+
+\bibitem{king}
+R.W.P. King.
+\newblock { The Theory of Linear Antennas}.
+\newblock Harvard University Press, Cambridge, MA, 1956.
+
+\bibitem{king2}
+R.W.P. King.
+\newblock {Tables of Antenna Characteristics}.
+\newblock IFI/Plenum Data Corporation, New York, 1971.
+
+\bibitem{logan}
+J.C. Logan.
+\newblock {A Comparison of Techniques for Treating Radiation and Seattering by
+  Bent Wire Configurations with Junctions}.
+\newblock Syracuse University Technical Report, TR-73-10, National Science
+  Foundation Grant GK-4227, August 1973.
+
+\bibitem{chao}
+H.H. Chao and B.J. Strait.
+\newblock {Computer Programs for Radiation and Scattering by Arbitrary
+  Configurations of Bent Wires}.
+\newblock Scientific Report No. 7, Contract F19628-68-0180, AFCRL-700374,
+  September 1970.
+
+\bibitem{adams}
+A.T. Adams B.J. Strait D.E. Warren~D. Kuo and T.E.~Baldwin Jr.
+\newblock {Near Fields of Wire Antenna by Matrix Methods}.
+\newblock {\em IEEE Transactions on Antenna and Propagation}, Vol. AP-21, No.
+  5:pp. 602--610, 1973.
+
+\bibitem{adams2}
+A.T. Adams and E.~Mendelovicz.
+\newblock {The Near Field Polarization Ellipse}.
+\newblock {\em IEEE Transactions on Antenna and Propagation}, Vol. AP-21, No.
+  1, January 1973.
+
+\bibitem{wait}
+J.R. Wait.
+\newblock {Characteristics of Antennas Over Lossy Earth}.
+\newblock {\em Antenna Theory, Part II, R.E. Collin and F.J. Zuker, editors,
+  McGraw-Hill, New York}, pages pp. 386--437, 1969.
+
+\bibitem{collin}
+R.E. Collin and F.J. Zucker.
+\newblock {Antenna Theory}.
+\newblock McGraw-Hill Book Company, New York, 1969.
+
+\bibitem{stutsman}
+W.L. Stutsman and G.A. Thiele.
+\newblock {Antenna Theory and Design}.
+\newblock John Wiley and Sons, New York, 1981.
+
+\bibitem{glisson}
+A.W. Glisson and D.R. Wilton.
+\newblock {Numerical Procedures for Handling Stepped-Radius Wire Functions}.
+\newblock University of Mississippi final report for contract N66001-E-0156,
+  March 1974.
+
+\bibitem{presad}
+S.~Presad and R.W.P. King.
+\newblock {Experimental Study of Inverted L-, T-, and Related Transmission Line
+  Antennas}.
+\newblock Journal of Research of the National Bureau of Standards--D Radio
+  Propagation, V. 65D, No. 5, September-October 1961.
+
+\bibitem{richmond}
+J.H. Richmond.
+\newblock {Computer Program for Thin-Wire Structures in a Homogeneous
+  Conducting Medium}.
+\newblock NASA Technical Report 2902-12, Grant No. NGL 36-008-138, August 1973.
+
+\bibitem{blaricum}
+M.~Van Blaricum and E.K. Miller.
+\newblock {TWTD: A Computer Program for Time Domain Analysis of Thin Wire
+  Structures}.
+\newblock Lawrence Livermore Laboratory Report, UCRL-51277, October 28 1972.
+
+\bibitem{rockway}
+J.W. Rockway and J.C. Logan.
+\newblock {Thin-Wire Modeling Techniques Applied to Antenna Analysis}.
+\newblock NELC TD 359, October 1974.
+
+\bibitem{schelkunoff}
+S.A. Schelkunoff and H.T. Fries.
+\newblock {Antennas: Theory and Practice}.
+\newblock John Wiley and Sons, Inc., New York, 1952.
+
+\bibitem{jasik}
+H.~Jasik.
+\newblock {Antenna Engineering Handbook}.
+\newblock McGraw-Hill Book Company, New York, 1961.
+
+\bibitem{balabarrian}
+N.~Balabarrian.
+\newblock {Fundamentals of Circuit Theory}.
+\newblock Allyn and Bacon, Inc., Boston, 1961.
+
+\end{thebibliography}
